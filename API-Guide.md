@@ -40,7 +40,8 @@ The first few sections of this guide should be read and understood up to the use
 ### Swagger spec
 > [Swagger](https://swagger.io/docs/specification/2-0/what-is-swagger/) allows you to describe the structure of your APIs so that machines can read them.
 
-The Swagger spec for the current version of the Book a Secure Move API can be found at:- https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html
+The Swagger spec for the current version of the Book a Secure Move API can be found at:- <https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html>
+
 This spec covers the fine-grained detail of each of the methods and data structures available in the API. Consumers are not necessarily expected to implement all of these. The Swagger spec is instead best used as a reference for those methods and data structures that are required to fulfil a need.
 
 ### Webhook documentation
@@ -61,7 +62,7 @@ Please see the Readme in that repository for more information.
 
 
 ## Entity explanation
-
+The fundamental 
 
 # Architecture of the API
 
@@ -86,6 +87,7 @@ Please see the Readme in that repository for more information.
 
 
 ## Receive a Requested Booking and act upon it
+The flow for this is as follows:-
 
 
 ## Search for a Person
