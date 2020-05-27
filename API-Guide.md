@@ -1,23 +1,23 @@
 1. [Introduction](#introduction)
 	1. [What is the Book a Secure Move API?](#what-is-the-book-a-secure-move-api)
-	1. What is this guide?	
-	1. Who is it for?
-	1. How should this guide be used?
-	1. Other resources - Swagger API, source code, (Confluence for internal)
-	1. Contact details
+	1. [What is this guide?](#what-is-this-guide)
+	1. [Who is it for?](#who-is-it-for)
+	1. [How should this guide be used?](#how-should-this-guide-be-used)
+	1. [Other resources](#other-resources)
+	1. [Contact details](#contact-details)
 1. Definitions
-	1. Words used in this guide and the API
-	1. Entity relationship diagram
-	1. Entity explanation
-1. Architecture of the API
-	1. Diagram
-	1. Security
-	1. JSON API
-	1. HTTP Return Codes
-1. Uses cases with guidance
-	1. Receive a Requested Booking and act upon it
-	1. Search for a Person
-	1. Create a booking
+	1. [Words used in this guide and the API](#words-used-in-this-guide)
+	1. [Entity relationship diagram](#entity-relationship-diagram)
+	1. [Entity explanation](#entity-explanation)
+1. [Architecture of the API](#architecture-of-the-api)
+	1. [Diagram](#diagram)
+	1. [Security](#security)
+	1. [JSON API](#json-api)
+	1. [HTTP Return Codes](#http-return-codes)
+1. [Uses cases with guidance](#use-cases-with-guidance)
+	1. [Receive a Requested Booking and act upon it](#receive-a-requested-booking-and-act-upon-it)
+	1. [Search for a Person](#search-for-a-person)
+	1. [Create a booking](#create-a-booking)
 	1. (Log a journey)
 	1. ...
 	
@@ -30,12 +30,17 @@ This API is part of the solution built in order to create and manage booking req
 
 ## What is this guide?
 This guide is an explanation of how to use the API to accomplish supplier activities
+
 ## Who is it for?
 This guide is aimed at move suppliers, and in particular the teams responsible for integrating with the Book a Secure Move API
+
 ## How should this guide be used?
 The first few sections of this guide should be read and understood up to the use cases. The use cases will be added to over time, and so readers may choose to only read the detail of each use case at the point of implementation.
+
 ## Other resources
-### Swagger API
+### Swagger spec
+> [Swagger](https://swagger.io/docs/specification/2-0/what-is-swagger/) allows you to describe the structure of your APIs so that machines can read them. The Swagger spec for current version of the Book a Secure Move API can be found at:- https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html
+This spec 
 ### source code
 ### Confluence for internal
 ## Contact details
