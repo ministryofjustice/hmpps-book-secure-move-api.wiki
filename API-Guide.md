@@ -28,9 +28,12 @@ This is a guide to using the Book A Secure Move API.
 ## What is the Book a Secure Move API?
 This API is part of the solution built in order to create and manage booking requests to transfer people between locations involved in the justice system. In particular, this API allows suppliers to interact with the booking system, and supports the front-end application (see https://github.com/ministryofjustice/hmpps-book-secure-move-frontend ).
 
-## What is this guide?	
+## What is this guide?
+This guide is an explanation of how to use the API to accomplish supplier activities
 ## Who is it for?
+This guide is aimed at move suppliers, and in particular the teams responsible for integrating with the Book a Secure Move API
 ## How should this guide be used?
+The first few sections of this guide should be read and understood up to the use cases. The use cases will be added to over time, and so readers may choose to only read the detail of each use case at the point of implementation.
 ## Other resources
 ### Swagger API
 ### source code
