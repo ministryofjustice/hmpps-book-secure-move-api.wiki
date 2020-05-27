@@ -39,10 +39,18 @@ The first few sections of this guide should be read and understood up to the use
 
 ## Other resources
 ### Swagger spec
-> [Swagger](https://swagger.io/docs/specification/2-0/what-is-swagger/) allows you to describe the structure of your APIs so that machines can read them. The Swagger spec for current version of the Book a Secure Move API can be found at:- https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html
-This spec 
-### source code
-### Confluence for internal
+> [Swagger](https://swagger.io/docs/specification/2-0/what-is-swagger/) allows you to describe the structure of your APIs so that machines can read them.
+
+The Swagger spec for current version of the Book a Secure Move API can be found at:- https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html
+This spec covers the fine-grained detail of each of the methods and data structures available in the API. Consumers are not necessarily expected to implement all of these. The Swagger spec is instead best used as a reference for those methods and data structures that are required to fulfil a need.
+
+### Source code
+The source code for the Book a Secure Move API is publicly available on GitHub at this URL: https://github.com/ministryofjustice/hmpps-book-secure-move-api
+Please see the Readme in that repository for more information.
+
+### Internal design documentation
+Those working on the API may have access to further design documentation. There is no requirement or desire to make that documentation available elsewhere.
+
 ## Contact details
 # Definitions
 ## Words used in this guide and the API
@@ -53,6 +61,7 @@ This spec
 ## Security
 ## JSON API
 ## HTTP Return Codes
+## Versions
 # Uses cases with guidance
 ## Receive a Requested Booking and act upon it
 ## Search for a Person
