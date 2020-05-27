@@ -53,7 +53,9 @@ Please see the Readme in that repository for more information.
 
 # Definitions
 ## Words used in this guide and the API
-
+### Move
+### Journey
+### 
 
 ## Entity relationship diagram
 
