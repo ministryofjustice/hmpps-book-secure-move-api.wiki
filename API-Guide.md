@@ -1,5 +1,5 @@
 1. [Introduction](#introduction)
-	1. Brief description of what the API is/does
+	1. [What is the Book a Secure Move API?](#what-is-the-book-a-secure-move-api)
 	1. What is this guide?	
 	1. Who is it for?
 	1. how should this guide be used
@@ -24,3 +24,11 @@
 
 # Introduction
 This is a guide to using the Book A Secure Move API.
+
+## What is the Book a Secure Move API?
+This API is part of the solution built in order to create and manage booking requests to transfer people between locations involved in the justice system. In particular, this API allows suppliers to interact with the booking system, and supports the front-end application (see https://github.com/ministryofjustice/hmpps-book-secure-move-frontend ).
+
+
+
+
+See also [[Webhooks|Webhook-notifications]]
