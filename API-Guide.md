@@ -1,4 +1,4 @@
-1. Introduction
+1. [Introduction](#introduction)
 	1. Brief description of what the API is/does
 	1. What is this guide?	
 	1. Who is it for?
@@ -21,3 +21,6 @@
 	1. (Log a journey)
 	1. ...
 	
+
+# Introduction
+This is a guide to using the Book A Secure Move API.
