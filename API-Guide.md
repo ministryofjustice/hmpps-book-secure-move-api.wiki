@@ -25,7 +25,7 @@
 This is a guide to using the Book A Secure Move API.
 
 ## What is the Book a Secure Move API?
-This API is part of the solution built in order to create and manage booking requests to transfer people between locations involved in the justice system. In particular, this API allows suppliers to interact with the booking system, and supports the front-end application (see https://github.com/ministryofjustice/hmpps-book-secure-move-frontend ).
+This API is part of the solution built in order to create and manage booking requests to transfer people between locations involved in the justice system. In particular, this API allows suppliers to interact with the booking system, and supports the front-end application (see <https://github.com/ministryofjustice/hmpps-book-secure-move-frontend>).
 
 ## What is this guide?
 This guide is an explanation of how to use the API to accomplish supplier activities
@@ -38,9 +38,9 @@ The first few sections of this guide should be read and understood up to the use
 
 ## Other resources
 ### Swagger spec
-> [Swagger](https://swagger.io/docs/specification/2-0/what-is-swagger/) allows you to describe the structure of your APIs so that machines can read them.
+> [Swagger](<https://swagger.io/docs/specification/2-0/what-is-swagger/>) allows you to describe the structure of your APIs so that machines can read them.
 
-The Swagger spec for the current version of the Book a Secure Move API can be found at:- <https://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api-docs/index.html>
+The Swagger spec for the current version of the Book a Secure Move API can be found at:- <https://api.bookasecuremove.service.justice.gov.uk/api-docs/index.html>
 
 This spec covers the fine-grained detail of each of the methods and data structures available in the API. Consumers are not necessarily expected to implement all of these. The Swagger spec is instead best used as a reference for those methods and data structures that are required to fulfil a need.
 
