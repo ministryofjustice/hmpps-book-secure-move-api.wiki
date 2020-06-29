@@ -110,7 +110,7 @@ As part of a Move or a Journey, there may be a need to record that something has
 
 ### Entity relationship diagram
 
-[[images/Entity-Relationship-Diagram.png]]
+![Entity Relationship Diagram](images/Entity-Relationship-Diagram.png)
 
 ### Entity explanation
 
@@ -155,5 +155,3 @@ The flow for this is as follows:-
 ### Create a booking
 
 ### (Log a journey)
-
-
