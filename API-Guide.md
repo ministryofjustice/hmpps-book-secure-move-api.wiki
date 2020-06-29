@@ -58,9 +58,15 @@ Please see the Readme in that repository for more information.
 
 # Definitions
 ## Words used in this guide and the API
+### Person (and People)
+The whole service is designed around moving people safely. The people in this context may be prisoners, detainees or youths. In this guide, we will refer to Person (plural either People or Persons) when we mean whichever type of prisoner, detainee or youth is being moved around.
 ### Move
+The unit of reference when booking a location transfer for a Person will be a Move. This could be one of a number of different types of Move (for example Prison to Court, Court to Prison, Prison to Prison, and others), and encapsulates the intended start and end location, regardless of intermediate stops.
 ### Journey
-### 
+A Journey is a unit of travel from one location to another that forms a part of a Move. There will always be at least one Journey as part of a completed Move, but in some cases more. For example, a Move that takes place over two days will often have a Journey from the start location to a holding location, followed by another Journey from the holding location to the end location.
+### Location
+Each of the Moves and Journeys within the service have a start point and an end point. These are Locations. In this service, every Location is pre-defined (with the exception of some unplanned emergencies), where the reference data comes from NOMIS. Locations are normally Police Stations (Custody Suites), Prisons, Courts, Secure Children's Homes (SCH), Secure Training Centres (STCs) and Young Offender Institutions (YOIs)
+###
 
 ## Entity relationship diagram
 
