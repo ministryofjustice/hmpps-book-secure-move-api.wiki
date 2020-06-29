@@ -110,6 +110,8 @@ As part of a Move or a Journey, there may be a need to record that something has
 
 ### Entity relationship diagram
 
+[[images/Entity-Relationship-Diagram.png]]
+
 ### Entity explanation
 
 ** not sure if needed - check after diagram present
