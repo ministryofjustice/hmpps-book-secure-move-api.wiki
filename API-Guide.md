@@ -120,7 +120,7 @@ As part of a Move or a Journey, there may be a need to record that something has
 
 ### Diagram
 
-(to include: documents)
+![High Level View](images/Supplier-High-Level-View.png)
 
 ### Security
 
