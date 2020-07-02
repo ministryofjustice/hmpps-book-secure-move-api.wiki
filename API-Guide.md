@@ -25,6 +25,7 @@
     1. [Create a booking](#create-a-booking)
     1. [Redirect in-progress move](#redirect-in-progress-move)
     1. (Log a journey)
+    1. (Allocations)
     1. ...
 
 ## Introduction
@@ -77,7 +78,7 @@ The whole service is designed around moving people safely. The people in this co
 
 #### Move
 
-The unit of reference when booking a location transfer for a Person will be a Move. This could be one of a number of different types of Move (for example Prison to Court, Court to Prison, Prison to Prison, and others), and encapsulates the intended start and end location, regardless of intermediate stops.
+The unit of reference when booking a location transfer for a Person will be a Move. This could be one of a number of different types of Move (for example Prison to Court, Court to Prison, Prison to Prison, and others), and encapsulates the purpose for the move, as well as the intended start and end location, regardless of intermediate stops. A Person may have multiple Moves on the same day - especially if they are for a different purpose. It is also possible that a Move could last for longer than a single day if it starts late at night and overnight lodging is necessary.
 
 #### Journey
 
@@ -135,7 +136,87 @@ For production environments, API keys must be transferred securely. The recommen
 
 #### API Credentials
 
-to be completed
+##### OAuth2 Client Credentials
+
+Supplier systems will authenticate with the APIs using OAuth2.
+
+Each Supplier will be given
+
+* A client ID
+* A client secret
+
+These will be sent to the authorization server, and exchanged for a token, using the OAuth2 client credentials grant type:
+
+```HTTP
+POST /token HTTP/1.1
+Host: authorization-server.com
+grant_type=client_credentials
+&client_id=xxxxxxxxxx
+&client_secret=xxxxxxxxxx
+```
+
+The token will be supplied with an expiry time (60 minutes in this example), after which a new token must be requested.
+
+```HTTP
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "access_token": "MTQ0NjJkZmQ5OTM2NDE1ZTZjNGZmZjI3",
+  "token_type": "bearer",
+  "expires_in": 3600
+}
+```
+
+This token can then be used as a Bearer token to authorize requests to the API.
+
+```HTTP
+GET /ping HTTP/1.1
+Host: pecs-platform.example.com
+Authorization: Bearer MTQ0NjJkZmQ5OTM2NDE1ZTZjNGZmZjI3
+```
+
+##### Auth Failure
+
+If the supplied credentials are invalid, the OAuth2 spec requires that we return the following response.
+
+```HTTP
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error":"invalid_client"
+}
+```
+
+##### Credential Rotation
+
+Provision will be made to allow these credentials to be replaced and rotated.
+
+This will mean that two Client Secrets may be in use at the same time, and both can be used to create a token.
+
+Once the Supplier’s systems have been updated to use the new Client Secret, the old Client Secret will be disabled, at which point it will no longer work to create a Token.
+
+##### Token Expiry
+
+Once the Token expires, it will give a “401 Unauthorized” error
+
+```HTTP
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "errors": [
+    {
+      "status": "401",
+      "title": "unauthorized",
+      "detail": "Token invalid"
+    }
+  ]
+}
+```
+
+The Supplier’s System should now request a new Token.
 
 #### User information
 
@@ -152,6 +233,10 @@ to be completed
 In order to supply a stable, secure, safe, and reliable service, Suppliers systems will need to be resilient to system outages, and in extreme cases to failover to paper based processes.
 
 ### Idempotency
+
+Moving is event based and asynchronous.
+
+We must assume that Events can be received out of order and with variable latency (from  milliseconds in the best case, to multiple days when things go wrong).
 
 ## Uses cases with guidance
 
