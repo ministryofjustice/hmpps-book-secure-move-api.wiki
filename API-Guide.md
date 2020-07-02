@@ -1,6 +1,8 @@
 # API Guide
 
-    Status: Work In Progress
+```
+Status: Work In Progress
+```
 
 1. [Introduction](#introduction)
     1. [What is the Book a Secure Move API?](#what-is-the-book-a-secure-move-api)
