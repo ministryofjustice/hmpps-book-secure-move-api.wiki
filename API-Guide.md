@@ -199,7 +199,7 @@ Once the Supplier’s systems have been updated to use the new Client Secret, th
 
 ##### Token Expiry
 
-Once the Token expires, it will give a “401 Unauthorized” error
+Once the Token expires, it will give a “**401 Unauthorized**” error
 
 ```HTTP
 HTTP/1.1 401 Unauthorized
