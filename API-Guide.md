@@ -150,8 +150,8 @@ Each Supplier will be given
 These will be sent to the authorization server, and exchanged for a token, using the OAuth2 client credentials grant type:
 
 ```HTTP
-POST /token HTTP/1.1
-Host: authorization-server.com
+POST /oauth/token HTTP/1.1
+Host: pecs-platform.example.com
 grant_type=client_credentials
 &client_id=xxxxxxxxxx
 &client_secret=xxxxxxxxxx
@@ -220,15 +220,107 @@ Content-Type: application/json
 
 The Supplier’s System should now request a new Token.
 
+#### End User Authentication
+
+Supplier Systems must use secure mechanisms to authenticate and authorise all end users.
+
 #### User information
 
 to be completed
 
 ### JSON API
 
+#### Content Type
+
+There is a separation between the Authentication APIs and the PECS APIs.
+
+The Authentication endpoints use standard OAuth2, and therefore use the standard JSON content type.
+
+`Content-Type: application/json`
+
+The PECS API endpoints follow the JSON:API 1.0 spec (https://jsonapi.org).
+
+All requests should set the JSON:API Content Type.
+
+`Content-Type: application/vnd.api+json`
+
+There may also be a benefit in using JSON:API tooling to automatically navigate and parse the JSON responses.
+
+#### Single Resources
+
+A typical Single Resource response looks like this:
+
+```JSON
+{
+  "data": {
+    // ids are uuids represented as strings
+    "id": "c55edcaa-f27f-4a2e-bde9-37a70f939665",
+
+    // this typically matches the resource path - eg. /api/v1/moves/{id}
+    "type": "moves"
+
+    // the attributes are listed here
+    "attributes": {
+
+      // note this "type" is an attribute of the Move
+      // and does not conflict with the above "type" that states it is a "move"
+      "type": "prison_to_court",
+
+      // for simplicity attributes may be included in the response
+      // and nested many levels deep
+      "person": {
+        "id": "5da78c83-4882-4704-a015-78d350d4618b",
+        "details": {
+          "surname": "Ting",
+          "forenames": "Tess T"
+        }
+      }
+    }
+  }
+}
+```
+
+#### Multiple Resources
+
+When multiple Resources are returned, they will be sent as an array inside the data field.
+
+The structure of each Resource is the same as for a Single Resource.
+
+```JSON
+{
+  "data": [
+    // each resource specified its type, id, and attributes
+    {
+      "type": "organisations",
+      "id": "example-supplier",
+      "attributes": {
+        "label": "Example Supplier",
+        "description": "Example Supplier PLC - Justice Division"
+      }
+    },
+    {
+      "type": "organisations",
+      "id": "moj",
+      "attributes": {
+        "label": "MOJ",
+        "description": "Ministry of Justice and associated bodies"
+      }
+    }
+  ]
+}
+```
+
 ### HTTP Return Codes
 
-### Versions
+### Versioning
+
+to be completed
+From Version 2 of the API onwards, versioning is accomplished using part of the header:
+The previous V1 path-style versioning will be (may already be) deprecated.
+
+### Breaking versus non-breaking changes
+
+to be completed from assurance doc
 
 ### Resilience
 
