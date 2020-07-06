@@ -256,7 +256,7 @@ A typical Single Resource response looks like this:
     // ids are uuids represented as strings
     "id": "c55edcaa-f27f-4a2e-bde9-37a70f939665",
 
-    // this typically matches the resource path - eg. /api/v1/moves/{id}
+    // this typically matches the resource path - eg. /api/moves/{id}
     "type": "moves"
 
     // the attributes are listed here
@@ -341,11 +341,11 @@ This can easily be increased by setting the `page[size]` parameter, however, the
     }
   ],
   "links": {
-    "self": "https://pecs-platform.example.com/api/v1/moves?page[number]=3&page[size]=1",
-    "first": "https://pecs-platform.example.com/api/v1/moves?page[number]=1&page[size]=1",
-    "prev": "https://pecs-platform.example.com/api/v1/moves?page[number]=2&page[size]=1",
-    "next": "https://pecs-platform.example.com/api/v1/moves?page[number]=4&page[size]=1",
-    "last": "https://pecs-platform.example.com/api/v1/moves?page[number]=42&page[size]=1"
+    "self": "https://pecs-platform.example.com/api/moves?page[number]=3&page[size]=1",
+    "first": "https://pecs-platform.example.com/api/moves?page[number]=1&page[size]=1",
+    "prev": "https://pecs-platform.example.com/api/moves?page[number]=2&page[size]=1",
+    "next": "https://pecs-platform.example.com/api/moves?page[number]=4&page[size]=1",
+    "last": "https://pecs-platform.example.com/api/moves?page[number]=42&page[size]=1"
   }
 }
 ```
@@ -410,8 +410,7 @@ Content-Type: application/json
       "detail": "surname too long",
       "meta": {
         "attributes": {
-          // Just for illustration, 20 characters is not too long
-          "surname": "Test Test Test Test"
+          "surname": "Just for illustration, 56 characters may not be too long"
         }
       }
     }
