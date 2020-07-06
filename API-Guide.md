@@ -310,7 +310,138 @@ The structure of each Resource is the same as for a Single Resource.
 }
 ```
 
-### HTTP Return Codes
+#### Pagination
+
+When an endpoint returns a large number of resources, it will be paginated.
+
+Paginated resources include metadata on the total number of pages, and includes links to access the first, last, next, and previous pages.
+
+By default all paginated resources will use a page size of 20.
+
+This can easily be increased by setting the `page[size]` parameter, however, the Platform will set a maximum page size for each resource, depending on performance and payload size.
+
+```jsonc
+{
+  "meta": {
+    // the number of pages
+    "total_pages": 42,
+
+    // the number of records
+    "total_count": 42,
+
+    // the current set page size (may be defaulted)
+    "page_size": 1,
+    // the current set page number (defaults to 1)
+    "page_number": 3
+  },
+  "data": [
+    {
+      "id": "c55edcaa-f27f-4a2e-bde9-37a70f939665",
+      "type": "moves"
+    }
+  ],
+  "links": {
+    "self": "https://pecs-platform.example.com/api/v1/moves?page[number]=3&page[size]=1",
+    "first": "https://pecs-platform.example.com/api/v1/moves?page[number]=1&page[size]=1",
+    "prev": "https://pecs-platform.example.com/api/v1/moves?page[number]=2&page[size]=1",
+    "next": "https://pecs-platform.example.com/api/v1/moves?page[number]=4&page[size]=1",
+    "last": "https://pecs-platform.example.com/api/v1/moves?page[number]=42&page[size]=1"
+  }
+}
+```
+
+#### Dates and Times
+
+Dates and Times should be represented as strings according to the format specified by ISO8601.
+
+For example, a date and timestamp should be formatted as below:
+
+```jsonc
+{
+  "date": "2020-08-29",
+  "time_with_zone": "2020-08-29T14:52:41+01:00",
+  "time_in_utc": "2020-08-29T13:52:41Z"
+}
+```
+
+### HTTP Status Codes
+
+We will use HTTP status codes to express errors semantically.
+
+#### General Statuses
+
+* 200 - everything is ok
+* 201 - everything is ok, and we've created a resource
+* 202 - the data has been accepted, but will be processed later
+* 204 - everything is ok, but there's no content to return
+* 404 - the page or resource doesn't exist
+
+#### Data Errors
+
+* 400 - the data sent is incomplete or malformed - maybe a missing or unsupported parameter
+* 422 - the data sent is complete and formatted correctly, but invalid - eg a number is too large
+* 409 - the data is valid, but there is a conflict - most likely the resource already exists
+
+#### Authentication Errors
+
+* 401 - the token is invalid or expired - get a new token
+* 403 - the token is valid, but permissions are insufficient - speak to us
+
+#### Error Statuses
+
+* 500 - unexpected error - try again with backoff
+* 503 - the servers are temporarily unavailable - try again with backoff
+
+### Error Messages
+
+Error responses are presented as an array of error messages.
+
+We will add details and metadata to help explain the error.
+
+```HTTP
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "errors": [
+    {
+      "status": "422",
+      "title": "validation failed",
+      "detail": "surname too long",
+      "meta": {
+        "attributes": {
+          // Just for illustration, 20 characters is not too long
+          "surname": "Test Test Test Test"
+        }
+      }
+    }
+  ]
+}
+```
+
+Multiple errors may be expressed in the same response.
+
+In the case that there are multiple errors of different kinds, the most appropriate status code will be used.
+
+```HTTP
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "errors": [
+    {
+      "status": "422",
+      "title": "validation failed",
+      "detail": "surname too long"
+    },
+    {
+      "status": "400",
+      "title": "invalid date format",
+      "detail": "date of birth was invalid"
+    }
+  ]
+}
+```
 
 ### Versioning
 
