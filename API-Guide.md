@@ -238,7 +238,7 @@ The Authentication endpoints use standard OAuth2, and therefore use the standard
 
 `Content-Type: application/json`
 
-The PECS API endpoints follow the JSON:API 1.0 spec (https://jsonapi.org).
+The PECS API endpoints follow the JSON:API 1.0 spec (<https://jsonapi.org>).
 
 All requests should set the JSON:API Content Type.
 
@@ -250,7 +250,7 @@ There may also be a benefit in using JSON:API tooling to automatically navigate 
 
 A typical Single Resource response looks like this:
 
-```JSON
+```JavaScript
 {
   "data": {
     // ids are uuids represented as strings
@@ -286,7 +286,7 @@ When multiple Resources are returned, they will be sent as an array inside the d
 
 The structure of each Resource is the same as for a Single Resource.
 
-```JSON
+```JS
 {
   "data": [
     // each resource specified its type, id, and attributes
