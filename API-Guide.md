@@ -250,7 +250,7 @@ There may also be a benefit in using JSON:API tooling to automatically navigate 
 
 A typical Single Resource response looks like this:
 
-```yaml
+```jsonc
 {
   "data": {
     // ids are uuids represented as strings
@@ -286,10 +286,10 @@ When multiple Resources are returned, they will be sent as an array inside the d
 
 The structure of each Resource is the same as for a Single Resource.
 
-```yaml
+```jsonc
 {
   "data": [
-    // each resource specified its type, id, and attributes
+    // each resource specifies its type, id, and attributes
     {
       "type": "organisations",
       "id": "example-supplier",
