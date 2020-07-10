@@ -6,11 +6,11 @@
 
 #### 5.1.1 for an existing person with a *prison number* or *police national computer* number
 
-*GIVEN a person with a prison number or police national computer number*  
-*WHEN the supplier wants to move the person from court to prison*  
-*THEN the supplier should call the api as outlined in the example below*
+  *GIVEN a person with a prison number or police national computer number*  
+  *WHEN the supplier wants to move the person from court to prison*  
+  *THEN the supplier should call the api as outlined in the example below*
 
-1. Get the existing person record(s) by searching by *prison number* or *police national computer* number. Note how related objects can be returned by adding a *include* parameter:
+1. Get the existing person record(s) by searching by *prison number* or *police national computer* number. Note how related objects can be returned by adding an `?include` parameter:
 
     ```bash
     curl --request GET \
@@ -633,9 +633,9 @@
 
     NB: multiple steps are required in order to merge custom assessment_answers with the Nomis-synchronised alerts:
 
-    1. Post a blank profile to POST /people/id/profiles
-    1. In your system, combine the desired assessment_answers with those provided from Nomis
-    1. Patch the result back to PATCH /people/id/profiles/id
+    1. Post a blank profile to `POST /people/id/profiles`
+    1. In your system, combine the desired `assessment_answers` with those provided from Nomis
+    1. Patch the result back to `PATCH /people/id/profiles/id`
 
 1. Now that the profile record is available, a new move can be created:
 
@@ -787,7 +787,7 @@
 
     This will return a 204 No Content response.
 
-1. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using a ?include parameter as required to return the full person, profile or location records:
+1. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include`  as required to return the full person, profile or location records:
 
     ```bash
     curl --request GET \
