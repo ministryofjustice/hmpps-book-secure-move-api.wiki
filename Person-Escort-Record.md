@@ -1,0 +1,286 @@
+# Person Escort Record API Calls
+
+The Person Escort Record (PER) is a set of questions that aims to capture detailed information about a person that is being moved. This includes personal details, risk and health information as well as property details. This record also includes any events that are captured during the person’s move as well as handover. The purpose of the PER is to share critical information with the parties involved in moving and receiving the person to ensure the safety of the person, other prisoners and everyone else involved in moving and caring for them.
+
+In the following document we have outlined a **high level** approach to the new Person Escort Record endpoints and how to answer those questions. It is worth noting that this is still a **draft** and subject to change and is being circulated to gather early feedback.
+
+The PER questions must be completed for a secure move. A list of questions, their content and hierarchy, as well as the expected answers will be provided via a "questions and answers" [framework](https://gist.github.com/teneightfive/98a9e4dfbc1dae3a65cbf669227c1f57) as a set of YAML definitions, one for each section. These definitions will describe the questions, their format and validation rules. The supplier can choose to import them (for example to enable them to apply validations themselves) or simply use them as a reference to understand the structure of the questions. The framework will also be used to version different sets of questions in the API.
+
+These question definitions can be versioned (see section on this below).
+
+## Endpoint walkthrough
+
+Given a new profile has been created, and the assessment answers for the profile have been populated. As a supplier I want to be able to:
+
+### Create a new Person Escort Record
+
+Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
+
+```HTTP
+POST /person_escort_records
+{
+  "data": {
+    "type": "person_escort_records",
+    "attributes": {
+      "version": "1.2"
+    },
+    "relationships": {
+      "profile": {
+        "data": {
+          "type": "profiles",
+          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      }
+    }
+  }
+}
+```
+
+Specifying the version will associate the appropriate framework and associated questions matching the version.
+
+When successful, a new PER will be created and associated with the profile and framework:
+
+```jsonc
+  {
+  "data": {
+    "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
+    "type": "person_escort_records",
+    "attributes": {
+      "status": "unstarted",
+      "version": "1.2"
+    },
+    "relationships": {
+      "profile": {
+        "data": {
+          "type": "profiles",
+          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      },
+      "responses": {
+        "data": [
+          {
+            "type": "framework_responses",
+            "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31"
+          },
+          {
+            "type": "framework_responses",
+            "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840"
+          }
+        ]
+      },
+      "framework": {
+        "data": {
+          "type": "frameworks",
+          "id": "9977ce8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      }
+    }
+  }
+}
+```
+
+The responses will be created unanswered and will be based on the version of the framework that was supplied during creation, or the latest framework if no version was supplied. Each response will have a relationship to the question and the questions will show the relationship to any dependent questions.
+
+### Get an existing PER
+
+Given an existing PER with id: "f0a91e16-1b0e-4e1f-93fe-319dda9933e6", use the following endpoint to get a PER with all the responses associated to the relevant questions:
+
+```HTTP
+GET /person_escort_records/:recordId
+
+{
+  "data": {
+    "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
+    "type": "person_escort_records",
+    "attributes": {
+      "version": "1.2",
+      "status": "unstarted"
+    },
+    "relationships": {
+      "profile": {
+        "data": {
+          "type": "profiles",
+          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      },
+      "responses": {
+        "data": [
+          {
+            "type": "framework_responses",
+            "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31"
+          },
+          {
+            "type": "framework_responses",
+            "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840"
+          }
+        ]
+      },
+      "framework": {
+        "data": {
+          "type": "frameworks",
+          "id": "9977ce8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      }
+
+    }
+  },
+  "included": [
+    {
+      "type": "framework_responses",
+      "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+      "attributes": {...},
+      "relationships": {
+        "question": {
+          "data": {
+            "type": "framework_questions",
+            "id": "81b16573-db3c-4daa-aa56-42e7b2e20f31"
+          }
+        }
+      }
+    },
+    {
+      "type": "framework_responses",
+      "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840",
+      "attributes": {...},
+      "relationships": {
+        "question": {
+          "data": {
+            "type": "framework_questions",
+            "id": "b268h1hh-a7cd-443b-8e52-9c3440ead760"
+          }
+        }
+      }
+    },
+    {
+      "type": "frameworks",
+      "id": "9977ce8e-e9ad-4ca3-9977-9bf69e3b6154",
+      "attributes": {...},
+      "relationships": {
+        "questions": {
+          "data": [
+            {
+              "type": "framework_questions",
+              "id": "b268h1hh-a7cd-443b-8e52-9c3440ead760"
+            },
+            {
+              "type": "framework_questions",
+              "id": "b268h1hh-a7cd-443b-8e52-9c3440ead760"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
+### Submit a response for a PER question
+
+To answer a question, a value can be passed to the response using the following endpoint:
+
+```HTTP
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": "yes"
+    }
+  }
+}
+```
+
+When successful, a response will now be marked as answered with the given value. If an invalid answer was otherwise supplied, a validation error will be returned instead.
+
+### Completing the PER
+
+When all responses for questions have been provided, a PER can now be signed-off to mark completion, using the following endpoint:
+
+```HTTP
+PATCH /person_escort_records/:recordId
+{
+  "data": {
+    "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
+    "type": "person_escort_records",
+    "attributes": {
+      "status": "confirmed"
+    }
+  }
+}
+```
+
+The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions.
+
+### Submitting an entire PER
+
+The approach above requires a response to be sent for each question, and for dependent questions this may necessitate waiting for the response to the first request before sending another, depending on the payload received. If this approach is not preferable, we can also develop an endpoint to submit a PER in a single request. We would need to consider how validation would work for this.
+
+Since JSON:API does not formally support BULK endpoints and does not have an official specification, we might consider looking into previously supported extensions for BULK endpoints found [here](https://github.com/json-api/json-api/blob/9c7a03dbc37f80f6ca81b16d444c960e96dd7a57/extensions/bulk/index.md).
+
+This would entail supporting the endpoint: PATCH /framework_responses with the ability to specify the bulk extension in the headers:
+
+```HTTP
+Content-Type: application/vnd.api+json; ext=bulk
+Accept: application/vnd.api+json; ext=bulk
+```
+
+The following endpoint then can accept all responses for the PER at once:
+
+```jsonc
+{
+  "data": [
+    {
+      "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+      "type": "framework_responses",
+      "attributes": {
+        "value": "Yes"
+      }
+    },
+    {
+      "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840",
+      "type": "framework_responses",
+      "attributes": {
+        "value": "No"
+      }
+    }
+  ]
+}
+```
+
+If all responses are valid, all responses will be submitted and updated with their respective values, otherwise the relevant validation errors will be returned.
+
+### Reuse the PER for a different move
+
+If an existing Person Escort Record is to be reused for a different move (e.g. a return move), the following endpoint can accept an existing profile associated to the PER when creating the new move.
+
+Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
+
+```HTTP
+POST /moves
+{
+  "data": {
+    "type": "moves",
+    "attributes": {...},
+    "relationships": {
+      "profiles": {
+        "type": "profiles",
+        "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+      }
+    }
+  }
+}
+```
+
+If successful the move will now be associated to the same profile, assessment answers and PER as the previous move.
+
+## Question versioning
+
+To support changes to the PER such as adding or removing a question or changing the structure of sections, we will be providing support for multiple versions of question sets and their responses. This allows for us to support previous versions of questions for an agreed period of time.
+
+Versioning for the PER question definitions will be separate from API versioning because the API will not change when only changing the PER questions or definitions.
+
+## Further discussions and communication
+
+To invite further discussions and feedback, we propose that both the technical supplier teams as well as the API teams communicate directly via Slack to shorten the feedback loop and to allow for technical questions and concerns to be addressed quickly and efficiently.
