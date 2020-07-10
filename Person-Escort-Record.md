@@ -41,7 +41,7 @@ Specifying the version will associate the appropriate framework and associated q
 When successful, a new PER will be created and associated with the profile and framework:
 
 ```jsonc
-  {
+{
   "data": {
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
     "type": "person_escort_records",
