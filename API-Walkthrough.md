@@ -1,25 +1,35 @@
 # MOVES API WALKTHROUGH
+
 # 5. Creating Prison Remand Moves
+
 ## 5.1 From Court to a Prison
+
 ### 5.1.1 for an existing person with a *prison number* or *police national computer* number
+
 *GIVEN a person with a prison number or police national computer number*
 *WHEN the supplier wants to move the person from court to prison*
 *THEN the supplier should call the api as outlined in the example below*
+
 1. Get the existing person record(s) by searching by *prison number* or *police national computer* number. Note how related objects can be returned by adding a *include* parameter:
+
 ```bash
 curl --request GET \
   --url 'http://server/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles' \
   --header 'accept: application/vnd.api+json; version=2' \
   --header 'authorization: Bearer XXX'
 ```
+
 or, to search by police national computer number:
+
 ```bash
 curl --request GET \
   --url 'http://server/api/people?filter%5Bpolice_national_computer%5D=14%2F120018R&include=profiles' \
   --header 'accept: application/vnd.api+json; version=2' \
   --header 'authorization: Bearer XXX'
 ```
+
 This method will return a list of matching person records. Where there are multiple records, review them and select the most appropriate one.
+
 ```jsonc
  {
   "data": [
@@ -169,9 +179,9 @@ curl --request POST \
   --header 'content-type: application/vnd.api+json' \
   --header 'idempotency-key: 5beb8591-6b30-4ab2-8753-21346d1743ab' \
   --data '{"data":
-	{
-		"type": "profiles"
-	}
+ {
+  "type": "profiles"
+ }
 }'
 ```
 
@@ -295,12 +305,12 @@ curl --request POST \
   --header 'content-type: application/vnd.api+json' \
   --header 'idempotency-key: 2915eea5-557d-4bf3-9530-d957347e7f20' \
   --data '{"data":
-	{
-    "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-		"type": "profiles",
-		"attributes": {
-			"assessment_answers": [
-				 {
+ {
+  "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
+  "type": "profiles",
+  "attributes": {
+   "assessment_answers": [
+     {
           "title": "Escape",
           "comments": "Very good at climbing fences and picking locks",
           "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
@@ -308,9 +318,9 @@ curl --request POST \
           "key": "escape",
           "imported_from_nomis": false
         }
-			]
-		}
-	}
+   ]
+  }
+ }
 }'
 ```
 
@@ -562,12 +572,12 @@ curl --request PATCH \
   --header 'content-type: application/vnd.api+json' \
   --header 'idempotency-key: 1915eea5-557d-4bf3-9530-d957347e7f20' \
   --data '{"data":
-	{
+ {
     "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-		"type": "profiles",
-		"attributes": {
-			"assessment_answers": [
-				 {
+  "type": "profiles",
+  "attributes": {
+   "assessment_answers": [
+     {
           "title": "Escape",
           "comments": "Not very good at climbing fences and picking locks",
           "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
@@ -575,12 +585,11 @@ curl --request PATCH \
           "key": "escape",
           "imported_from_nomis": false
         }
-			]
-		}
-	}
+   ]
+  }
+ }
 }'
 ```
-
 
 Which returns the updated profile record as:
 
@@ -751,7 +760,9 @@ curl --request POST \
 ```
 
 This will return a 204 No Content response.
+
 5. Journeys should be added to move: please see the separate Journey API walkthrough document.
+
 6. The move can be started, changing its status from "booked" to “in_transit” by calling the `start` endpoint:
 
 ```bash
@@ -762,13 +773,13 @@ curl --request POST \
   --header 'content-type: application/vnd.api+json' \
   --header 'idempotency-key: 45a97e52-dc12-4ad5-a47f-fd02e888942c' \
   --data '{
-	"data": {
-		"type": "starts",
-		"attributes": {
-			"timestamp": "2020-07-07T15:40:46.853Z",
-			 "notes": "van on the way"
-		}
-	}
+ "data": {
+  "type": "starts",
+  "attributes": {
+   "timestamp": "2020-07-07T15:40:46.853Z",
+    "notes": "van on the way"
+  }
+ }
 }'
 ```
 
@@ -977,13 +988,13 @@ curl --request POST \
   --header 'content-type: application/vnd.api+json' \
   --header 'idempotency-key: 42d19c1f-a741-4fe8-910d-07ffc832aef8' \
   --data '{
-	"data": {
-		"type": "completes",
-		"attributes": {
-			"timestamp": "2020-07-07T16:19:17.163Z",
-			 "notes": "move completed successfully"
-		}
-	}
+ "data": {
+  "type": "completes",
+  "attributes": {
+   "timestamp": "2020-07-07T16:19:17.163Z",
+    "notes": "move completed successfully"
+  }
+ }
 }'
 ```
 
@@ -996,6 +1007,7 @@ This will return a 204 No Content response.
 *WHEN  there is no existing allocation or move request*
 *THEN the supplier should create the necessary records via the API*
 NB: these requests are only supported in the version 2 endpoint. Be sure to set the Accept header as `application/vnd.api+json; version=2` to use version 2.
+
 1. Create a move in a requested state without a profile
 
 ```bash
@@ -1040,6 +1052,7 @@ curl --request POST \
   }
 }'
 ```
+
 Some time later when the prisoner to be transferred is identified by their prison_number
 2. Find the person by their prison_number (for example, other identifiers can be used)
 3. Create a profile for the person
