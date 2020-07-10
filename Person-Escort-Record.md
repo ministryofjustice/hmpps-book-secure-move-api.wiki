@@ -83,7 +83,7 @@ The responses will be created unanswered and will be based on the version of the
 
 ### Get an existing PER
 
-Given an existing PER with id: "`f0a91e16-1b0e-4e1f-93fe-319dda9933e6`", use the following endpoint to get a PER with all the responses associated to the relevant questions:
+Given an existing PER with id: `f0a91e16-1b0e-4e1f-93fe-319dda9933e6`, use the following endpoint to get a PER with all the responses associated to the relevant questions:
 
 ```jsonc
 GET /person_escort_records/:recordId
@@ -255,7 +255,7 @@ If all responses are valid, all responses will be submitted and updated with the
 
 If an existing Person Escort Record is to be reused for a different move (e.g. a return move), the following endpoint can accept an existing profile associated to the PER when creating the new move.
 
-Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
+Given an existing profile with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154` which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
 
 ```jsonc
 POST /moves
