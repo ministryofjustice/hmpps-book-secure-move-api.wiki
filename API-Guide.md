@@ -458,9 +458,39 @@ In order to supply a stable, secure, safe, and reliable service, Suppliers syste
 
 ### Idempotency
 
-Moving is event based and asynchronous.
+Moving is event-based and recorded asynchronously.
 
 We must assume that Events can be received out of order and with variable latency (from  milliseconds in the best case, to multiple days when things go wrong).
+
+Our APIs will receive events, potentially out-of-order, and reassemble them into an accurate depiction of events.
+
+To avoid any duplication of Event updates, each endpoint accepts an *Idempotency* header.
+
+```HTTP
+IDEMPOTENCY-KEY: aaacd97f-cf69-438d-b387-db3bffd1363c
+```
+
+This can be set to any value, and we will ensure that no two requests are accepted with the same key for a reasonable amount of time (currently: 1 hour).
+
+In the case that the IDEMPOTENCY-KEY has already been used within the time period, an error will be returned:
+
+```HTTP
+HTTP/1.1 409 Conflict
+
+{
+  "errors": [
+    {
+      "status": "409",
+      "title": "conflict",
+      "detail": "IDEMPOTENCY-KEY already used"
+    }
+  ]
+}
+```
+
+### Creating objects
+
+to be completed and added to index
 
 ## Uses cases with guidance
 
