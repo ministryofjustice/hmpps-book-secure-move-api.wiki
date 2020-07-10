@@ -14,7 +14,7 @@ Given a new profile has been created, and the assessment answers for the profile
 
 ### Create a new Person Escort Record
 
-Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
+Given an existing profile with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`, the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
 
 ```jsonc
 POST /person_escort_records
