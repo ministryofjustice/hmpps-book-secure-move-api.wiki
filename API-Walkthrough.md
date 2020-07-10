@@ -155,9 +155,11 @@ This method will return a list of matching person records. Where there are multi
 
 2. Create a new profile record for the person
 
-NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods. 
+NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods.
+
 NB: for people with a *prison_number*, creating a profile without assessment answers will trigger an initial synchronisation with Nomis. Creating a profile with assessment answers **will not trigger a synchronisation with Nomis** (NOTE:  This behaviour is currently being implemented and will be rolled out shortly).
-To create a profile pre-filled with the Nomis alerts, for people with a prison_number, simply post a blank profile to the POST /people/id/profiles endpoint:
+
+To create a profile pre-filled with the Nomis alerts, for people with a prison_number, simply post a blank profile to the `POST /people/id/profiles` endpoint:
 
 ```bash
 curl --request POST \
@@ -283,7 +285,7 @@ This returns a new profile record, pre-populated with Nomis alerts:
 }
 ```
 
-To create a profile record with specified assessment answers, post a detailed record to the POST /people/id/profiles endpoint. This **will not synchronise with Nomis**:
+To create a profile record with specified assessment answers, post a detailed record to the `POST /people/id/profiles` endpoint. This **will not synchronise with Nomis**:
 
 ```bash
 curl --request POST \
@@ -352,7 +354,7 @@ This returns the new profile record as specified:
 }
 ```
 
-NB: For a list of all assessment questions, call the GET /reference/assessment_questions endpoint:
+NB: For a list of all assessment questions, call the `GET /reference/assessment_questions` endpoint:
 
 ```bash
 curl --request GET \
@@ -550,7 +552,7 @@ Which returns:
 }
 ```
 
-An existing profile may be updated (overriding any pre-filled alerts from Nomis) by patching the record via the PATCH /people/id/profiles/id endpoint. This **will not synchronise with Nomis**:
+An existing profile may be updated (overriding any pre-filled alerts from Nomis) by patching the record via the `PATCH /people/id/profiles/id` endpoint. This **will not synchronise with Nomis**:
 
 ```bash
 curl --request PATCH \
@@ -729,7 +731,7 @@ This returns the new move record:
 }
 ```
 
-4. The new move can then be accepted changing its status from "requested" to “booked” by calling the accept endpoint:
+4. The new move can then be accepted changing its status from "requested" to “booked” by calling the `accept` endpoint:
 
 ```bash
 curl --request POST \
@@ -750,7 +752,7 @@ curl --request POST \
 
 This will return a 204 No Content response.
 5. Journeys should be added to move: please see the separate Journey API walkthrough document.
-6. The move can be started, changing its status from "booked" to “in_transit” by calling the start endpoint:
+6. The move can be started, changing its status from "booked" to “in_transit” by calling the `start` endpoint:
 
 ```bash
 curl --request POST \
@@ -772,7 +774,7 @@ curl --request POST \
 
 This will return a 204 No Content response.
 
-7. Optionally, the current move record can be inspected at any time by calling the get move endpoint, using a ?include parameter as required to return the full person, profile or location records:
+7. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using a ?include parameter as required to return the full person, profile or location records:
 
 ```bash
 curl --request GET \
@@ -965,7 +967,7 @@ Which returns:
 }
 ```
 
-8. Finally, the move can be completed, changing its status from "in_transit" to “completed” by posting to the complete event endpoint:
+8. Finally, the move can be completed, changing its status from "in_transit" to “completed” by posting to the `complete event` endpoint:
 
 ```bash
 curl --request POST \
@@ -993,7 +995,7 @@ This will return a 204 No Content response.
 *GIVEN  the MoJ has requested the supplier move an unspecified person from A to B*
 *WHEN  there is no existing allocation or move request*
 *THEN the supplier should create the necessary records via the API*
-NB: these requests are only supported in the version 2 endpoint. Be sure to set the Accept header as ‘application/vnd.api+json; version=2’ to use version 2.
+NB: these requests are only supported in the version 2 endpoint. Be sure to set the Accept header as `application/vnd.api+json; version=2` to use version 2.
 1. Create a move in a requested state without a profile
 
 ```bash
