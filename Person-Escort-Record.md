@@ -16,7 +16,7 @@ Given a new profile has been created, and the assessment answers for the profile
 
 Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
 
-```HTTP
+```jsonc
 POST /person_escort_records
 {
   "data": {
@@ -85,7 +85,7 @@ The responses will be created unanswered and will be based on the version of the
 
 Given an existing PER with id: "f0a91e16-1b0e-4e1f-93fe-319dda9933e6", use the following endpoint to get a PER with all the responses associated to the relevant questions:
 
-```HTTP
+```jsonc
 GET /person_escort_records/:recordId
 
 {
@@ -178,7 +178,7 @@ GET /person_escort_records/:recordId
 
 To answer a question, a value can be passed to the response using the following endpoint:
 
-```HTTP
+```jsonc
 PATCH /framework_responses/:responseId
 
 {
@@ -198,7 +198,7 @@ When successful, a response will now be marked as answered with the given value.
 
 When all responses for questions have been provided, a PER can now be signed-off to mark completion, using the following endpoint:
 
-```HTTP
+```jsonc
 PATCH /person_escort_records/:recordId
 {
   "data": {
@@ -257,7 +257,7 @@ If an existing Person Escort Record is to be reused for a different move (e.g. a
 
 Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
 
-```HTTP
+```jsonc
 POST /moves
 {
   "data": {
