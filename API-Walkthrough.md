@@ -787,7 +787,7 @@
 
     This will return a 204 No Content response.
 
-1. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include`  as required to return the full person, profile or location records:
+1. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include` parameter as required to return the full person, profile or location records:
 
     ```bash
     curl --request GET \
