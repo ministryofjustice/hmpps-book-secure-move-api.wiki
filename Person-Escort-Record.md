@@ -14,7 +14,7 @@ Given a new profile has been created, and the assessment answers for the profile
 
 ### Create a new Person Escort Record
 
-Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
+Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
 
 ```jsonc
 POST /person_escort_records
@@ -83,7 +83,7 @@ The responses will be created unanswered and will be based on the version of the
 
 ### Get an existing PER
 
-Given an existing PER with id: "f0a91e16-1b0e-4e1f-93fe-319dda9933e6", use the following endpoint to get a PER with all the responses associated to the relevant questions:
+Given an existing PER with id: "`f0a91e16-1b0e-4e1f-93fe-319dda9933e6`", use the following endpoint to get a PER with all the responses associated to the relevant questions:
 
 ```jsonc
 GET /person_escort_records/:recordId
@@ -219,7 +219,7 @@ The approach above requires a response to be sent for each question, and for dep
 
 Since JSON:API does not formally support BULK endpoints and does not have an official specification, we might consider looking into previously supported extensions for BULK endpoints found [here](https://github.com/json-api/json-api/blob/9c7a03dbc37f80f6ca81b16d444c960e96dd7a57/extensions/bulk/index.md).
 
-This would entail supporting the endpoint: PATCH /framework_responses with the ability to specify the bulk extension in the headers:
+This would entail supporting the endpoint: `PATCH /framework_responses` with the ability to specify the bulk extension in the headers:
 
 ```HTTP
 Content-Type: application/vnd.api+json; ext=bulk
@@ -255,7 +255,7 @@ If all responses are valid, all responses will be submitted and updated with the
 
 If an existing Person Escort Record is to be reused for a different move (e.g. a return move), the following endpoint can accept an existing profile associated to the PER when creating the new move.
 
-Given an existing profile with id: "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
+Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
 
 ```jsonc
 POST /moves
