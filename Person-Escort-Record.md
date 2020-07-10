@@ -6,7 +6,7 @@ In the following document we have outlined a **high level** approach to the new 
 
 The PER questions must be completed for a secure move. A list of questions, their content and hierarchy, as well as the expected answers will be provided via a "questions and answers" [framework](https://gist.github.com/teneightfive/98a9e4dfbc1dae3a65cbf669227c1f57) as a set of YAML definitions, one for each section. These definitions will describe the questions, their format and validation rules. The supplier can choose to import them (for example to enable them to apply validations themselves) or simply use them as a reference to understand the structure of the questions. The framework will also be used to version different sets of questions in the API.
 
-These question definitions can be versioned (see section on this below).
+The question definitions will be [versioned](#question-versioning).
 
 ## Endpoint walkthrough
 
