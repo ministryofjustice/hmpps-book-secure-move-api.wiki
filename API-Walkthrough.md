@@ -6,8 +6,8 @@
 
 #### 5.1.1 for an existing person with a *prison number* or *police national computer* number
 
-*GIVEN a person with a prison number or police national computer number*
-*WHEN the supplier wants to move the person from court to prison*
+*GIVEN a person with a prison number or police national computer number*  
+*WHEN the supplier wants to move the person from court to prison*  
 *THEN the supplier should call the api as outlined in the example below*
 
 1. Get the existing person record(s) by searching by *prison number* or *police national computer* number. Note how related objects can be returned by adding a *include* parameter:
@@ -143,11 +143,11 @@
         }
       ],
       "links": {
-        "self": "http://localhost/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20",
-        "first": "http://localhost/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20",
+        "self": "http://server/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20",
+        "first": "http://server/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20",
         "prev": null,
         "next": null,
-        "last": "http://localhost/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20"
+        "last": "http://server/api/people?filter%5Bprison_number%5D=G8133UA&include=profiles&page%5Bnumber%5D=1&page%5Bsize%5D=20"
       },
       "meta": {
         "pagination": {
@@ -179,10 +179,10 @@
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 5beb8591-6b30-4ab2-8753-21346d1743ab' \
       --data '{"data":
-    {
-      "type": "profiles"
-    }
-    }'
+                {
+                  "type": "profiles"
+                }
+              }'
     ```
 
     This returns a new profile record, pre-populated with Nomis alerts:
@@ -301,26 +301,26 @@
     curl --request POST \
       --url http://server/api/people/747f3914-620a-441a-847f-472c79def26c/profiles/ \
       --header 'accept: application/vnd.api+json; version=2' \
-      --header 'authorization: Bearer XXX \
+      --header 'authorization: Bearer XXX \'
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 2915eea5-557d-4bf3-9530-d957347e7f20' \
       --data '{"data":
-    {
-      "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-      "type": "profiles",
-      "attributes": {
-      "assessment_answers": [
-        {
-              "title": "Escape",
-              "comments": "Very good at climbing fences and picking locks",
-              "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
-              "category": "risk",
-              "key": "escape",
-              "imported_from_nomis": false
+          {
+            "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
+            "type": "profiles",
+            "attributes": {
+            "assessment_answers": [
+              {
+                "title": "Escape",
+                "comments": "Very good at climbing fences and picking locks",
+                "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
+                "category": "risk",
+                "key": "escape",
+                "imported_from_nomis": false
+              }
+            ]
             }
-      ]
-      }
-    }
+          }
     }'
     ```
 
