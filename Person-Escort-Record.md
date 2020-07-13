@@ -6,7 +6,7 @@ In the following document we have outlined a **high level** approach to the new 
 
 The PER questions must be completed for a secure move. A list of questions, their content and hierarchy, as well as the expected answers will be provided via a "questions and answers" [framework](https://gist.github.com/teneightfive/98a9e4dfbc1dae3a65cbf669227c1f57) as a set of YAML definitions, one for each section. These definitions will describe the questions, their format and validation rules. The supplier can choose to import them (for example to enable them to apply validations themselves) or simply use them as a reference to understand the structure of the questions. The framework will also be used to version different sets of questions in the API.
 
-These question definitions can be versioned (see section on this below).
+The question definitions will be [versioned](#question-versioning).
 
 ## Endpoint walkthrough
 
@@ -14,7 +14,7 @@ Given a new profile has been created, and the assessment answers for the profile
 
 ### Create a new Person Escort Record
 
-Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`", the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
+Given an existing profile with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`, the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
 
 ```jsonc
 POST /person_escort_records
@@ -41,7 +41,7 @@ Specifying the version will associate the appropriate framework and associated q
 When successful, a new PER will be created and associated with the profile and framework:
 
 ```jsonc
-  {
+{
   "data": {
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
     "type": "person_escort_records",
@@ -83,7 +83,7 @@ The responses will be created unanswered and will be based on the version of the
 
 ### Get an existing PER
 
-Given an existing PER with id: "`f0a91e16-1b0e-4e1f-93fe-319dda9933e6`", use the following endpoint to get a PER with all the responses associated to the relevant questions:
+Given an existing PER with id: `f0a91e16-1b0e-4e1f-93fe-319dda9933e6`, use the following endpoint to get a PER with all the responses associated to the relevant questions:
 
 ```jsonc
 GET /person_escort_records/:recordId
@@ -255,7 +255,7 @@ If all responses are valid, all responses will be submitted and updated with the
 
 If an existing Person Escort Record is to be reused for a different move (e.g. a return move), the following endpoint can accept an existing profile associated to the PER when creating the new move.
 
-Given an existing profile with id: "`ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`" which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
+Given an existing profile with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154` which is associated to an existing PER from a previous move, create a new move associated to this existing profile, assessment answers and PER using the following endpoint:
 
 ```jsonc
 POST /moves
