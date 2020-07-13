@@ -35,7 +35,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
         "data": {
             "type": "locations",
             "id": " BBBBBBBB-0154-49ec-b01e-d60ded8e0ab1"
-        }
+          }
         },
       }
     }
@@ -44,7 +44,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -57,7 +57,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Cancel the original journey because of a problem
 
     ```HTTP
-      **POST /moves/{move_id}/journeys/{journey_id}/cancel**
+      POST /moves/{move_id}/journeys/{journey_id}/cancel
       {
         "type": "cancels",
         "attributes": {
@@ -70,7 +70,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Update the original journey to mark it as not billable
 
     ```HTTP
-    **PATCH /moves/{move_id}/journeys/{journey_id}**
+    PATCH /moves/{move_id}/journeys/{journey_id}
     {
       "type": "journeys",
       "attributes": {
@@ -83,7 +83,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a new non-billable journey2 to go to an alternative location
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -114,7 +114,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the new journey2, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -127,7 +127,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the new journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -148,7 +148,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -179,7 +179,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the first journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -192,7 +192,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the first journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/complete**
+    POST /moves/{move_id}/journeys/{journey_id}/complete
     {
       "type": "completes",
       "attributes": {
@@ -205,7 +205,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable second journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -236,7 +236,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the second journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -248,7 +248,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -261,7 +261,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the move
 
     ```HTTP
-    **POST /moves/{move_id}/complete**
+    POST /moves/{move_id}/complete
     {
       "type": "completes",
       "attributes": {
@@ -275,7 +275,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 
 *GIVEN a move has been requested with the Book a secure move service to transfer a person from Location A to Location B,*  
 *AND the supplier commences the move,*  
-*AND the supplier has yet to complete the move*  
+*AND the supplier has yet to complete the move,*  
 *AND the supplier is notified by the Population Management Unit to transfer the person to an alternative Location C,*  
 *WHEN the supplier marks the move as completed,*  
 *THEN the authority will need to pay the supplier the corresponding price found in the journey price catalogue for the intended journey,*  
@@ -284,7 +284,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -315,7 +315,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the first journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -330,7 +330,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 
     ```HTTP
 
-    **POST /moves/{move_id}/journeys/{journey_id}/cancel**
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
     {
       "type": "cancels",
       "attributes": {
@@ -343,7 +343,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Redirect move to new location
 
     ```HTTP
-    **POST /moves/{move_id}/redirects**
+    POST /moves/{move_id}/redirects
     {
       "type": "redirects",
       "attributes": {
@@ -364,7 +364,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a second billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -395,7 +395,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the second journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -408,7 +408,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -421,7 +421,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the move
 
     ```HTTP
-    **POST /moves/{move_id}/complete**
+    POST /moves/{move_id}/complete
     {
       "type": "completes",
       "attributes": {
@@ -434,9 +434,9 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 ## A redirected move caused by a lockout when the supplier is not at fault, composed of cancelled and completed journeys (billable)
 
 *GIVEN a move has been requested with the Book a secure move service to transfer a person from Location A to Location B,*  
-*AND the supplier is delayed leaving the prison because the prisoner absconds*  
-*AND the supplier commences the move*  
-*AND the supplier has yet to complete the move*  
+*AND the supplier is delayed leaving the prison because the prisoner absconds,*  
+*AND the supplier commences the move,*  
+*AND the supplier has yet to complete the move,*  
 *AND the supplier notifies the PMU that because of the delay they will be locked out of the Location B and the PMU agrees to transfer the person to an alternative Location C,*  
 *WHEN the supplier marks the move as completed,*  
 *THEN the authority will need to pay the supplier the corresponding price found in the journey price catalogue for the intended journey,*  
@@ -445,7 +445,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -476,7 +476,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the first journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -489,7 +489,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. We need to record a lockout at the move destination because the van will not arrive in time (owing to the delayed start)
 
     ```HTTP
-    **POST /moves/{move_id}/lockouts**
+    POST /moves/{move_id}/lockouts
     {
       "type": "lockouts",
       "attributes": {
@@ -510,7 +510,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Redirect move to new location following agreement with PMU
 
     ```HTTP
-    **POST /moves/{move_id}/redirects**
+    POST /moves/{move_id}/redirects
     {
       "type": "redirects",
       "attributes": {
@@ -531,7 +531,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Now cancel the first journey as it we are redirecting to a new location (NB: although cancelled, it is still billable)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/cancel**
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
     {
       "type": "cancels",
       "attributes": {
@@ -544,7 +544,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a second billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -575,7 +575,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -588,7 +588,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -601,7 +601,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the move
 
     ```HTTP
-    **POST /moves/{move_id}/complete**
+    POST /moves/{move_id}/complete
     {
       "type": "completes",
       "attributes": {
@@ -623,7 +623,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -654,7 +654,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the first journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -669,7 +669,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
     Cancel the journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/cancel**
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
     {
       "type": "cancels",
       "attributes": {
@@ -682,7 +682,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Update the original journey and mark it as not billable
 
     ```HTTP
-    **PATCH /moves/{move_id}/journeys/{journey_id}**
+    PATCH /moves/{move_id}/journeys/{journey_id}
     {
       "type": "journeys",
       "attributes": {
@@ -695,7 +695,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. We need to record a lockout at the move destination because the van will not arrive in time (owing to break down)
 
     ```HTTP
-    **POST /moves/{move_id}/lockouts**
+    POST /moves/{move_id}/lockouts
     {
       "type": "lockouts",
       "attributes": {
@@ -716,7 +716,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Redirect move to new location following agreement with PMU
 
     ```HTTP
-    **POST /moves/{move_id}/redirects**
+    POST /moves/{move_id}/redirects
     {
       "type": "redirects",
       "attributes": {
@@ -737,7 +737,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a second billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -768,7 +768,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -781,7 +781,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -794,7 +794,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the move
 
     ```HTTP
-    **POST /moves/{move_id}/complete**
+    POST /moves/{move_id}/complete
     {
       "type": "completes",
       "attributes": {
@@ -816,7 +816,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a billable journey for the move (in a proposed state)
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -847,7 +847,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the first journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/start**
+    POST /moves/{move_id}/journeys/{journey_id}/start
     {
       "type": "starts",
       "attributes": {
@@ -860,7 +860,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. There is a delay caused by lack of fuel which in turn causes a lockout from the original destination. In this case it is agreed to lodge overnight at an alternative location at the suppliers expense
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id}/cancel**
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
     {
       "type": "cancels",
       "attributes": {
@@ -873,7 +873,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. We need to record a lockout at the move destination because the van will not arrive in time (owing to delay)
 
     ```HTTP
-    **POST /moves/{move_id}/lockouts**
+    POST /moves/{move_id}/lockouts
     {
       "type": "lockouts",
       "attributes": {
@@ -894,7 +894,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a second non-billable journey for the move to a lodging location LLLL (in a proposed state), at supplier’s expense
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -925,7 +925,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the second journey, changing its state from proposed to in_progress
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/start**
+    POST /moves/{move_id}/journeys/{journey_id2}/start
     {
       "type": "starts",
       "attributes": {
@@ -938,7 +938,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/complete**
+    POST /moves/{move_id}/journeys/{journey_id2}/complete
     {
       "type": "completes",
       "attributes": {
@@ -951,7 +951,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Record the lodging against the second journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id2}/lodgings**
+    POST /moves/{move_id}/journeys/{journey_id2}/lodgings
     {
       "type": "lodgings",
       "attributes": {
@@ -972,7 +972,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Create a third non-billable journey for the move from the lodging location LLLL to the final destination BBBB (in a proposed state), at supplier’s expense
 
     ```HTTP
-    **POST /moves/{move_id}/journeys**
+    POST /moves/{move_id}/journeys
     {
       "type": "journeys",
       "attributes": {
@@ -1003,7 +1003,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Start the third journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id3}/start**
+    POST /moves/{move_id}/journeys/{journey_id3}/start
     {
       "type": "starts",
       "attributes": {
@@ -1016,7 +1016,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the third journey
 
     ```HTTP
-    **POST /moves/{move_id}/journeys/{journey_id3}/complete**
+    POST /moves/{move_id}/journeys/{journey_id3}/complete
     {
       "type": "completes",
       "attributes": {
@@ -1029,7 +1029,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Complete the move
 
     ```HTTP
-    **POST /moves/{move_id}/complete**
+    POST /moves/{move_id}/complete
     {
       "type": "completes",
       "attributes": {
