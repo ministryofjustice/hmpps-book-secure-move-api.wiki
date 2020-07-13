@@ -2,6 +2,8 @@
 
 Here are a set of scenarios related to how to update the API when things happen that may affect how a move will be paid.
 
+In particular, please note the `"billable"` attribute on each request.
+
 ## Redirecting a journey to a new location due to a supplier fault (not billable)
 
 *GIVEN a move requested with the Book a secure move service to transfer a person from Location A to Location B requires multiple journeys to undertake,*  
