@@ -57,14 +57,14 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Cancel the original journey because of a problem
 
     ```HTTP
-      POST /moves/{move_id}/journeys/{journey_id}/cancel
-      {
-        "type": "cancels",
-        "attributes": {
-          "timestamp": "2020-04-21T13:20:50.52Z",
-          "notes": "breakdown - flat tyre"
-        }
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
+    {
+      "type": "cancels",
+      "attributes": {
+        "timestamp": "2020-04-21T13:20:50.52Z",
+        "notes": "breakdown - flat tyre"
       }
+    }
     ```
 
 1. Update the original journey to mark it as not billable
