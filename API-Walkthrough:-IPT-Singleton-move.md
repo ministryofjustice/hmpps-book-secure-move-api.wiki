@@ -4,7 +4,7 @@
 
 ### 6.1 "Singleton" move for a known person from PrisonA to PrisonB with a range of move dates
 
-1. [FRONTEND] The initial move record is created in a `proposed` state with a range of move dates by a PECS Prison user via the frontend. 
+1. **[FRONTEND]** The initial move record is created in a `proposed` state with a range of move dates by a PECS Prison user via the frontend. 
   
     It is not expected that suppliers would create the initial records. For the purposes of testing however, frontend requests can be simulated with the following calls:
 
@@ -73,7 +73,7 @@
       }'
     ```
 
-2. [FRONTEND] The proposed move is approved (or rejected) by a PECS Prison user via the front end. If approved, the move changes to a `requested` state with a specific move date.
+2. **[FRONTEND]** The proposed move is approved (or rejected) by a PECS Prison user via the front end. If approved, the move changes to a `requested` state with a specific move date.
   
     It is not expected that suppliers would approve the move. For the purposes of testing however, frontend requests can be simulated with the following calls:
   
