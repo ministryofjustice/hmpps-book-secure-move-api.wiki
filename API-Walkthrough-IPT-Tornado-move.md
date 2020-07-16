@@ -115,7 +115,7 @@
     
     
     ```
-    create move2 for unknown person2
+    # create move2 for unknown person2
     curl --request POST \
       --url http://server/api/moves \
       --header 'accept: application/vnd.api+json; version=2' \
