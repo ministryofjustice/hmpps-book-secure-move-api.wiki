@@ -4,9 +4,9 @@
 
 ### 6.1 "Singleton" move for a known person from PrisonA to PrisonB with a range of move dates
 
-1. **[FRONTEND]** The initial move record is created in a `proposed` state with a range of move dates by a PECS Prison user via the frontend. 
+1. **[FRONTEND]** The initial move record is created in a `proposed` state with a range of move dates by a PECS PMU user via the frontend. If approved, the move changes to a requested state with a specific move date.
   
-    It is not expected that suppliers would create the initial records. For the purposes of testing however, frontend requests can be simulated with the following calls:
+    It is not expected that suppliers would create the initial records or approve the move. For the purposes of testing however, frontend requests can be simulated with the following calls:
 
     ```bash
     # find person by prison number
@@ -24,7 +24,7 @@
       --header 'idempotency-key: 736916a9-adfc-4442-bb4e-f2c71dbd7b11' \
       --data '{ "data": { "type": "profiles" } }'
     
-    # create initial move in proposed state with a range of move dates, using the profile previosuly just created
+    # create initial move in proposed state with a range of move dates, using the profile previously just created
     curl --request POST \
       --url http://server/api/moves \
       --header 'accept: application/vnd.api+json; version=2' \
