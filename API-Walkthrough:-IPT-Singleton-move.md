@@ -104,7 +104,7 @@
       --header 'authorization: Bearer XXX'
     ```
   
-  This will return the following JSON:
+    This will return the following JSON:
   
     ```jsonc
     {
