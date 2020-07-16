@@ -52,9 +52,9 @@
     }'
     
     curl --request POST \
-      --url http://localhost:5001/api/moves \
+      --url http://server/api/moves \
       --header 'accept: application/vnd.api+json; version=2' \
-      --header 'authorization: Bearer FUmxlP0IJY4NaQjSBjbnuWFfqMkxagHyvrPHK983kdg' \
+      --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
       --header 'idempotency-key: e9309008-6600-4ffb-8d9a-83aa8d814907' \
       --data '{
