@@ -16,7 +16,7 @@
       --url 'http://server/api/people?filter%5Bprison_number%5D=G8133UA' \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX'
-    
+
     # create a new profile synchronised with Nomis alerts
     curl --request POST \
       --url http://server/api/people/747f3914-620a-441a-847f-472c79def26c/profiles \
@@ -25,7 +25,7 @@
       --header 'content-type: application/json' \
       --header 'idempotency-key: 736916a9-adfc-4442-bb4e-f2c71dbd7b11' \
       --data '{ "data": { "type": "profiles" } }'
-    
+
     # create initial move in proposed state with a range of move dates, using the profile previously just created
     curl --request POST \
       --url http://server/api/moves \
@@ -46,7 +46,7 @@
             "move_type": "prison_transfer"
           },
           "relationships": {
-            "profile": { 
+            "profile": {
               "data": {
                 "type": "profiles",
                 "id": "a631cf66-0ee8-4252-9ef0-408c27ba5c15"
@@ -87,13 +87,13 @@
       --header 'content-type: application/json' \
       --header 'idempotency-key: bed1a9dc-8369-492b-b8fe-64e273d05c26' \
       --data '{
-    	"data": {
-    		"type": "approve",
-    		"attributes": {
-    			"timestamp": "2020-07-16T11:05:23.248Z",
-    			"date": "2020-07-08"
-    		}
-    	}
+     "data": {
+      "type": "approve",
+      "attributes": {
+       "timestamp": "2020-07-16T11:05:23.248Z",
+       "date": "2020-07-08"
+      }
+     }
     }'
     ```
 
@@ -375,7 +375,6 @@
     }
     ```
 
-
 4. The new move can then be accepted changing its status from "requested" to “booked” by calling the `accept` endpoint:
 
     ```bash
@@ -397,9 +396,7 @@
 
     This will return a 204 No Content response.
 
-
 5. Journeys should be added to move: please see the separate Journey API walkthrough document.
-
 
 6. The move can be started, changing its status from "booked" to “in_transit” by calling the `start` endpoint:
 
@@ -422,7 +419,6 @@
     ```
 
     This will return a 204 No Content response.
-
 
 7. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include` parameter as required to return the full person, profile or location records:
 
@@ -681,7 +677,6 @@
       ]
     }
     ```
-
 
 8. Finally, the move can be completed, changing its status from "in_transit" to “completed” by posting to the `complete event` endpoint:
 

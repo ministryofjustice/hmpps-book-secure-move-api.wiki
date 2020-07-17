@@ -1,4 +1,4 @@
-## Moves API Walkthrough
+# Moves API Walkthrough
 
 ## 6. Inter-Prison Transfer moves (IPTs)
 
@@ -6,11 +6,10 @@
 
 1. **[OFFLINE]** The supplier is contacted directly (outside of this system) by the prison or PMU and told that urgent move(s) are required from prison-A to prison-B. There are a number of circumstances when this might be required, such as a riot in a prison or a fire in a building requiring an evacuation. The actual prisoners to move will not be determined until the moves are in progress.
 
-
 2. The supplier then creates the necesary move records, in a `requested` state but without linking them to specific profiles.
 
     In this example, the supplier has been requested to move two unknown people from Prison A to Prison B. Each of these calls will return a new move record, as shown below.
-    
+
     ```bash
     # create move1 for unknown person1
     curl --request POST \
@@ -52,9 +51,9 @@
       }
     }'
     ```
-    
+
     which returns:
-    
+
     ```jsonc
     {
       "data": {
@@ -112,9 +111,8 @@
       }
     }
     ```
-    
-    
-    ```
+
+    ```bash
     # create move2 for unknown person2
     curl --request POST \
       --url http://server/api/moves \
@@ -155,9 +153,9 @@
       }
     }'
     ```
-    
+
     which returns:
-    
+
     ```jsonc
     {
       "data": {
@@ -233,7 +231,7 @@
       --header 'content-type: application/json' \
       --header 'idempotency-key: 736916a9-adfc-4442-bb4e-f2c71dbd7b11' \
       --data '{ "data": { "type": "profiles" } }'
-    
+
     # create a new profile for person2, synchronised with Nomis alerts
     curl --request POST \
       --url http://server/api/people/fee70079-08c0-4d1c-a125-bfac8caf24c1/profiles \
@@ -243,9 +241,8 @@
       --header 'idempotency-key: 73d506c2-da22-48fb-b065-fb525360bec5' \
       --data '{ "data": { "type": "profiles" } }'
     ```
-      
-    (see previous API walkthroughs for the typical responses for `GET /api/people` and `POST /api/people/{id}/profiles`)
 
+    (see previous API walkthroughs for the typical responses for `GET /api/people` and `POST /api/people/{id}/profiles`)
 
 4. Next, the profiles are attached to the existing moves:
 
@@ -263,7 +260,7 @@
         "type": "moves",
         "attributes": {},
         "relationships": {
-          "profile": { 
+          "profile": {
             "data": {
               "type": "profiles",
               "id": "d9a7e87e-b031-4da2-ae13-852aab708aac"
@@ -273,9 +270,9 @@
       }
     }'
     ```
-    
+
     which returns the updated move1:
-    
+
     ```jsonc
     {
       "data": {
@@ -336,9 +333,9 @@
       }
     }
     ```
-    
+
     Similarly, profile2 is attached to move2:
-    
+
     ```bashc
     curl --request PATCH \
       --url http://server/api/moves/3e4cefe8-5a75-4464-8e37-9623cd0e99aa \
@@ -352,7 +349,7 @@
         "type": "moves",
         "attributes": {},
         "relationships": {
-          "profile": { 
+          "profile": {
             "data": {
               "type": "profiles",
               "id": "379a14d6-96fc-442f-bf21-cc8d649963b1"
@@ -362,9 +359,9 @@
       }
     }'
     ```
-    
+
     which returns:
-    
+
     ```jsonc
     {
       "data": {
@@ -426,7 +423,6 @@
     }
     ```
 
-
 5. The new moves can then be accepted changing its status from "requested" to “booked” by calling the `accept` endpoint on each move:
 
     ```bash
@@ -445,7 +441,7 @@
         }
       }
     }'
-    
+
     # accept move2
     curl --request POST \
       --url http://server/api/moves/3e4cefe8-5a75-4464-8e37-9623cd0e99aa/accept \
@@ -464,7 +460,6 @@
     ```
 
     Both calls will return a 204 No Content response.
-
 
 6. The supplier can then create journeys, start and then complete the moves, as shown in other walkthroughs.
 
@@ -485,7 +480,7 @@
         }
       }
     }'
-    
+
     # complete move1 (NB: repeat for move2)
     curl --request POST \
       --url http://server/api/moves/304b1837-43b3-4913-a852-c52d9b740c29/complete \
