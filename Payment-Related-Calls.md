@@ -2,6 +2,8 @@
 
 Here are a set of scenarios related to how to update the API when things happen that may affect how a move will be paid.
 
+In particular, please note the `"billable"` attribute on each request.
+
 ## Redirecting a journey to a new location due to a supplier fault (not billable)
 
 *GIVEN a move requested with the Book a secure move service to transfer a person from Location A to Location B requires multiple journeys to undertake,*  
@@ -57,14 +59,14 @@ Journeys should be created via the create journeys endpoint. Journey events can 
 1. Cancel the original journey because of a problem
 
     ```HTTP
-      POST /moves/{move_id}/journeys/{journey_id}/cancel
-      {
-        "type": "cancels",
-        "attributes": {
-          "timestamp": "2020-04-21T13:20:50.52Z",
-          "notes": "breakdown - flat tyre"
-        }
+    POST /moves/{move_id}/journeys/{journey_id}/cancel
+    {
+      "type": "cancels",
+      "attributes": {
+        "timestamp": "2020-04-21T13:20:50.52Z",
+        "notes": "breakdown - flat tyre"
       }
+    }
     ```
 
 1. Update the original journey to mark it as not billable
