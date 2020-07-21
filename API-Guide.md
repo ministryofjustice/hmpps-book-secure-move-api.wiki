@@ -105,7 +105,7 @@ A handover is the process of passing custody of the Person from one party to ano
 
 #### Property
 
-As part of a Person being moved, they will often take with them some personal items. These can be captured as part of the Person Escort Record (see [Person-Escort-Record](Person Escort Record)).
+As part of a Person being moved, they will often take with them some personal items. These can be captured as part of the Person Escort Record (see [Person Escort Record](Person-Escort-Record)).
 
 #### Allocation
 
