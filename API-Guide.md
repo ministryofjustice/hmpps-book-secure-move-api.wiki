@@ -12,6 +12,7 @@ Status: Work In Progress
     1. [Other resources](#other-resources)
 1. [Definitions](#definitions)
     1. [Words used in this guide and the API](#words-used-in-this-guide)
+    1. [Abbreviations](#abbreviations)
     1. [Entity relationship diagram](#entity-relationship-diagram)
     1. [Entity explanation](#entity-explanation)
 1. [Architecture of the API](#architecture-of-the-api)
@@ -100,17 +101,24 @@ As part of a Move or a Journey, there may be a need to record that something has
 
 #### Handover
 
-** not yet handled
-
-#### Allocation
-
-** to be completed
+A handover is the process of passing custody of the Person from one party to another. It may come with sign-off or other documentation.
 
 #### Property
 
-** not yet handled
+As part of a Person being moved, they will often take with them some personal items. These can be captured as part of the Person Escort Record (see [Person-Escort-Record](Person Escort Record)).
 
-#### Tesla
+#### Allocation
+
+An Allocation is a construct designed to facilitate the movement of People between establishments (usually prisons) before the exact People to be moved are known. They are commonly used in order to address capacity issues. Normally, suppliers would not create Allocations, but may need to be able to prepare resources in order to handle them.
+
+### Abbreviations
+
+| Abbreviation | Description                       |
+|--------------|-----------------------------------|
+| PNC          | Police National Computer (number) |
+| PN           | Prison Number                     |
+|              |                                   |
+|              |                                   |
 
 ### Entity relationship diagram
 
