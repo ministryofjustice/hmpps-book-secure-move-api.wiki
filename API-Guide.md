@@ -116,9 +116,15 @@ An Allocation is a construct designed to facilitate the movement of People betwe
 
 | Abbreviation | Description                       |
 |--------------|-----------------------------------|
+| IPT          | Inter Prison Transfer             |
+| PER          | Person Escort Record              |
+| PMU          | Population Management Unit        |
 | PNC          | Police National Computer (number) |
 | PN           | Prison Number                     |
-|              |                                   |
+| PTR          | Person Transfer Request           |
+| SCH          | Secure Children's Home            |
+| STC          | Secure Training Centre            |
+| YOI          | Young Offenders Institution       |
 |              |                                   |
 
 ### Entity relationship diagram
