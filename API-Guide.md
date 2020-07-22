@@ -22,6 +22,7 @@ Status: Work In Progress
     1. [HTTP Return Codes](#http-return-codes)
     1. [Resilience](#resilience)
     1. [Idempotency](#idempotency)
+    1. [Delayed and Unordered Messages](#delayed-and-unordered-messages)
 1. [Uses cases with guidance](#use-cases-with-guidance)
     1. [Receive a Requested Booking and act upon it](#receive-a-requested-booking-and-act-upon-it)
     1. [Search for a Person](#search-for-a-person)
@@ -123,10 +124,6 @@ An Allocation is a construct designed to facilitate the movement of People betwe
 ### Entity relationship diagram
 
 ![Entity Relationship Diagram](images/Entity-Relationship-Diagram.png)
-
-### Entity explanation
-
-** not sure if needed - check after diagram present
 
 ## Architecture of the API
 
@@ -234,7 +231,7 @@ Supplier Systems must use secure mechanisms to authenticate and authorise all en
 
 #### User information
 
-to be completed
+There may be a requirement to supply details of the supplier user that is carrying out actions in the supplier system, but as of now, that requirement is not present. Details will be added if that becomes the case.
 
 ### JSON API
 
@@ -452,13 +449,36 @@ Content-Type: application/json
 
 ### Versioning
 
-to be completed
-From Version 2 of the API onwards, versioning is accomplished using part of the header:
-The previous V1 path-style versioning will be (may already be) deprecated.
+From Version 2 of the API onwards, the client must provide an ​**Accept**​ header which includes the version of the API in it.
+
+> `Accept: application/vnd.api+json;` **`version​=2`**
+
+The previous V1 path-style versioning will be deprecated.
 
 ### Breaking versus non-breaking changes
 
-to be completed from assurance doc
+As the Book a Secure Move API evolves, more features will be added, and features that already exist will change. Both Suppliers and the MoJ must be prepared to handle these changes, and to manage them carefully.
+
+There will broadly speaking be two kinds of changes - "non-breaking" changes, where consumers should be able to use the new version without modifying their usage, and "breaking" changes where we would expect that consumers would not be able to seamlessly use the new version.
+
+#### Non-breaking change
+
+We would like to minimise the number of breaking changes, and where this is not possible, we will increment the API version and manage the migration.
+
+* MoJ - must not change or remove an existing data element unless we are certain it is not in use
+* MoJ - must update documentation to reflect any changes
+* MoJ - may add new elements and change/remove elements that we know are not in use
+* Suppliers - implementation must accept new elements and changes to elements that are not in use (i.e. it must be resilient to non-breaking API changes)
+
+#### Breaking change
+
+Where a non-breaking change is not possible, there is then a breaking change. In this case, we will increment the version of the API
+
+* MoJ - must update documentation, and explicitly call out the change between versions
+* MoJ - must distribute the new documentation as soon as practical
+* MoJ - must run both versions of the API, as long as this is practical, for at least 1 month
+* Suppliers - must commit to moving to the new version of the API within a reasonable timescale, usually 1 month
+* Depending on the size of the change, MoJ may require the Supplier to go through additional re-assurance steps
 
 ### Resilience
 
@@ -468,11 +488,11 @@ In order to supply a stable, secure, safe, and reliable service, Suppliers syste
 
 Moving is event-based and recorded asynchronously.
 
-We must assume that Events can be received out of order and with variable latency (from  milliseconds in the best case, to multiple days when things go wrong).
+We must assume that Events can be received out of order and with variable latency (from  milliseconds in the best case, to multiple days when things go wrong). Messages may be sent on the road, where connectivity may be less reliable. Messages may have to be queued and/or resent multiple times
 
-Our APIs will receive events, potentially out-of-order, and reassemble them into an accurate depiction of events.
+Our APIs will receive events, potentially out-of-order and duplicated, and attempt reassemble them into an accurate depiction of events.
 
-To avoid any duplication of Event updates, each endpoint accepts an *Idempotency* header.
+To avoid any duplication of Event updates, each endpoint accepts an *Idempotency* header. This should be a randomly-generated uuid/guid.
 
 ```HTTP
 IDEMPOTENCY-KEY: aaacd97f-cf69-438d-b387-db3bffd1363c
@@ -496,15 +516,19 @@ HTTP/1.1 409 Conflict
 }
 ```
 
-### Creating objects
+### Delayed and Unordered Messages
 
-to be completed and added to index
+Because of potential connection issues and the queuing of messages, event-driven messages may be received in the wrong order. Each message should therefore be correctly timestamped in order for a meaningful chain of events to be drawn. Each message should concern itself only with the specific event in question, as opposed to attempting to maintain a complete or meaningful state. Validation of messages will be sufficiently liberal so as not to reject them based on the present state: i.e. a message to indicate a handover has taken place should not be rejected if it is received before the message to indicate a journey is in progress.
+
+However, calls to update a specific record cannot be requested until the call to create the record has completed, as the id of the record will not be known until it is persisted. It is the responsibility of the supplier / client application to ensure that a move or journey is created before it is updated. It may be necessary to implement client-side queueing in order to achieve this.
 
 ## Uses cases with guidance
 
 ### Receive a Requested Booking and act upon it
 
 The flow for this is as follows:-
+
+** to be completed
 
 ### Search for a Person
 
