@@ -58,3 +58,7 @@ These questions are not necessarily asked frequently, and when asked do not nece
 1. Is there any validation in the API for a Person with both a PNC/PN number? If a Person has both, is there a precedence or should it always be a case that their PNC number and PN numbers are UUID's and as such always lead back to the same person?
 
     We cannot guarantee that the records entered into the system will always have the correct PNC and/or PN number, so we would recommend than any discrepancies are verified by the suppliers.
+
+1. To what extent will suppliers be interacting with Allocations? Will suppliers be creating them or modifying them?
+
+    There is currently no expectation for suppliers to modify or create Allocations. Suppliers may find it useful to look at details of Allocations in order to prepare appropriate resources. Please see [Allocation Moves](API-Walkthrough-IPT-Allocation-move)
