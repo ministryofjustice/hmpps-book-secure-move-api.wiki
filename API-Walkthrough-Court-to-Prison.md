@@ -980,7 +980,7 @@
     }
     ```
 
-8. Finally, the move can be completed, changing its status from "in_transit" to "completed” by posting to the `complete`` endpoint:
+8. Finally, the move can be completed, changing its status from "in_transit" to "completed” by posting to the `complete` endpoint:
 
     ```bash
     curl --request POST \
