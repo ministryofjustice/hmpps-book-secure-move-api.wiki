@@ -639,7 +639,7 @@
 
 3. Now that the profile record is available, a new move can be created:
 
-    NB: the move type is specified as "prison_remand" in this example, however this type is not yet supported and will be rendered as "prison_transfer” in the response. We will be adding this new move type shortly. You must pass in "prison_remand” for court to prison, STC, SCH, YOI moves. The move status should be "requested”.
+    NB: the move type is specified as "prison_remand" in this example, however this type is not yet supported and will be rendered as "prison_transfer" in the response. We will be adding this new move type shortly. You must pass in "prison_remand" for court to prison, STC, SCH, YOI moves. The move status should be "requested".
 
     ```bash
     curl --request POST \
@@ -742,7 +742,7 @@
     }
     ```
 
-4. The new move can then be accepted changing its status from "requested" to "booked” by calling the `accept` endpoint:
+4. The new move can then be accepted changing its status from "requested" to "booked" by calling the `accept` endpoint:
 
     ```bash
     curl --request POST \
@@ -765,7 +765,7 @@
 
 5. Journeys should be added to move: please see the separate Journey API walkthrough document.
 
-6. The move can be started, changing its status from "booked" to "in_transit” by calling the `start` endpoint:
+6. The move can be started, changing its status from "booked" to "in_transit" by calling the `start` endpoint:
 
     ```bash
     curl --request POST \
@@ -980,7 +980,7 @@
     }
     ```
 
-8. Finally, the move can be completed, changing its status from "in_transit" to "completed” by posting to the `complete` endpoint:
+8. Finally, the move can be completed, changing its status from "in_transit" to "completed" by posting to the `complete` endpoint:
 
     ```bash
     curl --request POST \
