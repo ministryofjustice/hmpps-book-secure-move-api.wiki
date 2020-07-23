@@ -69,8 +69,6 @@
 
 2. Suppliers can retrieve a list of requested moves for specific dates by calling the get moves endpoint with appropriate filters
     
-    Note that URLs to documents can be retrieved by including profile.documents as an `?include=` parameter. **The URL to a document is short-lived (5 minutes) so the document should be retrieved immediately**, or the get request re-run later to fetch a new document URL.
-    
     ```bash
     curl --request GET \
       --url 'http://server/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location' \
