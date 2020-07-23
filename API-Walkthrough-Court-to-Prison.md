@@ -163,7 +163,7 @@
     }
     ```
 
-1. Create a new profile record for the person
+2. Create a new profile record for the person
 
     NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods.
 
@@ -178,11 +178,11 @@
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 5beb8591-6b30-4ab2-8753-21346d1743ab' \
-      --data '{"data":
-                {
-                  "type": "profiles"
-                }
-              }'
+      --data '{
+      "data": {
+        "type": "profiles"
+      }
+    }'
     ```
 
     This returns a new profile record, pre-populated with Nomis alerts:
@@ -304,23 +304,23 @@
       --header 'authorization: Bearer XXX \'
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 2915eea5-557d-4bf3-9530-d957347e7f20' \
-      --data '{"data":
-          {
-            "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-            "type": "profiles",
-            "attributes": {
-            "assessment_answers": [
-              {
-                "title": "Escape",
-                "comments": "Very good at climbing fences and picking locks",
-                "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
-                "category": "risk",
-                "key": "escape",
-                "imported_from_nomis": false
-              }
-            ]
+        --data '{
+    "data": {
+        "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
+        "type": "profiles",
+        "attributes": {
+          "assessment_answers": [
+            {
+              "title": "Escape",
+              "comments": "Very good at climbing fences and picking locks",
+              "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
+              "category": "risk",
+              "key": "escape",
+              "imported_from_nomis": false
             }
-          }
+          ]
+        }
+      }
     }'
     ```
 
@@ -571,13 +571,13 @@
       --header 'authorization: Bearer XXX \
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 1915eea5-557d-4bf3-9530-d957347e7f20' \
-      --data '{"data":
-    {
+      --data '{
+      "data": {
         "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-      "type": "profiles",
-      "attributes": {
-      "assessment_answers": [
-        {
+        "type": "profiles",
+        "attributes": {
+          "assessment_answers": [
+            {
               "title": "Escape",
               "comments": "Not very good at climbing fences and picking locks",
               "assessment_question_id": "f2db9a8f-a5a9-40cf-875b-d1f5f62b2497",
@@ -585,9 +585,9 @@
               "key": "escape",
               "imported_from_nomis": false
             }
-      ]
+          ]
+        }
       }
-    }
     }'
     ```
 
@@ -637,9 +637,9 @@
     1. In your system, combine the desired `assessment_answers` with those provided from Nomis
     1. Patch the result back to `PATCH /people/id/profiles/id`
 
-1. Now that the profile record is available, a new move can be created:
+3. Now that the profile record is available, a new move can be created:
 
-    NB: the move type is specified as "prison_remand" in this example, however this type is not yet supported and will be rendered as “prison_transfer” in the response. We will be adding this new move type shortly. You must pass in “prison_remand” for court to prison, STC, SCH, YOI moves. The move status should be “requested”.
+    NB: the move type is specified as "prison_remand" in this example, however this type is not yet supported and will be rendered as "prison_transfer” in the response. We will be adding this new move type shortly. You must pass in "prison_remand” for court to prison, STC, SCH, YOI moves. The move status should be "requested”.
 
     ```bash
     curl --request POST \
@@ -742,7 +742,7 @@
     }
     ```
 
-1. The new move can then be accepted changing its status from "requested" to “booked” by calling the `accept` endpoint:
+4. The new move can then be accepted changing its status from "requested" to "booked” by calling the `accept` endpoint:
 
     ```bash
     curl --request POST \
@@ -763,9 +763,9 @@
 
     This will return a 204 No Content response.
 
-1. Journeys should be added to move: please see the separate Journey API walkthrough document.
+5. Journeys should be added to move: please see the separate Journey API walkthrough document.
 
-1. The move can be started, changing its status from "booked" to “in_transit” by calling the `start` endpoint:
+6. The move can be started, changing its status from "booked" to "in_transit” by calling the `start` endpoint:
 
     ```bash
     curl --request POST \
@@ -775,19 +775,19 @@
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 45a97e52-dc12-4ad5-a47f-fd02e888942c' \
       --data '{
-    "data": {
-      "type": "starts",
-      "attributes": {
-      "timestamp": "2020-07-07T15:40:46.853Z",
-        "notes": "van on the way"
+      "data": {
+        "type": "starts",
+        "attributes": {
+          "timestamp": "2020-07-07T15:40:46.853Z",
+          "notes": "van on the way"
+        }
       }
-    }
     }'
     ```
 
     This will return a 204 No Content response.
 
-1. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include` parameter as required to return the full person, profile or location records:
+7. Optionally, the current move record can be inspected at any time by calling the `GET move` endpoint, using an `?include` parameter as required to return the full person, profile or location records:
 
     ```bash
     curl --request GET \
@@ -980,7 +980,7 @@
     }
     ```
 
-1. Finally, the move can be completed, changing its status from "in_transit" to “completed” by posting to the `complete event` endpoint:
+8. Finally, the move can be completed, changing its status from "in_transit" to "completed” by posting to the `complete`` endpoint:
 
     ```bash
     curl --request POST \
@@ -990,13 +990,13 @@
       --header 'content-type: application/vnd.api+json' \
       --header 'idempotency-key: 42d19c1f-a741-4fe8-910d-07ffc832aef8' \
       --data '{
-    "data": {
-      "type": "completes",
-      "attributes": {
-      "timestamp": "2020-07-07T16:19:17.163Z",
-        "notes": "move completed successfully"
+      "data": {
+        "type": "completes",
+        "attributes": {
+          "timestamp": "2020-07-07T16:19:17.163Z",
+          "notes": "move completed successfully"
+        }
       }
-    }
     }'
     ```
 
