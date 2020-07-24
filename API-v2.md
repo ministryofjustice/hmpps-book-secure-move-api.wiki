@@ -10,6 +10,60 @@ Changing a *​person*’s details, such as ​*first_names​*, will affect all
 
 A ​*person*​ can have many ​*profiles​*.
 
+## Person Identifiers
+
+There is a breaking change in how a person’s identifiers are serialized in the v2 people endpoint.
+
+In version 1, identifiers are returned as an array in this form:
+
+```jsonc
+{
+"data": [
+    {
+      "id": "747f3914-620a-441a-847f-472c79def26c",
+      "type": "people",
+      "attributes": {
+        "first_names": "DOMSANIGH",
+        ...
+      //Identifiers are a set of value attributes inside an array
+      "identifiers": [
+        {
+          "value": "14/120018R",
+          "identifier_type": "police_national_computer"
+        },
+        {
+          "value": "G8133UA",
+          "identifier_type": "prison_number"
+        },
+        {
+          "value": "351774/14D",
+          "identifier_type": "criminal_records_office"
+        }
+      ],
+        "gender_additional_information": null
+      },
+      "relationships":  ...
+```
+
+Whereas, in version2, identifiers are returned as named attributes:
+
+```jsonc
+{
+"data": [
+    {
+      "id": "747f3914-620a-441a-847f-472c79def26c",
+      "type": "people",
+      "attributes": {
+        "first_names": "DOMSANIGH",
+        //Identifiers are specific attributes of a person
+        "prison_number": "G8133UA",
+        "criminal_records_office": "351774/14D",
+        "police_national_computer": "14/120018R",
+       ...
+      },
+      "relationships": ...
+```
+
 ## Move
 
 The ​*move*​ is now related to a *​profile*​ rather than a *p​erson*​. This has ​*assessment_answers*,​ but not the personal details. To get the *person*’s details for the *​move*​ you can request for *profile.person*​ to be included in the *​move*​ response in the standard JSON API way.
