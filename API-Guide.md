@@ -23,14 +23,7 @@ Status: Work In Progress
     1. [Resilience](#resilience)
     1. [Idempotency](#idempotency)
     1. [Delayed and Unordered Messages](#delayed-and-unordered-messages)
-1. [Uses cases with guidance](#use-cases-with-guidance)
-    1. [Receive a Requested Booking and act upon it](#receive-a-requested-booking-and-act-upon-it)
-    1. [Search for a Person](#search-for-a-person)
-    1. [Create a booking](#create-a-booking)
-    1. [Redirect in-progress move](#redirect-in-progress-move)
-    1. (Log a journey)
-    1. (Allocations)
-    1. ...
+1. [Walkthroughs with guidance](#walkthroughs)
 
 ## Introduction
 
@@ -50,7 +43,7 @@ This guide is aimed at move suppliers, and in particular the teams responsible f
 
 ### How should this guide be used?
 
-The first few sections of this guide should be read and understood up to the use cases. The use cases will be added to over time, and so readers may choose to only read the detail of each use case at the point of implementation.
+The first few sections of this guide should be read and understood. The walkthroughs will be added to over time, and so readers may choose to only read the detail of each walkthrough at the point of implementation. Answers to potential questions can be found in [Asked Questions](Asked-Questions.md)
 
 ### Other resources
 
@@ -527,21 +520,3 @@ HTTP/1.1 409 Conflict
 Because of potential connection issues and the queuing of messages, event-driven messages may be received in the wrong order. Each message should therefore be correctly timestamped in order for a meaningful chain of events to be drawn. Each message should concern itself only with the specific event in question, as opposed to attempting to maintain a complete or meaningful state. Validation of messages will be sufficiently liberal so as not to reject them based on the present state: i.e. a message to indicate a handover has taken place should not be rejected if it is received before the message to indicate a journey is in progress.
 
 However, calls to update a specific record cannot be requested until the call to create the record has completed, as the id of the record will not be known until it is persisted. It is the responsibility of the supplier / client application to ensure that a move or journey is created before it is updated. It may be necessary to implement client-side queueing in order to achieve this.
-
-## Uses cases with guidance
-
-### Receive a Requested Booking and act upon it
-
-The flow for this is as follows:-
-
-** to be completed
-
-### Search for a Person
-
-### Redirect in-progress move
-
-### Create a booking
-
-### (Log a journey)
-
-### (Multi Person Move Reservations)
