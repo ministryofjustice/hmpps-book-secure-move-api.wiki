@@ -1,4 +1,4 @@
-# Payment Reporting related API calls
+# Journeys and Payment Reporting related API calls
 
 Here are a set of scenarios related to how to update the API when things happen that may affect how a move will be paid.
 
