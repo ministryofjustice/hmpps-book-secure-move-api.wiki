@@ -23,7 +23,7 @@ Status: Work In Progress
     1. [Resilience](#resilience)
     1. [Idempotency](#idempotency)
     1. [Delayed and Unordered Messages](#delayed-and-unordered-messages)
-1. [Walkthroughs with guidance](#walkthroughs)
+1. [Walkthroughs with guidance](API-Walkthroughs)
 
 ## Introduction
 
