@@ -19,30 +19,30 @@ In version 1, identifiers are returned as an array in this form:
 ```jsonc
 {
 "data": [
-    {
-      "id": "747f3914-620a-441a-847f-472c79def26c",
-      "type": "people",
-      "attributes": {
-        "first_names": "DOMSANIGH",
-        ...
-      //Identifiers are a set of value attributes inside an array
-      "identifiers": [
-        {
-          "value": "14/120018R",
-          "identifier_type": "police_national_computer"
-        },
-        {
-          "value": "G8133UA",
-          "identifier_type": "prison_number"
-        },
-        {
-          "value": "351774/14D",
-          "identifier_type": "criminal_records_office"
-        }
-      ],
-        "gender_additional_information": null
+  {
+    "id": "747f3914-620a-441a-847f-472c79def26c",
+    "type": "people",
+    "attributes": {
+      "first_names": "DOMSANIGH",
+      ...
+    //Identifiers are a set of value attributes inside an array
+    "identifiers": [
+      {
+        "value": "14/120018R",
+        "identifier_type": "police_national_computer"
       },
-      "relationships":  ...
+      {
+        "value": "G8133UA",
+        "identifier_type": "prison_number"
+      },
+      {
+        "value": "351774/14D",
+        "identifier_type": "criminal_records_office"
+      }
+    ],
+    ...
+    },
+    "relationships":  ...
 ```
 
 Whereas, in version2, identifiers are returned as named attributes:
@@ -50,18 +50,18 @@ Whereas, in version2, identifiers are returned as named attributes:
 ```jsonc
 {
 "data": [
-    {
-      "id": "747f3914-620a-441a-847f-472c79def26c",
-      "type": "people",
-      "attributes": {
-        "first_names": "DOMSANIGH",
-        //Identifiers are specific attributes of a person
-        "prison_number": "G8133UA",
-        "criminal_records_office": "351774/14D",
-        "police_national_computer": "14/120018R",
-       ...
-      },
-      "relationships": ...
+  {
+    "id": "747f3914-620a-441a-847f-472c79def26c",
+    "type": "people",
+    "attributes": {
+      "first_names": "DOMSANIGH",
+      //Identifiers are specific attributes of a person
+      "prison_number": "G8133UA",
+      "criminal_records_office": "351774/14D",
+      "police_national_computer": "14/120018R",
+      ...
+    },
+    "relationships": ...
 ```
 
 ## Move
