@@ -14,12 +14,14 @@ Status: Work In Progress
     1. [Words used in this guide and the API](#words-used-in-this-guide)
     1. [Abbreviations](#abbreviations)
     1. [Entity relationship diagram](#entity-relationship-diagram)
-    1. [Entity explanation](#entity-explanation)
 1. [Architecture of the API](#architecture-of-the-api)
     1. [Diagram](#diagram)
     1. [Security](#security)
     1. [JSON API](#json-api)
-    1. [HTTP Return Codes](#http-return-codes)
+    1. [HTTP Status Codes](#http-status-codes)
+    1. [Error Messages](#error-messages)
+    1. [Versioning](#versioning)
+    1. [Breaking versus non-breaking changes](#breaking-versus-non-breaking-changes)
     1. [Resilience](#resilience)
     1. [Idempotency](#idempotency)
     1. [Delayed and Unordered Messages](#delayed-and-unordered-messages)
@@ -43,7 +45,7 @@ This guide is aimed at move suppliers, and in particular the teams responsible f
 
 ### How should this guide be used?
 
-The first few sections of this guide should be read and understood. The walkthroughs will be added to over time, and so readers may choose to only read the detail of each walkthrough at the point of implementation. Answers to potential questions can be found in [Asked Questions](Asked-Questions.md)
+The first few sections of this guide should be read and understood. The [walkthroughs](API-Walkthroughs) will be added to over time, and so readers may choose to only read the detail of each walkthrough at the point of implementation. Answers to potential questions can be found in [Asked Questions](Asked-Questions.md)
 
 ### Other resources
 
@@ -520,3 +522,7 @@ HTTP/1.1 409 Conflict
 Because of potential connection issues and the queuing of messages, event-driven messages may be received in the wrong order. Each message should therefore be correctly timestamped in order for a meaningful chain of events to be drawn. Each message should concern itself only with the specific event in question, as opposed to attempting to maintain a complete or meaningful state. Validation of messages will be sufficiently liberal so as not to reject them based on the present state: i.e. a message to indicate a handover has taken place should not be rejected if it is received before the message to indicate a journey is in progress.
 
 However, calls to update a specific record cannot be requested until the call to create the record has completed, as the id of the record will not be known until it is persisted. It is the responsibility of the supplier / client application to ensure that a move or journey is created before it is updated. It may be necessary to implement client-side queueing in order to achieve this.
+
+## Walkthroughs with Guidance
+
+Please see [Walkthroughs with guidance](API-Walkthroughs)
