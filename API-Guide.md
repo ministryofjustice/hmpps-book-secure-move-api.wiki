@@ -237,7 +237,7 @@ Supplier Systems must use secure mechanisms to authenticate and authorise all en
 
 #### User information
 
-There may be a requirement to supply details of the supplier user that is carrying out actions in the supplier system, but as of now, that requirement is not present. Details will be added if that becomes the case.
+There may be a requirement to supply details of the supplier user that is carrying out actions in the supplier system, but as of now, that requirement is not present. Details will be added if that becomes the case. Some Events may allow/require details to be entered of the staff involved in the event, and these would be captured as attributes in the message body.
 
 ### JSON API
 
