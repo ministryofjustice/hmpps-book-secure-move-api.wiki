@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-Webhook notifications allow suppliers to subscribe to the PECS API system and receive notifications of when a move record is created or updated. The notification is transmitted via an HTTP POST to an endpoint specified by the supplier. The notification is signed with a shared key to ensure the authenticity of the message. If the endpoint is unavailable then the PECS system will re-attempt the delivery later, retrying up to 25 times.
+Webhook notifications allow suppliers to subscribe to the Book a Secure Move API system and receive notifications of when a move record is created or updated. The notification is transmitted via an HTTP POST to an endpoint specified by the supplier. The notification is signed with a shared key to ensure the authenticity of the message. If the endpoint is unavailable then the Book a Secure Move system will re-attempt the delivery later, retrying up to 25 times.
 
 ## 2. Subscribing to notifications
 
@@ -20,7 +20,7 @@ Once the Book a Secure Move team have actioned the request, notifications of mov
 
 ## 3. Receiving notifications
 
-The supplier should ensure that the designated endpoint is available to receive notifications at all times. If for any reason the endpoint is offline when a notification is attempted, the PECS system will retry the notification later with an increasing random exponential delay. The system will continue to retry the notification up to 25 times. On the first day the notification will be attempted approximately 14 times (see [this table](https://github.com/mperham/sidekiq/wiki/Error-Handling#automatic-job-retry) for the approximate schedule). Once 25 failed delivery attempts are reached the notification record will be failed and will not be attempted again.
+The supplier should ensure that the designated endpoint is available to receive notifications at all times. If for any reason the endpoint is offline when a notification is attempted, the system will retry the notification later with an increasing random exponential delay. The system will continue to retry the notification up to 25 times. On the first day the notification will be attempted approximately 14 times (see [this table](https://github.com/mperham/sidekiq/wiki/Error-Handling#automatic-job-retry) for the approximate schedule). Once 25 failed delivery attempts are reached the notification record will be failed and will not be attempted again.
 
 When a notification is received at the supplier's endpoint, it must:
 
@@ -128,6 +128,20 @@ The notification typically contains minimal data: an `id`, a `timestamp`, an `ev
 
 Upon receiving (any) notification the supplier should always retrieve the latest record using the `self` link in the JSON document.
 
-Please note that the `update_move` event does not imply that a move record _requires_ updating on the PECS API: rather, the supplier should retrieve the latest record from the PECS API and then take any further action as neccesary (if any).
+Please note that the `update_move` event does not imply that a move record _requires_ updating on the Book a Secure Move API: rather, the supplier should retrieve the latest record from the API and then take any further action as neccesary (if any).
 
-For example, updating a move status from `requested => accepted` on the PECS API will in turn trigger an `update_move` notification. In that case the supplier should retrieve the latest record but not further action is required.
+For example, updating a move status from `requested => booked` on the API will in turn trigger an `update_move_status` notification. In that case the supplier should retrieve the latest record but no further action is required.
+
+## 8. Types of notification
+
+### Create Move
+
+When a move is first created within the system, a notification of `event_type`: **`create_move`** is sent. This will normally be followed by an *Update Move*, and as it progresses will also have *Update Move Status* events.
+
+### Update Move
+
+Move updates come through as a notification of `event_type`: **`update_move`**. Suppliers should expect to receive these when either the move itself is updated **or** the associated Profile/Person is updated. The only exception is where the move's status is updated in the same transaction. In that case, an *Update Move Status* notification will be sent and the supplier should also check whether there are associated move changes.
+
+### Update Move Status
+
+If the status of a move is changed, a notification of `event_type`: **`update_move_status`** will be sent. This will mean that either just the status of the move has changed, or some other details have changed **and** the status has changed. A supplier is expected to watch for a move status of `requested` in order to process the move booking. This is considered formal notification of the move.
