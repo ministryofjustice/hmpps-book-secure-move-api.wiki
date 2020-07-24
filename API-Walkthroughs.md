@@ -1,4 +1,4 @@
-The following walkthroughs describe typical API requests and responses as used by the front end and also by suppliers.
+The walkthroughs below describe typical API requests and responses as used by the front end and also by suppliers.
 
 | Case | Name | From | To | Move Type | Primary Creator |
 |-|-|-|-|-|-|
