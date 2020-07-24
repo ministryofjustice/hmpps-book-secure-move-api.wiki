@@ -37,7 +37,7 @@ An example notification message is given below:
 
 ```HTTP
 POST / HTTP/1.1
-Host: foobar.requestcatcher.com
+Host: webhook-receiver.example.com
 Accept: */*
 Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
 Connection: keep-alive
@@ -62,7 +62,7 @@ User-Agent: pecs-webhooks/v1
           "type": "moves"
         },
         "links": {
-          "self": "http://hmpps-book-secure-move-api-staging.apps.live-1.cloud-platform.service.justice.gov.uk/api/v1/moves/149f1c27-1b7d-4c60-a4d4-ae8afbe92501"
+          "self": "https://server/api/moves/149f1c27-1b7d-4c60-a4d4-ae8afbe92501"
         }
       }
     }
