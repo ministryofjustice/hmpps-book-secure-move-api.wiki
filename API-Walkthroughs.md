@@ -4,6 +4,7 @@ The walkthroughs below describe typical API requests and responses as used by th
 |-|-|-|-|-|-|
 | 2.1 | [Police to unspecified Prison](API-Walkthroughs-2.1-Police-to-unspecified-Prison-prison-recall-move) | Police | (Prison) | `prison_recall` | PECS Police user |
 | 2.2 | [Police to unspecified STC](API-Walkthroughs-2.2-Police-to-unspecified-STC-prison-recall-move) | Police | (STC) | `prison_recall` | PECS Police user |
+| 2.2 | [Police to unspecified SCH](API-Walkthroughs-2.3-Police-to-unspecified-SCH-prison-recall-move) | Police | (SCH) | `prison_recall` | PECS Police user |
 | 3.1 | [Police to unspecified Prison](API-Walkthroughs-3.1-Police-to-unspecified-Prison-video-remand-move) | Police | (Prison) | `video_remand` | PECS Police user |
 | 3.2 | [Police to unspecified STC](API-Walkthroughs-3.2-Police-to-unspecified-STC-video-remand-move) | Police | (STC) | `video_remand` | PECS Police user |
 | 3.3 | [Police to unspecified SCH](API-Walkthroughs-3.3-Police-to-unspecified-SCH-video-remand-move) | Police | (SCH) | `video_remand` | PECS Police user |
