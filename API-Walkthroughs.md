@@ -4,6 +4,7 @@ The walkthroughs below describe typical API requests and responses as used by th
 |-|-|-|-|-|-|
 | 3.1 | [Police to unspecified Prison](API-Walkthroughs-3.1-Police-to-unspecified-Prison-video-remand-move) | Police | (Prison) | `video_remand` | PECS Police user |
 | 3.2 | [Police to unspecified STC](API-Walkthroughs-3.2-Police-to-unspecified-STC-video-remand-move) | Police | (STC) | `video_remand` | PECS Police user |
+| 3.3 | [Police to unspecified SCH](API-Walkthroughs-3.3-Police-to-unspecified-SCH-video-remand-move) | Police | (SCH) | `video_remand` | PECS Police user |
 | 4 | [Police to Court](API-Walkthroughs-4.-Police-to-Court-move) | Police | Court | `court_appearance` | PECS Police user |
 | 5.1 | [Prison Remand](API-Walkthroughs-5.1-Court-to-Prison-move) | Court | (Prison) | `prison_remand` | Supplier via API |
 | 6.1 | [IPT Singleton](API-Walkthroughs-6.1-IPT-Singleton-move) | Prison | Prison | `prison_transfer` | PECS Prison user |
