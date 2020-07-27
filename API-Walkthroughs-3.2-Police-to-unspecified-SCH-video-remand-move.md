@@ -1,6 +1,6 @@
 # Moves API Walkthrough
 
-## 3. Police to an unspecified STC video remand moves
+## 3. Police to an unspecified Prison/STC/SCH video remand moves
 
 ### 3.2 Move for a known person from a Police station to an unspecified STC with a specific move date
 
