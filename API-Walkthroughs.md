@@ -1,3 +1,5 @@
+The walkthroughs below describe typical API requests and responses as used by the front end and by suppliers.
+
 | Case | Name | From | To | Move Type | Identifier | Primary Creator |
 |-|-|-|-|-|-|-|
 | 1.1 | [Police to Police](API-Walkthroughs-1.1-Police-to-Police-police-transfer-move) | Police | Police | `police_transfer` | `PNC` | PECS Police user |
