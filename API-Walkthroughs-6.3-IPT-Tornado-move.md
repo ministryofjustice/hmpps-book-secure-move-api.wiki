@@ -214,7 +214,7 @@
     }
     ```
 
-3. Sometime later, the people to be transfered are identified and their prison numbers or other identifiers are passed to the supplier. The supplier can then create profiles for them following the usual approach.
+3. Sometime later, the people to be transferred are identified and their prison numbers or other identifiers are passed to the supplier. The supplier can then create profiles for them following the usual approach.
 
     NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods.
 
