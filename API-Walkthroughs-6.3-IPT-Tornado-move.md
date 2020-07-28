@@ -214,7 +214,11 @@
     }
     ```
 
-3. Sometime later, the people to be transfered are identified and their prison numbers or other identifiers are passed to the supplier. The supplier can then create profiles for them following the usual approach:
+3. Sometime later, the people to be transfered are identified and their prison numbers or other identifiers are passed to the supplier. The supplier can then create profiles for them following the usual approach.
+
+    NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods.
+
+    NB: for people with a *prison_number*, creating a profile without assessment answers will trigger an initial synchronisation with Nomis. Creating a profile with assessment answers **will not trigger a synchronisation with Nomis**
 
     ```bash
     # find person by prison number
