@@ -14,9 +14,3 @@
 | 6.3 | [IPT Tornado](API-Walkthroughs-6.3-IPT-Tornado-move) | Prison | Prison | `prison_transfer` | `PN` | Supplier via API |
 | 7.1 | [Prison to Court](API-Walkthroughs-7.1-Prison-to-Court-move) | Prison | Court | `court_appearance` | `PN` | PECS Prison user |
 | 8.1 | [STC to Court](API-Walkthroughs-8.1-STC-to-Court-move) | STC | Court | `court_appearance` | `PNC` | PECS STC user |
-| 5.1 | [Prison Remand](API-Walkthroughs-5.1-Court-to-Prison-move) | Court | (Prison) | `prison_remand` |  | Supplier via API |
-| 6.1 | [IPT Singleton](API-Walkthroughs-6.1-IPT-Singleton-move) | Prison | Prison | `prison_transfer` | prison number | PECS Prison user |
-| 6.2 | [IPT Allocation](API-Walkthroughs-6.2-IPT-Allocation-move) | Prison | Prison | `prison_transfer` | prison number | PECS Prison user |
-| 6.3 | [IPT Tornado](API-Walkthroughs-6.3-IPT-Tornado-move) | Prison | Prison | `prison_transfer` | prison number | Supplier via API |
-| 7.1 | [Prison to Court](API-Walkthroughs-7.1-Prison-to-Court-move) | Prison | Court | `court_appearance` | prison number | PECS Prison user |
-| 8.1 | [STC to Court](API-Walkthroughs-8.1-STC-to-Court-move) | STC | Court | `court_appearance` | police national computer | PECS STC user |
