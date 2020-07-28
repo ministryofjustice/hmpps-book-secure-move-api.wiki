@@ -2,6 +2,7 @@ The walkthroughs below describe typical API requests and responses as used by th
 
 | Case | Name | From | To | Move Type | Primary Creator |
 |-|-|-|-|-|-|
+| 1.1 | [Police to Police](API-Walkthroughs-1.1-Police-to-Police-police-transfer-move) | Police | Police | `police_transfer` | PECS Police user |
 | 2.1 | [Police to unspecified Prison](API-Walkthroughs-2.1-Police-to-unspecified-Prison-prison-recall-move) | Police | (Prison) | `prison_recall` | PECS Police user |
 | 2.2 | [Police to unspecified STC](API-Walkthroughs-2.2-Police-to-unspecified-STC-prison-recall-move) | Police | (STC) | `prison_recall` | PECS Police user |
 | 2.3 | [Police to unspecified SCH](API-Walkthroughs-2.3-Police-to-unspecified-SCH-prison-recall-move) | Police | (SCH) | `prison_recall` | PECS Police user |
