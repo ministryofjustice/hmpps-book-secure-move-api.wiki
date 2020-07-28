@@ -10,7 +10,8 @@ The walkthroughs below describe typical API requests and responses as used by th
 | 3.2 | [Police to unspecified STC](API-Walkthroughs-3.2-Police-to-unspecified-STC-video-remand-move) | Police | (STC) | `video_remand` | `PNC` | PECS Police user |
 | 3.3 | [Police to unspecified SCH](API-Walkthroughs-3.3-Police-to-unspecified-SCH-video-remand-move) | Police | (SCH) | `video_remand` | `PNC` | PECS Police user |
 | 4.1 | [Police to Court](API-Walkthroughs-4.1-Police-to-Court-move) | Police | Court | `court_appearance` | `PNC` | PECS Police user |
-| 5.1 | [Court to Prison](API-Walkthroughs-5.1-Court-to-Prison-move) | Court | Prison | `prison_remand` | `PNC` or `PN` | Supplier via API |
+| 5.1 | [Court to Prison](API-Walkthroughs-5.1-Court-to-Prison-move-with-PNC-PN) | Court | Prison | `prison_remand` | `PNC` or `PN` | Supplier via API |
+| 5.2 | [Court to Prison](API-Walkthroughs-5.1-Court-to-Prison-move-without-PNC-PN) | Court | Prison | `prison_remand` | _None_ | Supplier via API |
 | 6.1 | [IPT Singleton](API-Walkthroughs-6.1-IPT-Singleton-move) | Prison | Prison | `prison_transfer` | `PN` | PECS Prison user |
 | 6.2 | [IPT Allocation](API-Walkthroughs-6.2-IPT-Allocation-move) | Prison | Prison | `prison_transfer` | `PN` | PECS Prison user |
 | 6.3 | [IPT Tornado](API-Walkthroughs-6.3-IPT-Tornado-move) | Prison | Prison | `prison_transfer` | `PN` | Supplier via API |
