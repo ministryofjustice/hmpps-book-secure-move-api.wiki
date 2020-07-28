@@ -1,18 +1,16 @@
-The walkthroughs below describe typical API requests and responses as used by the front end and also by suppliers.
-
-| Case | Name | From | To | Move Type | Primary Creator |
-|-|-|-|-|-|-|
-| 1.1 | [Police to Police](API-Walkthroughs-1.1-Police-to-Police-police-transfer-move) | Police | Police | `police_transfer` | PECS Police user |
-| 2.1 | [Police to unspecified Prison](API-Walkthroughs-2.1-Police-to-unspecified-Prison-prison-recall-move) | Police | (Prison) | `prison_recall` | PECS Police user |
-| 2.2 | [Police to unspecified STC](API-Walkthroughs-2.2-Police-to-unspecified-STC-prison-recall-move) | Police | (STC) | `prison_recall` | PECS Police user |
-| 2.3 | [Police to unspecified SCH](API-Walkthroughs-2.3-Police-to-unspecified-SCH-prison-recall-move) | Police | (SCH) | `prison_recall` | PECS Police user |
-| 3.1 | [Police to unspecified Prison](API-Walkthroughs-3.1-Police-to-unspecified-Prison-video-remand-move) | Police | (Prison) | `video_remand` | PECS Police user |
-| 3.2 | [Police to unspecified STC](API-Walkthroughs-3.2-Police-to-unspecified-STC-video-remand-move) | Police | (STC) | `video_remand` | PECS Police user |
-| 3.3 | [Police to unspecified SCH](API-Walkthroughs-3.3-Police-to-unspecified-SCH-video-remand-move) | Police | (SCH) | `video_remand` | PECS Police user |
-| 4 | [Police to Court](API-Walkthroughs-4.-Police-to-Court-move) | Police | Court | `court_appearance` | PECS Police user |
-| 5.1 | [Prison Remand](API-Walkthroughs-5.1-Court-to-Prison-move) | Court | (Prison) | `prison_remand` | Supplier via API |
-| 6.1 | [IPT Singleton](API-Walkthroughs-6.1-IPT-Singleton-move) | Prison | Prison | `prison_transfer` | PECS Prison user |
-| 6.2 | [IPT Allocation](API-Walkthroughs-6.2-IPT-Allocation-move) | Prison | Prison | `prison_transfer` | PECS Prison user |
-| 6.3 | [IPT Tornado](API-Walkthroughs-6.3-IPT-Tornado-move) | Prison | Prison | `prison_transfer` | Supplier via API |
-| 7 | [Prison to Court](API-Walkthroughs-7.-Prison-to-Court-move) | Prison | Court | `court_appearance` | PECS Prison user |
-| 8 | [STC to Court](API-Walkthroughs-8.-STC-to-Court-move) | STC | Court | `court_appearance` | PECS STC user |
+| Case | Name | From | To | Move Type | Person Identifier | Primary Creator |
+|-|-|-|-|-|-|-|
+| 1.1 | [Police to Police](API-Walkthroughs-1.1-Police-to-Police-police-transfer-move) | Police | Police | `police_transfer` | `police_national_computer` | PECS Police user |
+| 2.1 | [Police to unspecified Prison](API-Walkthroughs-2.1-Police-to-unspecified-Prison-prison-recall-move) | Police | (Prison) | `prison_recall` | `police_national_computer` | PECS Police user |
+| 2.2 | [Police to unspecified STC](API-Walkthroughs-2.2-Police-to-unspecified-STC-prison-recall-move) | Police | (STC) | `prison_recall` | `police_national_computer` | PECS Police user |
+| 2.3 | [Police to unspecified SCH](API-Walkthroughs-2.3-Police-to-unspecified-SCH-prison-recall-move) | Police | (SCH) | `prison_recall` | `police_national_computer` | PECS Police user |
+| 3.1 | [Police to unspecified Prison](API-Walkthroughs-3.1-Police-to-unspecified-Prison-video-remand-move) | Police | (Prison) | `video_remand` | `police_national_computer` | PECS Police user |
+| 3.2 | [Police to unspecified STC](API-Walkthroughs-3.2-Police-to-unspecified-STC-video-remand-move) | Police | (STC) | `video_remand` | `police_national_computer` | PECS Police user |
+| 3.3 | [Police to unspecified SCH](API-Walkthroughs-3.3-Police-to-unspecified-SCH-video-remand-move) | Police | (SCH) | `video_remand` | `police_national_computer` | PECS Police user |
+| 4.1 | [Police to Court](API-Walkthroughs-4.1-Police-to-Court-move) | Police | Court | `court_appearance` | `police_national_computer` | PECS Police user |
+| 5.1 | [Prison Remand](API-Walkthroughs-5.1-Court-to-Prison-move) | Court | (Prison) | `prison_remand` |  | Supplier via API |
+| 6.1 | [IPT Singleton](API-Walkthroughs-6.1-IPT-Singleton-move) | Prison | Prison | `prison_transfer` | `prison_number` | PECS Prison user |
+| 6.2 | [IPT Allocation](API-Walkthroughs-6.2-IPT-Allocation-move) | Prison | Prison | `prison_transfer` | `prison_number` | PECS Prison user |
+| 6.3 | [IPT Tornado](API-Walkthroughs-6.3-IPT-Tornado-move) | Prison | Prison | `prison_transfer` | `prison_number` | Supplier via API |
+| 7.1 | [Prison to Court](API-Walkthroughs-7.1-Prison-to-Court-move) | Prison | Court | `court_appearance` | `prison_number` | PECS Prison user |
+| 8.1 | [STC to Court](API-Walkthroughs-8.1-STC-to-Court-move) | STC | Court | `court_appearance` | `police_national_computer` | PECS STC user |
