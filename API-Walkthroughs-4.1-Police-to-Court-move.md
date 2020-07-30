@@ -2,7 +2,7 @@
 
 ## 4. Police station to Court moves
 
-### 4.1 Move for a known person from a Police station to a Court with a specific move date
+### 4.1 Move for a known person with a PNC from a Police station to a Court with a specific move date
 
 1. **[FRONTEND]** The initial move record is created in a `requested` state with a specific move date by a PECS Police user via the frontend. A new profile is assigned to the move.
     
