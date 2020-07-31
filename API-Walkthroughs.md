@@ -19,3 +19,4 @@ The walkthroughs below describe typical API requests and responses as used by th
 | 7.1 | [Prison to Court](API-Walkthroughs-7.1-Prison-to-Court-move) | Prison | Court | `court_appearance` | `PN` | PECS Prison user |
 | 8.1 | [STC to Court](API-Walkthroughs-8.1-STC-to-Court-move) | STC | Court | `court_appearance` | `PNC` | PECS STC user |
 | 9.1 | [SCH to Court](API-Walkthroughs-9.1-SCH-to-Court-move) | SCH | Court | `court_appearance` | `PNC` | PECS SCH user |
+| 10.2 | [Court to Other](API-Walkthroughs-5.2-Court-to-Other-move-without-PNC-PN) | Court | Other | `court_other` | _none_ | Supplier via API |
