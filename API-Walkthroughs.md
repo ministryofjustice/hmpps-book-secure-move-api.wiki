@@ -22,3 +22,4 @@ The walkthroughs below describe typical API requests and responses as used by th
 | 10.1 | [Court to Other](API-Walkthroughs-10.1-Court-to-Other-move-with-PNC-PN) | Court | Other | `court_other` | `PNC` or `PN` | Supplier via API |
 | 10.2 | [Court to Other](API-Walkthroughs-10.2-Court-to-Other-move-without-PNC-PN) | Court | Other | `court_other` | _none_ | Supplier via API |
 | 17.1 | [Police to Hospital](API-Walkthroughs-17.1-Police-to-Hospital-move-with-PNC) | Police | Hospital | `hospital` | `PNC` | PECS Police user |
+| 17.2 | [Police to Hospital](API-Walkthroughs-17.2-Police-to-Hospital-move-without-PNC) | Police | Hospital | `hospital` | _none_ | PECS Police user |
