@@ -257,7 +257,7 @@ PATCH /framework_responses/:responseId
 
 #### Collection 
 
-If a question is of type `checklist` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with an array of objects. The keys of each object include an `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
+If a question is of type `checkbox` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with an array of objects. The keys of each object include an `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
 
 ```jsonc
 PATCH /framework_responses/:responseId
