@@ -46,8 +46,9 @@ When successful, a new PER will be created and associated with the profile and f
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
     "type": "person_escort_records",
     "attributes": {
-      "status": "unstarted",
-      "version": "1.2"
+      "status": "not_started",
+      "version": "1.2",
+      "confirmed_at": null
     },
     "relationships": {
       "profile": {
@@ -79,7 +80,7 @@ When successful, a new PER will be created and associated with the profile and f
 }
 ```
 
-The responses will be created unanswered and will be based on the version of the framework that was supplied during creation, or the latest framework if no version was supplied. Each response will have a relationship to the question and the questions will show the relationship to any dependent questions.
+The responses will be created unanswered and will be based on the version of the framework that was supplied during creation. Each response will have a relationship to the question and the questions will show the relationship to any dependent questions.
 
 ### Get an existing PER
 
@@ -94,7 +95,8 @@ GET /person_escort_records/:recordId
     "type": "person_escort_records",
     "attributes": {
       "version": "1.2",
-      "status": "unstarted"
+      "status": "not_started",
+      "confirmed_at": null
     },
     "relationships": {
       "profile": {
@@ -186,13 +188,99 @@ PATCH /framework_responses/:responseId
     "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
-      "value": "yes"
+      "value": "Some value"
     }
   }
 }
 ```
 
 When successful, a response will now be marked as answered with the given value. If an invalid answer was otherwise supplied, a validation error will be returned instead.
+
+There are different types of values according to the type of question being answered:
+
+#### String 
+
+If a question is of type `text`, `textarea` or `radio`, the following response with the `value` attribute can be submitted, either with one of the `options` of the radio question, or any text if the question is of type text/textarea
+
+```jsonc
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": "Yes"
+    }
+  }
+}
+```
+
+#### Array 
+
+If a question is of type `checkbox`, the following response with the `value` attribute can be submitted, either with one or multiple `options` of the checkbox question.
+
+```jsonc
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": ["Level 1", "Level 2"]
+    }
+  }
+}
+```
+
+#### Object 
+
+If a question is of type `radio` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with a the keys `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
+
+```jsonc
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": {
+        "option": "Yes",
+        "details": "Some further details"
+      }
+    }
+  }
+}
+```
+
+#### Collection 
+
+If a question is of type `checklist` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with an array of objects. The keys of each object include an `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
+
+```jsonc
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": [
+        {
+          "option": "Level 1",
+          "details": "Some further details"
+        },
+        {
+          "option": "Level 3",
+          "details": "Some further details"
+        }
+      ]
+    }
+  }
+}
+```
 
 ### Completing the PER
 
@@ -211,7 +299,7 @@ PATCH /person_escort_records/:recordId
 }
 ```
 
-The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions.
+The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions. Setting the status as confirmed will also record the timestamp of confirmation.
 
 ### Submitting an entire PER
 
