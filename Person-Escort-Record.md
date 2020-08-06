@@ -236,7 +236,7 @@ PATCH /framework_responses/:responseId
 
 #### Object 
 
-If a question is of type `radio` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with a the keys `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
+If a question is of type `radio` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with the keys `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
 
 ```jsonc
 PATCH /framework_responses/:responseId
