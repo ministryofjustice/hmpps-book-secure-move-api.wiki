@@ -234,7 +234,7 @@ PATCH /framework_responses/:responseId
 }
 ```
 
-#### Object 
+#### Object::details 
 
 If a question is of type `radio` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with the keys `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
 
@@ -255,7 +255,7 @@ PATCH /framework_responses/:responseId
 }
 ```
 
-#### Collection 
+#### Collection::details 
 
 If a question is of type `checkbox` but requires further details for one or all options, the following response with the `value` attribute can be submitted, with an array of objects. The keys of each object include an `option` and `details`. The `option` key will hold one of the question `options` required, and `details` the extra comments and details for the selected option.
 
@@ -275,6 +275,41 @@ PATCH /framework_responses/:responseId
         {
           "option": "Level 3",
           "details": "Some further details"
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Collection::add_multiple_items 
+
+If a question is of type `add_multiple_items`, a response with the `value` attribute can be submitted, with an array of objects. The `add_multiple_items` question type aims to let users add multiple items of the same thing. Each object represents the `item` mapped to a list of grouped responses for that item. Each response maps to the nested or `descendent` question for that item, where the keys of each object include a `value` and `framework_question_id`. The `value` attribute will hold the response for that question, in the same format defined for the above question types. The `framework_question_id` maps to the id of the question. The questions for an item can be accessed by the parent `add_multiple_items` question through the `descendants` relationship.
+
+The following response can be submitted for a `add_multiple_items` question with two nested or `descendants` questions, first one requiring a text response, and the other a checkbox response, both grouped as responses for a single item:
+
+```jsonc
+PATCH /framework_responses/:responseId
+
+{
+  "data": {
+    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+    "type": "framework_responses",
+    "attributes": {
+      "value": [
+        {
+          "item": 1,
+          "responses": [
+            { "value": "U7565", "framework_question_id": "652193fa-e564-4823-b91d-b39fad659f16" },
+            { "value": ["Level 1"], "framework_question_id": "9dfc7c51-89b3-47dd-8f0f-9ee8b11de14e" }
+          ]
+        },
+        {
+          "item": 2,
+          "responses": [
+            { "value": "U7566", "framework_question_id": "652193fa-e564-4823-b91d-b39fad659f16" },
+            { "value": ["Level 2"], "framework_question_id": "9dfc7c51-89b3-47dd-8f0f-9ee8b11de14e" }
+          ]
         }
       ]
     }
