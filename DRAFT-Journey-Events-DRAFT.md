@@ -64,6 +64,8 @@ Updates the journey state to `in_progress`
 
 ### Description
 
+Cancel the journey.
+
 ### Attributes
 
 Common attributes, only
@@ -114,6 +116,9 @@ Updates the journey status to cancelled
 ```
 
 ## JourneyComplete
+
+Complete a journey. Completed journeys will be processed using the Journey Price Catalog
+for billing.
 
 ### Description
 
@@ -170,9 +175,11 @@ Updates the journey status to `completed`
 
 ### Description
 
+Indicates failure to move person to destination due to a lockout.
+
 ### Attributes
 
-Common attributes, only
+`from_location` - The location the person was locked out from.
 
 ### Request Example
 
@@ -204,6 +211,7 @@ None
 ### Reporting feed structure
 
 `POST /api/events`
+
 ```json
 {
   "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
@@ -218,7 +226,7 @@ None
   "eventable_type": "Journey"
   "details": {
      "from_location_type": "prison",
-     "from_location": "HMPEP",
+     "from_location": "HMPEP"
   }
 }
 ```
@@ -227,14 +235,16 @@ None
 
 ### Description
 
+Indicates the start of when a person entered a lodging location.
 
 ### Attributes
 
-`to_location` - requires the to location
+`to_location` - The lodging location (typically the to_location of the Journey).
 
 ### Request Example
 
 `POST /api/events`
+
 ```json
  {
    "data": {
@@ -266,7 +276,7 @@ None
 ```json
 {
   "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "event_type": "JourneyLodging",
+  "event_type": "JourneyLodgingStart",
   "actioned_by": "serco",
   "notes": "",
   "created_at": "2020-06-16T10:20:30+01:00",
@@ -285,11 +295,63 @@ None
 ## JourneyLodgingEnd
 
 ### Description
+
+Indicates the end of when a person left a lodging location.
+
 ### Attributes
+
+`to_location` - The lodging location (typically the to_location of the Journey).
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyLodging",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": ""
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+       "to_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+`to_location` must be present in relationships.
+
 ### Triggers
+
+None
+
 ### Reporting feed structure
+
+```json
+{
+  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
+  "event_type": "JourneyLodgingEnd",
+  "actioned_by": "serco",
+  "notes": "",
+  "created_at": "2020-06-16T10:20:30+01:00",
+  "updated_at": "2020-06-16T10:20:30+01:00",
+  "occurred_at": "2020-06-16T10:20:30+01:00",
+  "recorded_at": "2020-06-16T10:20:30+01:00",
+  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
+  "eventable_type": "Journey",
+  "details": {
+     "to_location_type": "prison",
+     "to_location": "HMPEP",
+  }
+}
+```
 
 ## JourneyPersonBoardVehicle
 
