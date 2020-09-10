@@ -105,7 +105,7 @@ Updates the journey status to cancelled
   "type": "JourneyCancel",
   "actioned_by": "serco",
   "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00"
+  "created_at": "2020-06-16T10:20:30+01:00",
   "updated_at": "2020-06-16T10:20:30+01:00",
   "occurred_at": "2020-06-16T10:20:30+01:00",
   "recorded_at": "2020-06-16T10:20:30+01:00",
