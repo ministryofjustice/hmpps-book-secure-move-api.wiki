@@ -54,7 +54,7 @@ Updates the journey state to `in_progress`
   "occurred_at": "2020-06-16T10:20:30+01:00",
   "recorded_at": "2020-06-16T10:20:30+01:00",
   "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey"
+  "eventable_type": "Journey",
   "details": {}
 }
 
@@ -110,7 +110,7 @@ Updates the journey status to cancelled
   "occurred_at": "2020-06-16T10:20:30+01:00",
   "recorded_at": "2020-06-16T10:20:30+01:00",
   "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey"
+  "eventable_type": "Journey",
   "details": {}
 }
 ```
@@ -166,7 +166,7 @@ Updates the journey status to `completed`
   "occurred_at": "2020-06-16T10:20:30+01:00",
   "recorded_at": "2020-06-16T10:20:30+01:00",
   "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey"
+  "eventable_type": "Journey",
   "details": {}
 }
 ```
@@ -223,7 +223,7 @@ None
   "occurred_at": "2020-06-16T10:20:30+01:00",
   "recorded_at": "2020-06-16T10:20:30+01:00",
   "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey"
+  "eventable_type": "Journey",
   "details": {
      "from_location_type": "prison",
      "from_location": "HMPEP"
