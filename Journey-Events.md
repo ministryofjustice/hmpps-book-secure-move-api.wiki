@@ -1,6 +1,6 @@
 # Journey Events
 
-*DRAFT*
+**DRAFT**
 
 This document describes journey events in the Book A Secure Move Api.
 
