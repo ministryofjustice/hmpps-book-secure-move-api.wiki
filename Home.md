@@ -9,3 +9,4 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls) - management of Journeys
 * [Person Escort Record](Person-Escort-Record) - details on the PER
+* [Event Documentation](Event-Documentation)
