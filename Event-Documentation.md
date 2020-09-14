@@ -65,7 +65,7 @@ Then the PER event is updated to the **reviewed** state
 | [JourneyStart](#)                 | Journey started                                                      |
 | [JourneyCancel](#)                | Journey cancelled                                                    |
 | [JourneyComplete](#)              | Journey completed                                                    |
-| [JourneyRedirect](#)              | Redirection                                                          |
+| [~JourneyRedirect~](#)            | ~Redirection~                                                        |
 | [JourneyLockout](#)               | Lockout                                                              |
 | [JourneyLodging](#)               | Lodging                                                              |
 | [JourneyPersonBoardVehicle](#)    | Person boards escort vehicle                                         |
