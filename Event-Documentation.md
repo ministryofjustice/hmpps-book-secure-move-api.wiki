@@ -43,25 +43,28 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [JourneyAdmitted](#)              | Admitted through outer gate of a Designated location                 |N|
 | [JourneyHandoverToDestination](#) | Handover to establishment                                            |N|
 
-#### Move Events
+### Move Events
 
-| Type                             | Short Description                    |
-|----------------------------------|--------------------------------------|
-| [MoveNotifySupplier](#)               | Supplier notified of move request    |
-| [MoveOperationSafeguard](#)           | Operation Safeguard                  |
-| [MoveOperationTornado](#)             | Operation Tornado                    |
-| [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |
-| [MoveAccept](#)                       | Move accepted                        |
-| [MoveReject](#)                       | Move rejected                        |
-| [MoveStart](#)                        | Move started                         |
-| [MoveCancel](#)                       | Move cancelled                       |
-| [MoveComplete](#)                     | Move completed                       |
-| [MoveCollectionExpectedTimeNotify](#) | Notified Of Expected Collection Time |
-| [MoveCollection](#)                   | Collected by escort crew             |
-| [MoveETA](#)                          | Expected arrival time                |
-| [MoveNearDestination](#)              | 30 mins to destination               |
+| Type                         | Short Description  | On V1? | Result | Details                                                    |
+|------------------------------|--------------------|------------------------|----------|--------------|
+| [MoveAccept](#)                       | Move accept                        |Y|Changes move status from requested to booked|
+| [MoveApprove](#)                       | Move approve                        |Y|Changes move status to requested and updates with the provided move date|
+| [MoveReject](#)                       | Move reject                        |Y|Changes move status to cancelled, the move cancellation reason to rejected and update with the provided rejection reason|
+| [MoveCancel](#)                       | Move cancel                        |Y|Changes move status to cancelled|
+| [MoveStart](#)                     | Move start                       |Y|Changes move status from booked to in_transit|
+| [MoveRedirect](#)                     | Move redirect                       |Y|Changes move destination (to_location). It does not alter the journeys associated with the move: additional API calls will be necessary to reject, complete or cancel existing journeys and create new journeys|
+| [MoveComplete](#)                     | Move complete                       |Y|Changes move status to completed|
+| [MoveLockout](#)                     | Move lockout                       |Y|
+| [MoveNotifySupplier](#)               | Supplier notified of move request    |N|
+| [MoveOperationSafeguard](#)           | Operation Safeguard                  |N|
+| [MoveOperationTornado](#)             | Operation Tornado                    |N|
+| [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
+| [MoveCollectionExpectedTimeNotify](#) | Notified Of Expected Collection Time |N|
+| [MoveCollection](#)                   | Collected by escort crew             |N|
+| [MoveETA](#)                          | Expected arrival time                |N|
+| [MoveNearDestination](#)              | 30 mins to destination               |N|
 
-#### Person Events
+### Person Events
 
 | Type                                        | Short Description                                       |
 |---------------------------------------------|---------------------------------------------------------|
