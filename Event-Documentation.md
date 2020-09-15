@@ -1,21 +1,19 @@
-# Events
+# ******DRAFT****** Events (Version 2)
 
 ## Summary
 
-Events encapsulate metadata about different subjects (eventables)
+Events encapsulate something that happens at a particular time for a given subject (eventable) such as a move, journey or person.
 
-They are defined as a collaboration between the programme, Book A Secure Move Team and the suppliers (Geoamey/Serco).
+To create them, they are POSTed to the Book a Secure Move API.
 
-Events are consumed as part of reporting, the Journey Price Catalog (pricing journeys) and are also accessible via json api (documented below) for suppliers and client applications.
-
-There are currently 4 different business categories of event:
+Events fall into one of 4 business categories:
 
 - MI (Management Intelligence)
 - CDI (Contract Delivery Indicator) - subset of MI (includes financial penalties and target levels)
 - Payment
 - Incident
 
-Eventables (the subject of the event) can be about multiple different resource classes. The following is a non-exhaustive list that will likely continually be expanded as Book A Secure Move evolves:
+Events must indicate their subject (Eventable), which falls into one of the following categories
 
 - `Move`
 - `Journey`
@@ -23,58 +21,27 @@ Eventables (the subject of the event) can be about multiple different resource c
 - `Person`
 - `Profile`
 
-### Workflows
+## List of Events
 
-Supplier creates an event
+### Journey Events
 
-Given a predefined event
-When that event occurs
-The Supplier will POST to /api/prison_escort_records/:id/event
-With the predefined json structure
-And receive 201 success
-
-Book A Secure Move **PER user** views events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-
-Book A Secure Move **PER authority user** views events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-And can see an option to review specific events
-
-Book A Secure Move **PER authority user** reviews events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-When the user clicks on the review event button
-Then they are taken to the edit event screen
-When they submit the event review
-Then the PER event is updated to the **reviewed** state
-
-### Event tables
-
-#### Journey Events
-
-| Type                         | Short Description                                                    |
-|------------------------------|----------------------------------------------------------------------|
-| [JourneyStart](#)                 | Journey started                                                      |
-| [JourneyCancel](#)                | Journey cancelled                                                    |
-| [JourneyComplete](#)              | Journey completed                                                    |
-| [~JourneyRedirect~](#)            | ~Redirection~                                                        |
-| [JourneyLockout](#)               | Lockout                                                              |
-| [JourneyLodging](#)               | Lodging                                                              |
-| [JourneyPersonBoardVehicle](#)    | Person boards escort vehicle                                         |
-| [JourneyPersonLeaveVehicle](#)    | Person leaves escort vehicle                                         |
-| [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |
-| [JourneyExit](#)                  | Exit through the outer gate of the Designated location               |
-| [JourneyArrive](#)                | Arrival outside the outer gate of a Designated location              |
-| [JourneyAdmitted](#)              | Admitted through outer gate of a Designated location                 |
-| [JourneyHandoverToDestination](#) | Handover to establishment                                            |
+| Type                         | Short Description  | On V1? | Result | Details                                                    |
+|------------------------------|--------------------|------------------------|----------|--------------|
+| [JourneyStart](#)                 | Journey start                                                      |Y|Changes the proposed journey state to in_progress|
+| [JourneyCancel](#)                | Journey cancel                                                    |Y|Changes journey state from in_progress to cancelled|
+| [JourneyUncancel](#)                | Journey uncancel                                                    |Y|Changes journey state from cancelled to in_progress|
+| [JourneyComplete](#)              | Journey complete                                                   |Y|Changes the journey state from in_progress to completed|
+| [JourneyUncomplete](#)              | Journey uncomplete                                                   |Y|Changes the journey state from completed to in progress|
+| [JourneyReject](#)                | Journey reject                                                    |Y|Changes journey state from proposed to rejected|
+| [JourneyLockout](#)               | Lockout                                                              |Y|
+| [JourneyLodging](#)               | Lodging                                                              |Y|
+| [JourneyPersonBoardVehicle](#)    | Person boards escort vehicle                                         |N|
+| [JourneyPersonLeaveVehicle](#)    | Person leaves escort vehicle                                         |N|
+| [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |N|
+| [JourneyExit](#)                  | Exit through the outer gate of the Designated location               |N|
+| [JourneyArrive](#)                | Arrival outside the outer gate of a Designated location              |N|
+| [JourneyAdmitted](#)              | Admitted through outer gate of a Designated location                 |N|
+| [JourneyHandoverToDestination](#) | Handover to establishment                                            |N|
 
 #### Move Events
 
@@ -140,3 +107,37 @@ Then the PER event is updated to the **reviewed** state
 | [PersonMoveMedicalAid](#)                          | Medical aid                             |
 | [PersonMovePrisonerWelfare](#)                     | Prisoner Welfare                        |
 | [PersonMoveEmergencyProvisionsUsed](#)             | Use of Emergency Provisions?            |
+
+
+### Workflows
+
+Supplier creates an event
+
+Given a predefined event
+When that event occurs
+The Supplier will POST to /api/prison_escort_records/:id/event
+With the predefined json structure
+And receive 201 success
+
+Book A Secure Move **PER user** views events
+
+Given a predefined PER event created by a supplier and a logged in user
+When the user navigates to the PER dashboard
+Then they see a list of events
+
+Book A Secure Move **PER authority user** views events
+
+Given a predefined PER event created by a supplier and a logged in user
+When the user navigates to the PER dashboard
+Then they see a list of events
+And can see an option to review specific events
+
+Book A Secure Move **PER authority user** reviews events
+
+Given a predefined PER event created by a supplier and a logged in user
+When the user navigates to the PER dashboard
+Then they see a list of events
+When the user clicks on the review event button
+Then they are taken to the edit event screen
+When they submit the event review
+Then the PER event is updated to the **reviewed** state
