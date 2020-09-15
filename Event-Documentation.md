@@ -40,7 +40,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |N|
 | [JourneyExitThroughOuterGate](#)                  | Exit through the outer gate of the Designated location               |N|
 | [JourneyArriveAtOuterGate](#)                | Arrival outside the outer gate of a Designated location              |N|
-| [JourneyAdmittedThroughOuterGate](#)              | Admitted through outer gate of a Designated location                 |N|
+| [JourneyAdmitThroughOuterGate](#)              | Admitted through outer gate of a Designated location                 |N|
 | [JourneyHandoverToEstablishment](#) | Handover to establishment                                            |N|
 
 ### Move Events
@@ -57,14 +57,14 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveLockout](#)                     | Move lockout                       |Y|
 | [MoveLodgingStart](#)               | Lodging start                                                             |N|
 | [MoveLodgingEnd](#)               | Lodging end                                                             |N|
-| [MoveSupplierNotifiedOfMoveRequest](#)               | Supplier notified of move request    |N|
+| [MoveNotifySupplierOfMoveRequest](#)               | Supplier notified of move request    |N|
 | [MoveOperationSafeguard](#)           | Operation Safeguard                  |N|
 | [MoveOperationTornado](#)             | Operation Tornado                    |N|
 | [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
-| [MovePremisesNotifiedOfExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
-| [MoveCollectedByEscort](#)                   | Collected by escort crew             |N|
+| [MoveNotifyPremisesOfExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
+| [MoveCollectionByEscort](#)                   | Collected by escort crew             |N|
 | [MoveETA](#)                          | Expected arrival time                |N|
-| [MovePremisesNotifedOfArrivalIn30mins](#)              | 30 mins to destination               |N|
+| [MoveNotifyPremisesOfArrivalIn30mins](#)              | 30 mins to destination               |N|
 
 
 ### PER Events
@@ -72,17 +72,17 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | Type                                        | Short Description                                       |
 |---------------------------------------------|---------------------------------------------------------|
 | [PERCourtCellShareRiskAssessment](#)                         | Cell share risk assement at Court                       |
-| [PERCourtAssignedCellInCustody](#)                    | Assign cell in court custody                            |
+| [PERCourtAssignCellInCustody](#)                    | Assign cell in court custody                            |
 | [PERCourtReadyInCustody](#)                   | Person ready and available within court custody area    |
-| [PERCourtTakenFromCustodyToDock](#)                  | Person taken from court custody to court dock           |
-| [PERCourtTakenToSeeVisitors](#)                    | Person taken to  see visitors at court                  |
-| [PERCourtReturnedToCustodyAreaFromVisitorArea](#) | Person returned to court custody area from visitor area |
+| [PERCourtTakeFromCustodyToDock](#)                  | Person taken from court custody to court dock           |
+| [PERCourtTakeToSeeVisitors](#)                    | Person taken to  see visitors at court                  |
+| [PERCourtReturnToCustodyAreaFromVisitorArea](#) | Person returned to court custody area from visitor area |
 | [PERCourtTask](#)                             | Miscellaneous Court Task                                |
 | [PERCourtHearing](#)                          | Court Hearing                                           |
 | [PERCourtPreReleaseChecksCompleted](#)                      | Pre-release checks                                      |
-| [PERCourtReleased](#)                              | Released                                                |
-| [PERCourtReleasedOnBail](#)                                | Released on bail                                        |
-| [PERCourtReturnedToCustodyAreaFromDock](#)        | Person returned to court custody area from court dock   |
+| [PERCourtRelease](#)                              | Released                                                |
+| [PERCourtReleaseOnBail](#)                                | Released on bail                                        |
+| [PERCourtReturnToCustodyAreaFromDock](#)        | Person returned to court custody area from court dock   |
 | [PERMedicalAid](#)                          | Medical aid                             |
 | [PERPrisonerWelfare](#)                     | Prisoner Welfare                        |
 | [PERGeneric](#)                          | Generic PER event                             |
