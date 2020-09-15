@@ -41,7 +41,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [JourneyExitThroughOuterGate](#)                  | Exit through the outer gate of the Designated location               |N|
 | [JourneyArriveAtOuterGate](#)                | Arrival outside the outer gate of a Designated location              |N|
 | [JourneyAdmittedThroughOuterGate](#)              | Admitted through outer gate of a Designated location                 |N|
-| [JourneyHandoverToDestination](#) | Handover to establishment                                            |N|
+| [JourneyHandoverToEstablishment](#) | Handover to establishment                                            |N|
 
 ### Move Events
 
