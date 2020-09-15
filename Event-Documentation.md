@@ -33,8 +33,8 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [JourneyComplete](#)              | Journey complete                                                   |Y|Changes the journey state from in_progress to completed|
 | [JourneyUncomplete](#)              | Journey uncomplete                                                   |Y|Changes the journey state from completed to in progress|
 | [JourneyReject](#)                | Journey reject                                                    |Y|Changes journey state from proposed to rejected|
-| [JourneyLockout](#)               | Lockout                                                              |Y|
-| [JourneyLodging](#)               | Lodging                                                              |Y|
+| [JourneyLockout](#) DEPRECATED              | Lockout (deprecated, use MoveLockout)                                                              |Y|
+| [JourneyLodging](#) DEPRECATED              | Lodging (deprecated, use MoveLodgingStart and MoveLodgingEnd)                                                              |Y|
 | [JourneyPersonBoardsVehicle](#)    | Person boards escort vehicle                                         |N|
 | [JourneyPersonLeavesVehicle](#)    | Person leaves escort vehicle                                         |N|
 | [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |N|
@@ -55,39 +55,46 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveRedirect](#)                     | Move redirect                       |Y|Changes move destination (to_location). It does not alter the journeys associated with the move: additional API calls will be necessary to reject, complete or cancel existing journeys and create new journeys|
 | [MoveComplete](#)                     | Move complete                       |Y|Changes move status to completed|
 | [MoveLockout](#)                     | Move lockout                       |Y|
-| [MoveNotifySupplier](#)               | Supplier notified of move request    |N|
+| [MoveLodgingStart](#)               | Lodging start                                                             |N|
+| [MoveLodgingEnd](#)               | Lodging end                                                             |N|
+| [MoveSupplierNotifiedOfMoveRequest](#)               | Supplier notified of move request    |N|
 | [MoveOperationSafeguard](#)           | Operation Safeguard                  |N|
 | [MoveOperationTornado](#)             | Operation Tornado                    |N|
 | [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
-| [MovePremisesNotifiedExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
+| [MovePremisesNotifiedOfExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
 | [MoveCollectedByEscort](#)                   | Collected by escort crew             |N|
 | [MoveETA](#)                          | Expected arrival time                |N|
-| [MovePremisesNotifedArrivalIn30mins](#)              | 30 mins to destination               |N|
+| [MovePremisesNotifedOfArrivalIn30mins](#)              | 30 mins to destination               |N|
 
 
-### Person Events
+### PER Events
 
 | Type                                        | Short Description                                       |
 |---------------------------------------------|---------------------------------------------------------|
-| [PersonCellShareRisk](#)                         | Cell share risk assement at Court                       |
-| [PersonCellInCourtCustody](#)                    | Assign cell in court custody                            |
-| [PersonReadyInCourtCustody](#)                   | Person ready and available within court custody area    |
-| [PersonTakeFromCourtCustody](#)                  | Person taken from court custody to court dock           |
-| [PersonTakenVisitorsCourt](#)                    | Person taken to  see visitors at court                  |
-| [PersonReturnCourtCustodyAreaFromVisitorArea](#) | Person returned to court custody area from visitor area |
-| [PersonCourtTask](#)                             | Miscellaneous Court Task                                |
-| [PersonCourtHearing](#)                          | Court Hearing                                           |
-| [PersonPreReleaseChecks](#)                      | Pre-release checks                                      |
-| [PersonReleased](#)                              | Released                                                |
-| [PersonOnBail](#)                                | Released on bail                                        |
-| [PersonReturnCourtCustodyAreaFromDock](#)        | Person returned to court custody area from court dock   |
-| [PersonAllDocumentationReceivedForSupplier](#)   | All necessary documentation provided to supplier        |
-| [PersonDelayNotDueToSupplier](#)                 | Excessive delay caused by party other than Supplier     |
+| [PERCourtCellShareRiskAssessment](#)                         | Cell share risk assement at Court                       |
+| [PERCourtAssignedCellInCustody](#)                    | Assign cell in court custody                            |
+| [PERCourtReadyInCustody](#)                   | Person ready and available within court custody area    |
+| [PERCourtTakenFromCustodyToDock](#)                  | Person taken from court custody to court dock           |
+| [PERCourtTakenToSeeVisitors](#)                    | Person taken to  see visitors at court                  |
+| [PERCourtReturnedToCustodyAreaFromVisitorArea](#) | Person returned to court custody area from visitor area |
+| [PERCourtTask](#)                             | Miscellaneous Court Task                                |
+| [PERCourtHearing](#)                          | Court Hearing                                           |
+| [PERCourtPreReleaseChecksCompleted](#)                      | Pre-release checks                                      |
+| [PERCourtReleased](#)                              | Released                                                |
+| [PERCourtReleasedOnBail](#)                                | Released on bail                                        |
+| [PERCourtReturnedToCustodyAreaFromDock](#)        | Person returned to court custody area from court dock   |
+| [PERMedicalAid](#)                          | Medical aid                             |
+| [PERPrisonerWelfare](#)                     | Prisoner Welfare                        |
+| [PERGeneric](#)                          | Generic PER event                             |
 
-#### Person Escort Record Events
 
-| Type                           | Short Description          |
-|--------------------------------|----------------------------|
+
+### TBC where
+
+| Type                                        | Short Description                                       |
+|---------------------------------------------|---------------------------------------------------------|
+| [PersonAllDocumentationProvidedToSupplier](#)   | All necessary documentation provided to supplier        |
+| [PersonExcessiveDelayNotDueToSupplier](#)                 | Excessive delay caused by party other than Supplier     |
 | [PersonMoveRoadTrafficAccident](#)  | Road traffic accident      |
 | [PersonMoveVehicleBrokeDown](#)     | Vehicle breakdown          |
 | [PersonMoveVehicleSystemsFailed](#) | Failure of vehicle systems |
@@ -100,17 +107,11 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [PersonMoveSeriousInjury](#)        | Serious Injury             |
 | [PersonMoveMajorIncidentOther](#)   | Other Major Incidents      |
 | [PersonMoveMinorIncidentOther](#)   | Other Minor Incidents      |
-
-#### Person/Move Events
-
-| Type                                          | Short Description                       |
-|-----------------------------------------------|-----------------------------------------|
 | [PersonMoveSupplierNotifiedOfDestinationReturn](#) | Supplier notified of return destination |
 | [PersonMovePlannedBedwatchHappened](#)             | Planned Bedwatch undertaken             |
 | [PersonMoveUnplannedBedwatchHappened](#)           | Unplanned Bedwatch undertaken           |
-| [PersonMoveMedicalAid](#)                          | Medical aid                             |
-| [PersonMovePrisonerWelfare](#)                     | Prisoner Welfare                        |
-| [PersonMoveEmergencyProvisionsUsed](#)             | Use of Emergency Provisions?            |
+| [UseOfEmergencyProvisions](#)             | Use of Emergency Provisions?            |
+| [MiscWelfare](#)             | Misc Welfare           |
 
 
 ### Workflows
