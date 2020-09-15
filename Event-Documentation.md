@@ -35,12 +35,12 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [JourneyReject](#)                | Journey reject                                                    |Y|Changes journey state from proposed to rejected|
 | [JourneyLockout](#)               | Lockout                                                              |Y|
 | [JourneyLodging](#)               | Lodging                                                              |Y|
-| [JourneyPersonBoardVehicle](#)    | Person boards escort vehicle                                         |N|
-| [JourneyPersonLeaveVehicle](#)    | Person leaves escort vehicle                                         |N|
+| [JourneyPersonBoardsVehicle](#)    | Person boards escort vehicle                                         |N|
+| [JourneyPersonLeavesVehicle](#)    | Person leaves escort vehicle                                         |N|
 | [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |N|
-| [JourneyExit](#)                  | Exit through the outer gate of the Designated location               |N|
-| [JourneyArrive](#)                | Arrival outside the outer gate of a Designated location              |N|
-| [JourneyAdmitted](#)              | Admitted through outer gate of a Designated location                 |N|
+| [JourneyExitThroughOuterGate](#)                  | Exit through the outer gate of the Designated location               |N|
+| [JourneyArriveAtOuterGate](#)                | Arrival outside the outer gate of a Designated location              |N|
+| [JourneyAdmittedThroughOuterGate](#)              | Admitted through outer gate of a Designated location                 |N|
 | [JourneyHandoverToDestination](#) | Handover to establishment                                            |N|
 
 ### Move Events
@@ -59,10 +59,11 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveOperationSafeguard](#)           | Operation Safeguard                  |N|
 | [MoveOperationTornado](#)             | Operation Tornado                    |N|
 | [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
-| [MoveCollectionExpectedTimeNotify](#) | Notified Of Expected Collection Time |N|
-| [MoveCollection](#)                   | Collected by escort crew             |N|
+| [MovePremisesNotifiedExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
+| [MoveCollectedByEscort](#)                   | Collected by escort crew             |N|
 | [MoveETA](#)                          | Expected arrival time                |N|
-| [MoveNearDestination](#)              | 30 mins to destination               |N|
+| [MovePremisesNotifedArrivalIn30mins](#)              | 30 mins to destination               |N|
+
 
 ### Person Events
 
