@@ -1,17 +1,17 @@
 # Moves API Walkthrough
 
-## 4. Police station to Court moves
+## 9. Secure Childrens Home (SCH) to Court moves
 
-### 4.1 Move for a known person from a Police station to a Court with a specific move date
+### 9.1 Move for a known person from an SCH to a Court with a specific move date
 
-1. **[FRONTEND]** The initial move record is created in a `requested` state with a specific move date by a PECS Police user via the frontend. A new profile is assigned to the move.
+1. **[FRONTEND]** The initial move record is created in a `requested` state with a specific move date by a PECS SCH user via the frontend. A new profile with an uploaded document are assigned to the move.
     
     It is not expected that suppliers would create the initial record. For the purposes of testing however, frontend requests can be simulated with the following calls:
 
     ```bash
     # find person by police national computer (PNC) number
     curl --request GET \
-      --url 'http://server/api/people?filter%5Bpolice_national_computer%5D=14%2F120018R' \
+      --url 'http://server/api/people?filter%5Bpolice_national_computer%5D=14%2F120018R&include=profiles' \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX'
 
@@ -21,38 +21,70 @@
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
-      --header 'idempotency-key: d62ce9ad-f2f0-4ecb-b031-cdf0b0ce4e62' \
+      --header 'idempotency-key: fbc6e69a-1a14-4bff-ad0b-a7445244f12a' \
       --data '{ "data": { "type": "profiles" } }'
       
+    # upload a document
+    curl --request POST \
+      --url http://server/api/documents \
+      --header 'accept: application/vnd.api+json; version=2' \
+      --header 'authorization: Bearer XXX' \
+      --header 'content-type: multipart/form-data; boundary=---011000010111000001101001' \
+      --header 'idempotency-key: 7a5ac26c-d370-4bbe-9533-208bcde0bf55' \
+      --form 'data[attributes][file]=@path/to/the/file/hello_world.txt'
+      
+    # attach the uploaded document to the profile
+    curl --request PATCH \
+      --url http://server/api/people/747f3914-620a-441a-847f-472c79def26c/profiles/9ea0a328-2017-44d0-b43e-5bafc98e48cb \
+      --header 'accept: application/vnd.api+json; version=2' \
+      --header 'authorization: Bearer XXX' \
+      --header 'content-type: application/json' \
+      --header 'idempotency-key: 6b844797-3b72-49ea-9f2d-f69f74f71bf5' \
+      --data '{
+      "data": {
+        "id": "9ea0a328-2017-44d0-b43e-5bafc98e48cb",
+        "type": "profiles",
+        "relationships": {
+          "documents": {
+            "data": [
+              {
+                "type": "documents",
+                "id": "3fcf9777-f40b-4a90-8563-5a9484cff9a2"
+              }
+            ]
+          }
+        }
+      }
+    }'
 
-    # create move request (Guildford Custody Suite to Huddersfield Youth Court) with a specific move date, using the new profile
+    # create move request (Adel Beck SCH to Huddersfield Youth Court) with a specific move date, using the new profile
     curl --request POST \
       --url http://server/api/moves \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
-      --header 'idempotency-key: 77f1cf68-4b37-48d6-8337-5c4e64c102bf' \
+      --header 'idempotency-key: fbd5db30-5f96-4be6-a5c0-45b9d65aca6e' \
       --data '{
       "data": {
         "type": "moves",
         "attributes": {
-          "date": "2020-07-24",
-          "time_due": "2020-07-24T09:00:00+01:00",
+          "date": "2020-08-03",
+          "time_due": "2020-08-03T09:00:00+01:00",
           "status": "requested",
-          "additional_information": "example Police to Court transfer: Guildford Custody Suite to Huddersfield Youth Court",
+          "additional_information": "example SCH to Court transfer: Adel Beck to Huddersfield",
           "move_type": "court_appearance"
         },
         "relationships": {
           "profile": {
             "data": {
               "type": "profiles",
-              "id": "d93c8000-f640-495a-958f-c3339b1ee5ac"
+              "id": "9ea0a328-2017-44d0-b43e-5bafc98e48cb"
             }
           },
           "from_location": {
             "data": {
               "type": "locations",
-              "id": "8fadb516-f10a-45b1-91b7-a256196829f9"
+              "id": "5e5da09d-a1b3-46c2-9f62-87c458893c21"
             }
           },
           "to_location": {
@@ -69,9 +101,11 @@
 
 2. Suppliers can retrieve a list of requested moves for specific dates by calling the get moves endpoint with appropriate filters
     
+    Note that URLs to documents can be retrieved by including profile.documents as an `?include=` parameter. **The URL to a document is short-lived (5 minutes) so the document should be retrieved immediately**, or the get request re-run later to fetch a new document URL.
+    
     ```bash
     curl --request GET \
-      --url 'http://server/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location' \
+      --url 'http://server/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location' \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX'
     ```
@@ -82,35 +116,35 @@
     {
       "data": [
         {
-          "id": "84d08b83-6797-4898-b751-0900696ab0f1",
+          "id": "42bf728b-0979-402b-9222-4b739f965538",
           "type": "moves",
           "attributes": {
-            "additional_information": "example Police to Court transfer: Guildford Custody Suite to Huddersfield Youth Court",
+            "additional_information": "example SCH to Court transfer: Adel Beck to Huddersfield",
             "cancellation_reason": null,
             "cancellation_reason_comment": null,
-            "created_at": "2020-07-23T16:51:41+01:00",
-            "date": "2020-07-24",
+            "created_at": "2020-07-31T09:54:00+01:00",
+            "date": "2020-08-03",
             "date_from": null,
             "date_to": null,
             "move_agreed": null,
             "move_agreed_by": null,
             "move_type": "court_appearance",
-            "reference": "WYF1948A",
+            "reference": "RJU2934E",
             "rejection_reason": null,
             "status": "requested",
-            "time_due": "2020-07-24T09:00:00+01:00",
-            "updated_at": "2020-07-23T16:51:41+01:00"
+            "time_due": "2020-08-03T09:00:00+01:00",
+            "updated_at": "2020-07-31T09:54:00+01:00"
           },
           "relationships": {
             "profile": {
               "data": {
-                "id": "d93c8000-f640-495a-958f-c3339b1ee5ac",
+                "id": "9ea0a328-2017-44d0-b43e-5bafc98e48cb",
                 "type": "profiles"
               }
             },
             "from_location": {
               "data": {
-                "id": "8fadb516-f10a-45b1-91b7-a256196829f9",
+                "id": "5e5da09d-a1b3-46c2-9f62-87c458893c21",
                 "type": "locations"
               }
             },
@@ -137,7 +171,7 @@
       ],
       "included": [
         {
-          "id": "d93c8000-f640-495a-958f-c3339b1ee5ac",
+          "id": "9ea0a328-2017-44d0-b43e-5bafc98e48cb",
           "type": "profiles",
           "attributes": {
             "assessment_answers": [
@@ -235,7 +269,12 @@
               }
             },
             "documents": {
-              "data": []
+              "data": [
+                {
+                  "id": "3fcf9777-f40b-4a90-8563-5a9484cff9a2",
+                  "type": "documents"
+                }
+              ]
             },
             "person_escort_record": {
               "data": null
@@ -270,43 +309,11 @@
             "profiles": {
               "data": [
                 {
-                  "id": "28087623-d310-4a1c-bf17-b992b74e30c2",
+                  "id": "1ff724b3-6872-485c-8bfb-15abca5e4865",
                   "type": "profiles"
                 },
                 {
-                  "id": "f7769f3e-51e3-4b03-91b7-1eb4a79e98f6",
-                  "type": "profiles"
-                },
-                {
-                  "id": "d9a7e87e-b031-4da2-ae13-852aab708aac",
-                  "type": "profiles"
-                },
-                {
-                  "id": "da8e9326-a417-434a-b67e-66a4e15078d4",
-                  "type": "profiles"
-                },
-                {
-                  "id": "a631cf66-0ee8-4252-9ef0-408c27ba5c15",
-                  "type": "profiles"
-                },
-                {
-                  "id": "536068a5-a22e-4c5f-b078-f69c931cd9f1",
-                  "type": "profiles"
-                },
-                {
-                  "id": "98be8b71-eaf8-4563-bcd0-05af9a80f262",
-                  "type": "profiles"
-                },
-                {
-                  "id": "cee8cd95-656b-4967-a69e-0fa909b70727",
-                  "type": "profiles"
-                },
-                {
-                  "id": "28aa50ea-43be-4167-bd6f-6eb8aca74aa1",
-                  "type": "profiles"
-                },
-                {
-                  "id": "d93c8000-f640-495a-958f-c3339b1ee5ac",
+                  "id": "9ea0a328-2017-44d0-b43e-5bafc98e48cb",
                   "type": "profiles"
                 }
               ]
@@ -314,21 +321,31 @@
           }
         },
         {
-          "id": "8fadb516-f10a-45b1-91b7-a256196829f9",
+          "id": "3fcf9777-f40b-4a90-8563-5a9484cff9a2",
+          "type": "documents",
+          "attributes": {
+            "url": "http://localhost:5001/rails/active_storage/disk/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdDRG9JYTJWNVNTSWhNRGs1YW1KbWRYYzViamhzWjJGeWFYVnZkbXg2YTJZeVpHWTJNZ1k2QmtWVU9oQmthWE53YjNOcGRHbHZia2tpVFdGMGRHRmphRzFsYm5RN0lHWnBiR1Z1WVcxbFBTSm9aV3hzYjE5M2IzSnNaQzUwZUhRaU95Qm1hV3hsYm1GdFpTbzlWVlJHTFRnbkoyaGxiR3h2WDNkdmNteGtMblI0ZEFZN0JsUTZFV052Ym5SbGJuUmZkSGx3WlVraUQzUmxlSFF2Y0d4aGFXNEdPd1pVIiwiZXhwIjoiMjAyMC0wNy0zMVQwODo1OTowNloiLCJwdXIiOiJibG9iX2tleSJ9fQ==--027adab2ebc8dab5ed1071386703bf5b3cbbc202/hello_world.txt?content_type=text%2Fplain&disposition=attachment%3B+filename%3D%22hello_world.txt%22%3B+filename%2A%3DUTF-8%27%27hello_world.txt",
+            "filename": "hello_world.txt",
+            "filesize": 13,
+            "content_type": "text/plain"
+          }
+        },
+        {
+          "id": "5e5da09d-a1b3-46c2-9f62-87c458893c21",
           "type": "locations",
           "attributes": {
-            "key": "sry016",
-            "title": "Guildford Custody Suite",
-            "location_type": "police",
-            "nomis_agency_id": "SRY016",
-            "can_upload_documents": false,
+            "key": "sch1",
+            "title": "Adel Beck Secure Children's Home",
+            "location_type": "secure_childrens_home",
+            "nomis_agency_id": "SCH1",
+            "can_upload_documents": true,
             "disabled_at": null
           },
           "relationships": {
             "suppliers": {
               "data": [
                 {
-                  "id": "bccf4d77-984d-560c-9ffd-9badbb9157ca",
+                  "id": "3ef88a47-6f1f-5b9b-b2fc-c0fe42cb0c92",
                   "type": "suppliers"
                 }
               ]
@@ -354,11 +371,11 @@
         }
       ],
       "links": {
-        "self": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20",
-        "first": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20",
+        "self": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20",
+        "first": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20",
         "prev": null,
         "next": null,
-        "last": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20"
+        "last": "http://localhost:5001/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location&page%5Bnumber%5D=1&page%5Bsize%5D=20"
       },
       "meta": {
         "pagination": {
@@ -366,28 +383,35 @@
           "total_pages": 1,
           "total_objects": 1,
           "links": {
-            "first": "/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location&page=1",
-            "last": "/api/moves?filter%5Bdate_from%5D=2020-07-24&filter%5Bdate_to%5D=2020-07-24&filter%5Bstatus%5D=requested&include=profile.person%2Cfrom_location%2Cto_location&page=1"
+            "first": "/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location&page=1",
+            "last": "/api/moves?filter%5Bdate_from%5D=2020-08-03&filter%5Bdate_to%5D=2020-08-03&filter%5Bstatus%5D=requested&include=profile.person%2Cprofile.documents%2Cfrom_location%2Cto_location&page=1"
           }
         }
       }
     }
     ```
 
-3. The new move can then be accepted changing its status from "requested" to "booked” by calling the `accept` endpoint:
+3. Download the document - note that although no authoristation is required, the URL is short lived and will time out after 5 minutes
+
+    ```bash
+    curl --request --verbose GET \
+      --url 'http://server/rails/active_storage/disk/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdDRG9JYTJWNVNTSWhNRGs1YW1KbWRYYzViamhzWjJGeWFYVnZkbXg2YTJZeVpHWTJNZ1k2QmtWVU9oQmthWE53YjNOcGRHbHZia2tpVFdGMGRHRmphRzFsYm5RN0lHWnBiR1Z1WVcxbFBTSm9aV3hzYjE5M2IzSnNaQzUwZUhRaU95Qm1hV3hsYm1GdFpTbzlWVlJHTFRnbkoyaGxiR3h2WDNkdmNteGtMblI0ZEFZN0JsUTZFV052Ym5SbGJuUmZkSGx3WlVraUQzUmxlSFF2Y0d4aGFXNEdPd1pVIiwiZXhwIjoiMjAyMC0wNy0zMVQwODo1OTowNloiLCJwdXIiOiJibG9iX2tleSJ9fQ==--027adab2ebc8dab5ed1071386703bf5b3cbbc202/hello_world.txt?content_type=text%2Fplain&disposition=attachment%3B%2Bfilename%3D%22hello_world.txt%22%3B%2Bfilename*%3DUTF-8'\'''\''hello_world.txt'
+    ```
+
+4. The new move can then be accepted changing its status from "requested" to “booked” by calling the `accept` endpoint:
 
     ```bash
     curl --request POST \
-      --url http://server/api/moves/84d08b83-6797-4898-b751-0900696ab0f1/accept \
+      --url http://server/api/moves/42bf728b-0979-402b-9222-4b739f965538/accept \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
-      --header 'idempotency-key: a41e8360-55b2-42d1-b221-ab412cfc6990' \
+      --header 'idempotency-key: a2bf3ecd-1d71-4f3e-ba1d-e53084df6d5c' \
       --data '{
       "data": {
         "type": "accepts",
         "attributes": {
-          "timestamp": "2020-07-23T13:21:29.611Z"
+          "timestamp": "2020-07-31T09:23:39.755Z"
         }
       }
     }'
@@ -395,22 +419,22 @@
 
     This will return a 204 No Content response.
 
-4. Journeys should be added to move: please see the separate Journey API walkthrough document.
+5. Journeys should be added to move: please see the separate Journey API walkthrough document.
 
-5. The move can be started, changing its status from "booked" to "in_transit" by calling the `start` endpoint:
+6. The move can be started, changing its status from "booked" to “in_transit” by calling the `start` endpoint:
 
     ```bash
     curl --request POST \
-      --url http://server/api/moves/84d08b83-6797-4898-b751-0900696ab0f1/start \
+      --url http://server/api/moves/42bf728b-0979-402b-9222-4b739f965538/start \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
-      --header 'idempotency-key: 2c920d50-ef81-4490-8448-1976b53ca477' \
+      --header 'idempotency-key: e73e94e5-a269-497d-b9de-38dab1368ef1' \
       --data '{
       "data": {
         "type": "starts",
         "attributes": {
-          "timestamp": "2020-07-23T13:22:25.083Z",
+          "timestamp": "2020-07-31T09:23:58.115Z",
           "notes": "van on the way"
         }
       }
@@ -420,20 +444,20 @@
     This will return a 204 No Content response.
 
 
-6. Finally, the move can be completed, changing its status from "in_transit" to "completed" by posting to the `complete` endpoint:
+7. Finally, the move can be completed, changing its status from "in_transit" to “completed” by posting to the `complete event` endpoint:
 
     ```bash
     curl --request POST \
-      --url http://server/api/moves/84d08b83-6797-4898-b751-0900696ab0f1/complete \
+      --url http://server/api/moves/42bf728b-0979-402b-9222-4b739f965538/complete \
       --header 'accept: application/vnd.api+json; version=2' \
       --header 'authorization: Bearer XXX' \
       --header 'content-type: application/json' \
-      --header 'idempotency-key: 383541c6-e055-438c-8cba-075899c03d0f' \
+      --header 'idempotency-key: 07f9c6bc-eb4d-4521-b8cd-ec08b2cb1522' \
       --data '{
       "data": {
         "type": "completes",
         "attributes": {
-          "timestamp": "2020-07-23T13:23:28.826Z",
+          "timestamp": "2020-07-31T09:24:12.516Z",
           "notes": "all is well"
         }
       }

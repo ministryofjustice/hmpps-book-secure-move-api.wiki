@@ -1,14 +1,9 @@
 # Moves API Walkthrough
 
-## 5. Creating Prison Remand Moves
+## 5. Court to Prison/STC/SCH prison_remand moves
 
-### 5.1 From Court to a Prison
+### 5.1 Move for a person with a PNC/PN identifier from Court to Prison on a specific move date
 
-#### 5.1.1 for an existing person with a *prison number* or *police national computer* number
-
-  *GIVEN a person with a prison number or police national computer number*  
-  *WHEN the supplier wants to move the person from court to prison*  
-  *THEN the supplier should call the api as outlined in the example below*
 
 1. Get the existing person record(s) by searching by *prison number* or *police national computer* number. Note how related objects can be returned by adding an `?include` parameter:
 
@@ -167,7 +162,7 @@
 
     NB: an existing profile record *may* be re-used across multiple moves. Profiles can be reused over a period of custody. However, we advise that a new profile is created for separate custody periods.
 
-    NB: for people with a *prison_number*, creating a profile without assessment answers will trigger an initial synchronisation with Nomis. Creating a profile with assessment answers **will not trigger a synchronisation with Nomis** (NOTE:  This behaviour is currently being implemented and will be rolled out shortly).
+    NB: for people with a *prison_number*, creating a profile without assessment answers will trigger an initial synchronisation with Nomis. Creating a profile with assessment answers **will not trigger a synchronisation with Nomis**
 
     To create a profile pre-filled with the Nomis alerts, for people with a prison_number, simply post a blank profile to the `POST /people/id/profiles` endpoint:
 
