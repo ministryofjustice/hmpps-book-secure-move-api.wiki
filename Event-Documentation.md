@@ -53,7 +53,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveApprove](#)                       | Move approve                        |Y|Changes move status to requested and updates with the provided move date|
 | [MoveReject](#)                       | Move reject                        |Y|Changes move status to cancelled, the move cancellation reason to rejected and update with the provided rejection reason|
 | [MoveCancel](#)                       | Move cancel                        |Y|Changes move status to cancelled|
-| [MoveStart](#)                     | Move start                       |Y|Changes move status from booked to in_transit|
+| [MoveStart](#)                     | Move start                       |Y|Changes move status from booked to in_transit|A move should only be started when the Escorting Escort Vehicle is loaded and ready for exit from the Designated Location|
 | [MoveRedirect](#)                     | Move redirect                       |Y|Changes move destination (to_location). It does not alter the journeys associated with the move: additional API calls will be necessary to reject, complete or cancel existing journeys and create new journeys|
 | [MoveComplete](#)                     | Move complete                       |Y|Changes move status to completed|
 | [MoveLockout](#)                     | Move lockout                       |Y|
