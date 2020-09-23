@@ -22,7 +22,7 @@ POST /person_escort_records
   "data": {
     "type": "person_escort_records",
     "attributes": {
-      "version": "1.2"
+      "version": "1.2.0"
     },
     "relationships": {
       "profile": {
@@ -47,7 +47,7 @@ When successful, a new PER will be created and associated with the profile and f
     "type": "person_escort_records",
     "attributes": {
       "status": "not_started",
-      "version": "1.2",
+      "version": "1.2.0",
       "confirmed_at": null
     },
     "relationships": {
@@ -94,7 +94,7 @@ GET /person_escort_records/:recordId
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
     "type": "person_escort_records",
     "attributes": {
-      "version": "1.2",
+      "version": "1.2.0",
       "status": "not_started",
       "confirmed_at": null
     },
@@ -340,20 +340,15 @@ The intention is that when the PATCH endpoint is used to attempt to set the stat
 
 ### Submitting an entire PER
 
-The approach above requires a response to be sent for each question, and for dependent questions this may necessitate waiting for the response to the first request before sending another, depending on the payload received. If this approach is not preferable, we can also develop an endpoint to submit a PER in a single request. We would need to consider how validation would work for this.
+The approach above requires a response to be sent for each question, and for dependent questions this may necessitate waiting for the response to the first request before sending another, depending on the payload received. If this approach is not preferable, an additional endpoint can be utilised to submit all PER responses in a single request.
 
-Since JSON:API does not formally support BULK endpoints and does not have an official specification, we might consider looking into previously supported extensions for BULK endpoints found [here](https://github.com/json-api/json-api/blob/9c7a03dbc37f80f6ca81b16d444c960e96dd7a57/extensions/bulk/index.md).
+Since JSON:API does not formally support BULK endpoints and does not have an official specification, we have used previously supported extensions for BULK endpoints found [here](https://github.com/json-api/json-api/blob/9c7a03dbc37f80f6ca81b16d444c960e96dd7a57/extensions/bulk/index.md) as a guidance for submitting multiple responses at once.
 
-This would entail supporting the endpoint: `PATCH /framework_responses` with the ability to specify the bulk extension in the headers:
-
-```HTTP
-Content-Type: application/vnd.api+json; ext=bulk
-Accept: application/vnd.api+json; ext=bulk
-```
-
-The following endpoint then can accept all responses for the PER at once:
+The following endpoint can accept multiple responses for the PER at once:
 
 ```jsonc
+PATCH /person_escort_records/:personEscortRecordId/framework_responses
+
 {
   "data": [
     {
@@ -367,14 +362,42 @@ The following endpoint then can accept all responses for the PER at once:
       "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840",
       "type": "framework_responses",
       "attributes": {
-        "value": "No"
+        "value": [
+          {
+            "option": "Level 1",
+            "details": "Some further details"
+          },
+          {
+            "option": "Level 3",
+            "details": "Some further details"
+          }
+        ]
       }
     }
   ]
 }
 ```
 
-If all responses are valid, all responses will be submitted and updated with their respective values, otherwise the relevant validation errors will be returned.
+If all responses are valid, all responses will be submitted and updated with their respective values, otherwise no responses are updated, and the relevant validation errors will be returned as follows:
+
+```jsonc
+{
+  "errors": [
+    {
+      "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+      "title": "Invalid Attribute",
+      "detail": "Value is not included in the list"
+      "source": { "pointer": "/data/attributes/value" },
+    },
+    {
+      "id": "b254f1ff-a7cd-443b-8e92-9c6340ead840",
+      "title": "Invalid Attribute",
+      "detail": "Value: ["foo-bar"] is incorrect type"
+      "source": { "pointer": "/data/attributes/value" },
+    }
+  ]
+}
+```
 
 ### Reuse the PER for a different move
 
