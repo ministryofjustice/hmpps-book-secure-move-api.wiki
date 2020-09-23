@@ -63,7 +63,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveOperationTornado](#)             | Operation Tornado                    |N|
 | [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
 | [MoveNotifyPremisesOfExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
-| [MoveETA](#)                          | Expected arrival time                |N|
+| [MoveNotifyETA](#)                          | Expected arrival time                |N|
 | [MoveNotifyPremisesOfArrivalIn30mins](#)              | 30 mins to destination               |N|
 | [MoveCollectionByEscort](#)                   | Collected by escort crew             |N|
 
