@@ -505,7 +505,41 @@ None
 ## JourneyHandoverToDestination
 
 ### Description
+
+Person admitted to the Reception/Custody area of a designated location
+
 ### Attributes
+
+`supplier_personnel_id` - the unique identifier of the personnel handing over the person
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyHandoverToDestination",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "supplier_personnel_id": "1234",
+       },
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+None
+
 ### Triggers
+
+None
