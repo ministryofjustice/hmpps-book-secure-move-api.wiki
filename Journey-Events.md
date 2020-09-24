@@ -1,7 +1,5 @@
 # Journey Events
 
-**DRAFT**
-
 This document describes journey events in the Book A Secure Move Api.
 
 ## JourneyStart
@@ -400,14 +398,49 @@ None
 ### Triggers
 ### Reporting feed structure
 
-## JourneyAdmitted
+## JourneyAdmitThroughOuterGate
 
 ### Description
+
+The vehicle was admitted through the outer gate of journey end location.
+
 ### Attributes
+
+`vehicle_reg` - the registration of the vehicle that was admitted through the outer gate. Required for reporting
+`supplier_personnel_id` - the unique identifier of the personnel driving the vehicle
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyAdmitThroughOuterGate",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "vehicle_reg": "BD51 SMR",
+         "supplier_personnel_id": "1234",
+       },
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+`vehicle_reg` must be present in attributes.
+
 ### Triggers
-### Reporting feed structure
+
+None
 
 ## JourneyHandoverToDestination
 
@@ -416,4 +449,3 @@ None
 ### Request Example
 ### Validations
 ### Triggers
-### Reporting feed structure
