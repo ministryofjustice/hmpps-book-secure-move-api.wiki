@@ -476,21 +476,88 @@ The common `occurred_at` field is used to indicate the end of the lodging.
 ### Validations
 ### Triggers
 
-## MoveNotifyPremisesOfETA
+## MoveNotifyPremisesOfEta
 
 ### Description
+
+Supplier notifies the relevant premises of the expected time of arrival
+
+The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
+
+Use `expected_at` to indicate when the vehicle is expected to arrive at the premises
+
 ### Attributes
+
+`expected_at` - A date time indicating when the vehicle is expected to arrive at the premises.
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveNotifyPremisesOfEta",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "Arriving in 30 minutes",
+       "details": {
+         "expected_at": "2020-06-16T10:20:30+01:00"
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+`expected_at` - presence, iso8601 datetime
+
 ### Triggers
 
-## MoveNotifyPremisesOfArrivalIn30mins
+None
+
+## MoveNotifyPremisesOfArrivalIn30Mins
 
 ### Description
+
+Supplier notified the relevant premises 30 mins before arrival time
+
+The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
+
 ### Attributes
+
+None
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveNotifyPremisesOfArrivalIn30Mins",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "Arriving in 30 minutes"
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+     }
+   }
+ }
+```
+
 ### Validations
+
+None
+
 ### Triggers
+
+None
 
 ## MoveCollectionByEscort
 
