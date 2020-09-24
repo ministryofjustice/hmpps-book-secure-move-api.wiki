@@ -308,7 +308,10 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-`from_location` - The to_location that the vehicle was locked out from.
+`from_location` - The location that the vehicle was locked out from.
+`reason` - The reason for the lockout.
+`authorised_by` - The authoriser of the creation of this lockout event.
+`authorised_at` - The date time of the the authoriser authorised the lockout event.
 
 ### Request Example
 
@@ -320,7 +323,12 @@ Move events do not alter the child journeys associated with the move: additional
        "event_type": "MoveLockout",
        "occurred_at": "2020-06-16T10:20:30+01:00",
        "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
+       "notes": "There was no space at the designated location so we locked out.",
+       "details": {
+         "reason": "no_space",
+         "authorised_at": "2020-06-16T10:20:30+01:00",
+         "authorised_by": "Joe Blogs at PMU",
+       }
      },
      "relationships": {
        "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
@@ -333,6 +341,8 @@ Move events do not alter the child journeys associated with the move: additional
 ### Validations
 
 `from_location` - presence, is an existing location identifier
+`reason` - optional, one of no_space, unachievable_redirection, late_sitting_court, unavailable_resource_vehicle_or_staff, traffic_issues, mechanical_or_other_vehicle_failure, ineffective_route_planning, unachievable_ptr_request, other
+`authorised_at` - optional, iso8601 date time
 
 ### Triggers
 
