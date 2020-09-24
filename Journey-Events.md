@@ -41,25 +41,6 @@ Common validations, only
 
 Updates the journey state to `in_progress`
 
-### Reporting feed structure
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "type": "JourneyStart",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00",
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {}
-}
-
-```
-
 ## JourneyCancel
 
 ### Description
@@ -96,24 +77,6 @@ Common validations, only
 ### Triggers
 
 Updates the journey status to cancelled
-
-### Reporting feed structure
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "type": "JourneyCancel",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00",
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {}
-}
-```
 
 ## JourneyComplete
 
@@ -153,24 +116,6 @@ Common validations, only
 
 Updates the journey status to `completed`
 
-### Reporting feed structure
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "type": "JourneyComplete",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00"
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {}
-}
-```
-
 ## JourneyLockout
 
 ### Description
@@ -207,29 +152,6 @@ Indicates failure to move person to destination due to a lockout.
 ### Triggers
 
 None
-
-### Reporting feed structure
-
-`POST /api/events`
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "type": "JourneyLockout",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00",
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {
-     "from_location_type": "prison",
-     "from_location": "HMPEP"
-  }
-}
-```
 
 ## JourneyLodgingStart
 
@@ -271,27 +193,6 @@ Indicates the start of when a person entered a lodging location.
 
 None
 
-### Reporting feed structure
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "event_type": "JourneyLodgingStart",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00",
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {
-     "to_location_type": "prison",
-     "to_location": "HMPEP",
-  }
-}
-```
-
 ## JourneyLodgingEnd
 
 ### Description
@@ -332,27 +233,6 @@ Indicates the end of when a person left a lodging location.
 
 None
 
-### Reporting feed structure
-
-```json
-{
-  "id": "00699c3d-b4db-4e9d-858c-36f81aa19815",
-  "event_type": "JourneyLodgingEnd",
-  "actioned_by": "serco",
-  "notes": "",
-  "created_at": "2020-06-16T10:20:30+01:00",
-  "updated_at": "2020-06-16T10:20:30+01:00",
-  "occurred_at": "2020-06-16T10:20:30+01:00",
-  "recorded_at": "2020-06-16T10:20:30+01:00",
-  "eventable_id": "fe052500-fe13-4dbe-b90b-edb879b75559",
-  "eventable_type": "Journey",
-  "details": {
-     "to_location_type": "prison",
-     "to_location": "HMPEP",
-  }
-}
-```
-
 ## JourneyPersonBoardVehicle
 
 ### Description
@@ -360,7 +240,6 @@ None
 ### Request Example
 ### Validations
 ### Triggers
-### Reporting feed structure
 
 ## JourneyPersonLeaveVehicle
 
