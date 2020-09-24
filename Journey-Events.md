@@ -404,11 +404,41 @@ None
 ## JourneyReadyToExit
 
 ### Description
+
+Escort vehicle loaded and ready to exit from the Designated location.
+
 ### Attributes
+
+None
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyReadyToExit",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": ""
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+None
+
 ### Triggers
-### Reporting feed structure
+
+None
 
 ## JourneyExitThroughOuterGate
 
