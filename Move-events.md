@@ -65,7 +65,7 @@ Approving a move will change the move status to `requested` and update with the 
        "occurred_at": "2020-06-16T10:20:30+01:00",
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "date": "2020-05-17",
-       "create_in_nomis": "true"
+       "create_in_nomis": "true",
        "notes": ""
      },
      "relationships": {
@@ -471,10 +471,46 @@ The common `occurred_at` field is used to indicate the end of the lodging.
 ## MoveNotifyPremisesOfExpectedCollectionTime
 
 ### Description
+
+Supplier provides estimated collection time to the designated pick up location.
+
+The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
+
+Use `expected_at` to indicate when the vehicle is expected to arrive at the collection premises
+
 ### Attributes
+
+`expected_at` - A date time indicating when the vehicle is expected to arrive at the collection premises.
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveNotifyPremisesOfEta",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "No traffic.",
+       "details": {
+         "expected_at": "2020-06-16T10:20:30+01:00"
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+`expected_at` - presence, iso8601 datetime
+
 ### Triggers
+
+None
 
 ## MoveNotifyPremisesOfEta
 
@@ -484,7 +520,7 @@ Supplier notifies the relevant premises of the expected time of arrival
 
 The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
 
-Use `expected_at` to indicate when the vehicle is expected to arrive at the premises
+Use `expected_at` to indicate when the vehicle is expected to arrive at the arrival premises
 
 ### Attributes
 
