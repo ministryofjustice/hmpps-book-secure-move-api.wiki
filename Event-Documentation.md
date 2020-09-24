@@ -64,7 +64,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [MoveOperationHMCTS](#)               | Operation HMCTS Court Cells          |N|
 | [MoveNotifyPremisesOfExpectedCollectionTime](#) | Notified Of Expected Collection Time |N|
 | [MoveNotifyPremisesOfETA](#)                          | Expected arrival time                |N|
-| [MoveNotifyPremisesOfArrivalIn30mins](#)              | 30 mins to destination               |N|
+| [MoveNotifyPremisesOfArrivalIn30Mins](#)              | 30 mins to destination               |N|
 | [MoveCollectionByEscort](#)                   | Collected by escort crew             |N|
 
 ### PER Events
