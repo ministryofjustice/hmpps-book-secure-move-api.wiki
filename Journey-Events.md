@@ -389,14 +389,44 @@ None
 ### Triggers
 ### Reporting feed structure
 
-## JourneyArrive
+## JourneyArriveAtOuterGate
 
 ### Description
+
+The vehicle for the current journey has arrived at the outer gate.
+
 ### Attributes
+
+None
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyArriveAtOuterGate",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": ""
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+None
+
 ### Triggers
-### Reporting feed structure
+
+None
 
 ## JourneyAdmitThroughOuterGate
 
