@@ -690,7 +690,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
       "event_type": "MoveCollectionByEscort",
       "occurred_at": "2020-06-16T10:20:30+01:00",
       "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "notes": "",
       "details": {
         "vehicle_type": "mpv"
       }
