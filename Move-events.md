@@ -327,7 +327,7 @@ Move events do not alter the child journeys associated with the move: additional
        "details": {
          "reason": "no_space",
          "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "Joe Blogs at PMU",
+         "authorised_by": "PMU",
        }
      },
      "relationships": {
@@ -343,6 +343,7 @@ Move events do not alter the child journeys associated with the move: additional
 `from_location` - presence, is an existing location identifier
 `reason` - optional, one of no_space, unachievable_redirection, late_sitting_court, unavailable_resource_vehicle_or_staff, traffic_issues, mechanical_or_other_vehicle_failure, ineffective_route_planning, unachievable_ptr_request, other
 `authorised_at` - optional, iso8601 date time
+`authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -469,7 +470,7 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
        "details": {
          "reason": "no_space",
          "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "Joe Blogs at PMU",
+         "authorised_by": "PMU",
        }
      },
      "relationships": {
@@ -482,6 +483,7 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
 ### Validations
 
 `authorised_at` - optional, iso8601 date time
+`authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -512,7 +514,7 @@ The procedure the Authority has in place to decant detained Prisoners where pris
        "details": {
          "reason": "no_space",
          "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "Joe Blogs at PMU",
+         "authorised_by": "PMU",
        }
      },
      "relationships": {
@@ -525,6 +527,7 @@ The procedure the Authority has in place to decant detained Prisoners where pris
 ### Validations
 
 `authorised_at` - optional, iso8601 date time
+`authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -675,7 +678,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Attributes
 
-None
+`vehicle_type` - Indicates the type of the vehicle being escort
 
 ### Request Example
 
@@ -688,6 +691,9 @@ None
       "occurred_at": "2020-06-16T10:20:30+01:00",
       "recorded_at": "2020-06-16T10:20:30+01:00",
       "notes": ""
+      "details": {
+        "vehicle_type": "mpv"
+      }
     },
     "relationships": {
       "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
@@ -695,9 +701,10 @@ None
   }
 }
 ```
+
 ### Validations
 
-None
+`vehicle_type` - presence, one of cellular, mpv, other
 
 ### Triggers
 
