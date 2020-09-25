@@ -447,18 +447,88 @@ The common `occurred_at` field is used to indicate the end of the lodging.
 ## MoveOperationSafeguard
 
 ### Description
+
+The procedure the Authority has in place to manage the detention of Prisoners when prison operational capacity is reached. The Supplier may be required to provide Escort Vehicles and Supplier Personnel for the movement of Prisoners between Courts and Police Premises, and between Police Premises and Prisons when so notified by PMU. 
+
 ### Attributes
+
+`authorised_by` - The authoriser of the creation of this safeguard event.
+`authorised_at` - The date time of the the authoriser authorised the safeguard event.
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveOperationSafeguard",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "reason": "no_space",
+         "authorised_at": "2020-06-16T10:20:30+01:00",
+         "authorised_by": "Joe Blogs at PMU",
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+     }
+   }
+ }
+```
+
 ### Validations
+
+`authorised_at` - optional, iso8601 date time
+
 ### Triggers
+
+None
 
 ## MoveOperationTornado
 
 ### Description
+
+The procedure the Authority has in place to decant detained Prisoners where prisons suddenly need to be vacated as a result of fire, breakdown of infrastructure, loss of accommodation or transfer Prisoners to maintain order and control.
+
 ### Attributes
+
+`authorised_by` - The authoriser of the creation of this safeguard event.
+`authorised_at` - The date time of the the authoriser authorised the safeguard event.
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveOperationTornado",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "reason": "no_space",
+         "authorised_at": "2020-06-16T10:20:30+01:00",
+         "authorised_by": "Joe Blogs at PMU",
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+     }
+   }
+ }
+```
+
 ### Validations
+
+`authorised_at` - optional, iso8601 date time
+
 ### Triggers
+
+None
 
 ## MoveOperationHMCTS
 
