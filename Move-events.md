@@ -390,7 +390,7 @@ The common `occurred_at` field is used to indicate the start of the lodging.
 ### Validations
 
 `location` - presence, is an existing location identifier
-`reason` - optional, if supplied one of overnight_lodging, lockout, operation_hmcts, court_cells, operation_tornado, operation_safeguard, other
+`reason` - presence, one of overnight_lodging, lockout, operation_hmcts, court_cells, operation_tornado, operation_safeguard, other
 
 ### Triggers
 
