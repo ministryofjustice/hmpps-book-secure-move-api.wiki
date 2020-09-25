@@ -48,7 +48,7 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 
 | Type                         | Short Description  | On V1? | Result | Details                                                    |
 |------------------------------|--------------------|------------------------|----------|--------------|
-| [MoveAccept](#)                       | Move accept                        |Y|Changes move status from requested to booked|
+| [MoveAccept](#Move-Events#moveapprove)                       | Move accept                        |Y|Changes move status from requested to booked|
 | [MoveApprove](#)                       | Move approve                        |Y|Changes move status to requested and updates with the provided move date|
 | [MoveReject](#)                       | Move reject                        |Y|Changes move status to cancelled, the move cancellation reason to rejected and update with the provided rejection reason|
 | [MoveCancel](#)                       | Move cancel                        |Y|Changes move status to cancelled|
