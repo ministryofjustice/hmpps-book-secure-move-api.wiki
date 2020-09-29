@@ -512,9 +512,8 @@ The procedure the Authority has in place to decant detained Prisoners where pris
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "notes": "",
        "details": {
-         "reason": "no_space",
          "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "PMU",
+         "authorised_by": "PMU"
        }
      },
      "relationships": {
