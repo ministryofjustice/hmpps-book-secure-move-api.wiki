@@ -239,6 +239,47 @@ None
 
 None
 
+## JourneyReject
+
+### Description
+
+Rejecting a journey will change the `proposed` journey state to `rejected`.
+
+Journey events do not alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
+
+### Attributes
+
+None
+
+### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyReject",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": ""
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
+### Validations
+
+None
+
+### Triggers
+
+Changes the state of a journey from `proposed` to `rejected`
+
 ## JourneyExitThroughOuterGate
 
 ### Description
