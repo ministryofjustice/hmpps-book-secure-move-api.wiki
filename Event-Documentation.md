@@ -21,8 +21,6 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 - `Person`
 - `Profile`
 
-## List of Events
-
 ### Journey Events
 
 | Type                                                                                                                                                         | Short Description                                                    | On V1?                   | Result                                                  |
