@@ -259,7 +259,7 @@ Person leaves escort vehicle.
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -284,7 +284,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -298,7 +298,7 @@ Escort vehicle loaded and ready to exit from the Designated location.
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -323,7 +323,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -339,7 +339,7 @@ Journey events do not alter the parent move associated with the journey: additio
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -364,7 +364,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -378,7 +378,7 @@ The vehicle exited through the outer gate.
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -403,7 +403,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -417,7 +417,7 @@ The vehicle for the current journey has arrived at the outer gate.
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -442,7 +442,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -528,7 +528,7 @@ Person admitted to the Reception/Custody area of a designated location
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -544,7 +544,7 @@ Journey events do not alter the parent move associated with the journey: additio
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -569,7 +569,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -585,7 +585,7 @@ Journey events do not alter the parent move associated with the journey: additio
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -610,8 +610,8 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
-Changes a journey's state from `completed` to `in_progress`## Reporting feed structure
+Changes a journey's state from `completed` to `in_progress`
