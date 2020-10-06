@@ -25,24 +25,23 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 
 ### Journey Events
 
-| Type                         | Short Description  | On V1? | Result | Details                                                    |
-|------------------------------|--------------------|------------------------|----------|--------------|
-| [JourneyStart](#)                 | Journey start                                                      |Y|Changes the proposed journey state to in_progress|
-| [JourneyCancel](#)                | Journey cancel                                                    |Y|Changes journey state from in_progress to cancelled|
-| [JourneyUncancel](#)                | Journey uncancel                                                    |Y|Changes journey state from cancelled to in_progress|
-| [JourneyComplete](#)              | Journey complete                                                   |Y|Changes the journey state from in_progress to completed|
-| [JourneyUncomplete](#)              | Journey uncomplete                                                   |Y|Changes the journey state from completed to in progress|
-| [JourneyReject](#)                | Journey reject                                                    |Y|Changes journey state from proposed to rejected|
-| [JourneyLockout](#) DEPRECATED              | Lockout (deprecated, use MoveLockout)                                                              |Y|
-| [JourneyLodging](#) DEPRECATED              | Lodging (deprecated, use MoveLodgingStart and MoveLodgingEnd)                                                              |Y|
-| [JourneyPersonBoardsVehicle](#)    | Person boards escort vehicle                                         |N|
-| [JourneyPersonLeavesVehicle](#)    | Person leaves escort vehicle                                         |N|
-| [JourneyReadyToExit](#)           | Escort vehicle loaded and ready to exit from the Designated location |N|
-| [JourneyExitThroughOuterGate](#)                  | Exit through the outer gate of the Designated location               |N|
-| [JourneyArriveAtOuterGate](#)                | Arrival outside the outer gate of a Designated location              |N|
-| [JourneyAdmitThroughOuterGate](#)              | Admitted through outer gate of a Designated location                 |N|
-| [JourneyHandoverToEstablishment](#) | Handover to establishment                                            |N|
-
+| Type                                                                                                                                                    | Short Description                                                    | On V1?                   | Result                                                  |
+| ------------------------------                                                                                                                          | --------------------                                                 | ------------------------ | ----------                                              |
+| [JourneyAdmitThroughOuterGate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeycancel)                       | Admitted through outer gate of a Designated location                 | N                        |                                                         |
+| [JourneyArriveAtOuterGate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyhandovertodestination)            | Arrival outside the outer gate of a Designated location              | N                        |                                                         |
+| [JourneyCancel](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyuncancel)                                    | Journey cancel                                                       | Y                        | Changes journey state from in_progress to cancelled     |
+| [JourneyComplete](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeycomplete)                                  | Journey complete                                                     | Y                        | Changes the journey state from in_progress to completed |
+| [JourneyExitThroughOuterGate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeystart)                         | Exit through the outer gate of the Designated location               | N                        |                                                         |
+| [JourneyHandoverToDestination](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyarriveatoutergate)            | Handover to establishment                                            | N                        |                                                         |
+| [JourneyLockout](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyexitthroughoutergate)            DEPRECATED | Lockout (deprecated, use MoveLockout)                                | Y                        |                                                         |
+| [JourneyLodging](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeylodging)                         DEPRECATED | Lodging (deprecated, use MoveLodgingStart and MoveLodgingEnd)        | Y                        |                                                         |
+| [JourneyPersonBoardVehicle](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeypersonboardvehicle)              | Person boards escort vehicle                                         | N                        |                                                         |
+| [JourneyPersonLeaveVehicle](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeypersonleavevehicle)              | Person leaves escort vehicle                                         | N                        |                                                         |
+| [JourneyReadyToExit](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyreadytoexit)                            | Escort vehicle loaded and ready to exit from the Designated location | N                        |                                                         |
+| [JourneyReject](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyreject)                                      | Journey reject                                                       | Y                        | Changes journey state from proposed to rejected         |
+| [JourneyStart](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyadmitthroughoutergate)                        | Journey start                                                        | Y                        | Changes the proposed journey state to in_progress       |
+| [JourneyUncancel](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeylockout)                                   | Journey uncancel                                                     | Y                        | Changes journey state from cancelled to in_progress     |
+| [JourneyUncomplete](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeyuncomplete)                              | Journey uncomplete                                                   | Y                        | Changes the journey state from completed to in progress |
 
 ### Move Events
 
