@@ -6,7 +6,9 @@ This document describes journey events in the Book A Secure Move Api.
 
 ### Description
 
-Marks when the Journey started.
+Starting a journey will change the `proposed` journey state to `in_progress`.
+
+Journey events do not alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 
 ### Attributes
 
@@ -45,13 +47,17 @@ Updates the journey state to `in_progress`
 
 ### Description
 
-Cancel the journey.
+Cancelling a journey will change the journey state from `in_progress` to `cancelled`.
+
+Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 
 ### Attributes
 
 Common attributes, only
 
 ### Request Example
+
+`POST /api/events`
 
 ```json
 {
@@ -80,16 +86,21 @@ Updates the journey status to cancelled
 
 ## JourneyComplete
 
-Complete a journey. Completed journeys will be processed using the Journey Price Catalog
+### Description
+
+Completing a journey will change the journey state from `in_progress` to `completed`.
+
+Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 for billing.
 
-### Description
 
 ### Attributes
 
 Common attributes, only
 
 ### Request Example
+
+`POST /api/events`
 
 ```json
 {
@@ -120,13 +131,15 @@ Updates the journey status to `completed`
 
 ### Description
 
-Indicates failure to move person to destination due to a lockout.
+Recording a lockout event does not change the journey's state. After recording the lockout, the journey should be completed or cancelled and additional journey records created to a new location.
 
 ### Attributes
 
 `from_location` - The location the person was locked out from.
 
 ### Request Example
+
+`POST /api/events`
 
 ```json
 {
@@ -145,6 +158,47 @@ Indicates failure to move person to destination due to a lockout.
   }
 }
 ```
+
+### Validations
+
+`from_location` must be present in relationships.
+
+### Triggers
+
+None
+
+## JourneyLodging
+
+### Description
+
+Recording a lodging event does not change the journey's state and is purely an auditing event.
+
+### Attributes
+
+`to_location` - The location the person was lodging in.
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "event_type": "JourneyLodging",
+      "occurred_at": "2020-06-16T10:20:30+01:00",
+      "recorded_at": "2020-06-16T10:20:30+01:00",
+      "notes": ""
+    },
+    "relationships": {
+      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+      "to_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+    }
+  }
+}
+```
+
 ### Validations
 
 `from_location` must be present in relationships.
