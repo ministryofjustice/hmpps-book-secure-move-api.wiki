@@ -243,7 +243,7 @@ Move events do not alter the child journeys associated with the move: additional
      },
      "relationships": {
        "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "to_location": { "type": "location", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+       "to_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
      }
    }
  }
@@ -332,7 +332,7 @@ Move events do not alter the child journeys associated with the move: additional
      },
      "relationships": {
        "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "from_location": { "type": "location", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+       "from_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
      }
    }
  }
@@ -535,10 +535,48 @@ None
 ## MoveOperationHMCTS
 
 ### Description
+
+Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court Cells") to accommodate Prisoners overnight Monday to Friday, and Saturday afternoon through to Monday morning, when Operation Safeguard has reached its operational capacity.
+
 ### Attributes
+
+`authorised_by` - The authoriser of the creation of this HMCTS event.
+`authorised_at` - The date time of the the authoriser authorised the HMCTS event.
+`court_cell_number` - The unique cell number that indicates where the person is staying during HMCTS.
+
 ### Request Example
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "MoveOperationHMCTS",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "authorised_at": "2020-06-16T10:20:30+01:00",
+         "authorised_by": "PMU",
+         "court_cell_number": "17b"
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+     }
+   }
+ }
+```
+
 ### Validations
+
+`authorised_at` - optional, iso8601 date time
+`authorised_by` - presence, one of PMU, CDM, Other
+
+
 ### Triggers
+
+None
 
 ## MoveNotifyPremisesOfExpectedCollectionTime
 
