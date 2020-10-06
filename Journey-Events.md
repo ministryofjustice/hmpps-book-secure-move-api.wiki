@@ -156,9 +156,45 @@ None
 ## JourneyPersonBoardVehicle
 
 ### Description
+
+Indicates the moment when the person was expected to board the vehicle.
+
+
 ### Attributes
+
+`vehicle_reg` - the registration of the vehicle that was boarded. Required for reporting
+`vehicle_type` - indicates the type of the vehicle being boarded.
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyPersonBoardVehicle",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "vehicle_reg": "BD51 SMR",
+         "vehicle_type": "mpv"
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+`vehicle_type` - presence, one of cellular, mpv, other
+`vehicle_reg` - presence
+
 ### Triggers
 
 ## JourneyPersonLeaveVehicle
@@ -524,4 +560,4 @@ None
 
 ### Triggers
 
-Changes a journey's state from `completed` to `in_progress`
+Changes a journey's state from `completed` to `in_progress`## Reporting feed structure
