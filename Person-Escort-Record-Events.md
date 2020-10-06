@@ -41,8 +41,8 @@ Court order/ warrant/ Placement Confirmation Form (For young people) made availa
 
 ### Validations
 
-`subtype` - presence, one of extradition_order, warrant or placement_confirmation
-`court_location` - presence
+* `subtype` - presence, one of extradition_order, warrant or placement_confirmation
+* `court_location` - presence
 
 ### Triggers
 
@@ -103,10 +103,10 @@ Excessive delay caused by party other than Supplier. Can have one of two subtype
 
 ### Validations
 
-`subtype` - presence, one of making_prisoner_available_for_loading or access_to_or_from_location_when_collecting_dropping_off_prisoner
-`vehicle_reg` - presence
-`ended_at` - presence, iso8601 date time
-`location` - presence
+* `subtype` - presence, one of making_prisoner_available_for_loading or access_to_or_from_location_when_collecting_dropping_off_prisoner
+* `vehicle_reg` - presence
+* `ended_at` - presence, iso8601 date time
+* `location` - presence
 
 ### Triggers
 
@@ -148,7 +148,7 @@ Indicates when a cell risk assessment was done for a person at court.
 
 ### Validations
 
-`location` - presence
+* `location` - presence
 
 ### Triggers
 
@@ -190,8 +190,8 @@ Time placed in court custody cell.
 
 ### Validations
 
-`court_cell_number` - presence
-`location` - presence
+* `court_cell_number` - presence
+* `location` - presence
 
 ### Triggers
 
@@ -205,7 +205,7 @@ Person ready and available within court custody area.
 
 ### Attributes
 
-`location` - The location of the court
+* `location` - The location of the court
 
 
 ### Request Example
@@ -233,7 +233,8 @@ Person ready and available within court custody area.
 
 ### Validations
 
-`location` - presence
+* `location` - presence
+
 ### Triggers
 
 ## PerCourtTakeFromCustodyToDock
@@ -338,7 +339,7 @@ Person returned to court custody area from court dock
 
 ### Validations
 
-`location` - 
+* `location` - presence
 
 ### Triggers
 
@@ -365,4 +366,3 @@ Person returned to court custody area from court dock
 ### Request Example
 ### Validations
 ### Triggers
-
