@@ -234,7 +234,7 @@ Indicates the moment when the person was expected to board the vehicle.
        "notes": "",
        "details": {
          "vehicle_reg": "BD51 SMR",
-         "vehicle_type": "mpv"
+         "vehicle_type": "pro_cab"
        }
      },
      "relationships": {
