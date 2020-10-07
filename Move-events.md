@@ -729,7 +729,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
       "recorded_at": "2020-06-16T10:20:30+01:00",
       "notes": "",
       "details": {
-        "vehicle_type": "mpv"
+        "vehicle_type": "pro_cab"
       }
     },
     "relationships": {
@@ -741,7 +741,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Validations
 
-`vehicle_type` - presence, one of cellular, mpv, other
+`vehicle_type` - presence, one of c4, pro_cab, mvp, 2_cell, 3_cell, 6_cell, 12_cell
 
 ### Triggers
 
