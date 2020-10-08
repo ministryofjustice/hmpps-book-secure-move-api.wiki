@@ -717,7 +717,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Attributes
 
-- `vehicle_type` - Indicates the type of the vehicle being escort
+- `vehicle_type` - Indicates the type of the vehicle used for the escort
 
 ### Request Example
 
