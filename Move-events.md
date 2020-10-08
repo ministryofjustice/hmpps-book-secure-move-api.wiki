@@ -10,7 +10,7 @@ Accepting a move will change the move status from `requested` to `booked`.
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -35,7 +35,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -49,8 +49,8 @@ Approving a move will change the move status to `requested` and update with the 
 
 ### Attributes
 
-`date` - Date on which the move is scheduled
-`create_in_nomis` - Indicates if the move should be automatically created in NOMIS
+- `date` - Date on which the move is scheduled
+- `create_in_nomis` - Indicates if the move should be automatically created in NOMIS
 
 ### Request Example
 
@@ -77,7 +77,7 @@ Approving a move will change the move status to `requested` and update with the 
 
 ### Validations
 
-`date` - presence, iso8601 date
+- `date` - presence, iso8601 date
 
 ### Triggers
 
@@ -91,9 +91,9 @@ Rejecting a move will change the move status to `cancelled`, the move cancellati
 
 ### Attributes
 
-`rejection_reason` - Indicates if the move should be automatically rebooked in 7 days time
-`cancellation_reason_comment` - Optional comment explaining why the move was cancelled
-`rebook` - The reason the move has been rejected
+- `rejection_reason` - Indicates if the move should be automatically rebooked in 7 days time
+- `cancellation_reason_comment` - Optional comment explaining why the move was cancelled
+- `rebook` - The reason the move has been rejected
 
 ### Request Example
 
@@ -121,7 +121,7 @@ Rejecting a move will change the move status to `cancelled`, the move cancellati
 
 ### Validations
 
-`rejection_reason` - presence, one of no_space_at_receiving_prison, no_transport_available
+- `rejection_reason` - presence, one of no_space_at_receiving_prison, no_transport_available
 
 ### Triggers
 
@@ -137,8 +137,8 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-`cancellation_reason` - The reason the move has been cancelled
-`cancellation_reason_comment` - Optional comment explaining why the move was cancelled
+- `cancellation_reason` - The reason the move has been cancelled
+- `cancellation_reason_comment` - Optional comment explaining why the move was cancelled
 
 ### Request Example
 
@@ -165,7 +165,7 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Validations
 
-`cancellation_reason` - presence, one of made_in_error, supplier_declined_to_move, cancelled_by_pmu, rejected, other
+- `cancellation_reason` - presence, one of made_in_error, supplier_declined_to_move, cancelled_by_pmu, rejected, other
 
 ### Triggers
 
@@ -184,7 +184,7 @@ A move should only be started when the Escorting Escort Vehicle is loaded and re
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -207,7 +207,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -225,9 +225,9 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-`to_location` - The location that the move is being redirected to.
-`move_type` - Indicates the type of move, e.g. prison transfer or court appearance (optional)
-`reason` - Indicates the reason for the redirect (optional)
+- `to_location` - The location that the move is being redirected to.
+- `move_type` - Indicates the type of move, e.g. prison transfer or court appearance (optional)
+- `reason` - Indicates the reason for the redirect (optional)
 
 ### Request Example
 
@@ -252,9 +252,9 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Validations
 
-`to_location` - presence, is an existing location identifier
-`reason` - optional, one of no_space, serious_incident, covid, receiving_prison_request, force_majeure or other
-`move_type` - optional, one of court_appearance, court_other, hospital, police_transfer, prison_recall, prison_remand, prison_transfer or video_remand
+- `to_location` - presence, is an existing location identifier
+- `reason` - optional, one of no_space, serious_incident, covid, receiving_prison_request, force_majeure or other
+- `move_type` - optional, one of court_appearance, court_other, hospital, police_transfer, prison_recall, prison_remand, prison_transfer or video_remand
 
 ### Triggers
 
@@ -272,7 +272,7 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -295,7 +295,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -311,10 +311,10 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-`from_location` - The location that the vehicle was locked out from.
-`reason` - The reason for the lockout.
-`authorised_by` - The authoriser of the creation of this lockout event.
-`authorised_at` - The date time of the the authoriser authorised the lockout event.
+- `from_location` - The location that the vehicle was locked out from.
+- `reason` - The reason for the lockout.
+- `authorised_by` - The authoriser of the creation of this lockout event.
+- `authorised_at` - The date time of the the authoriser authorised the lockout event.
 
 ### Request Example
 
@@ -343,10 +343,10 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Validations
 
-`from_location` - presence, is an existing location identifier
-`reason` - optional, one of no_space, unachievable_redirection, late_sitting_court, unavailable_resource_vehicle_or_staff, traffic_issues, mechanical_or_other_vehicle_failure, ineffective_route_planning, unachievable_ptr_request, other
-`authorised_at` - optional, iso8601 date time
-`authorised_by` - presence, one of PMU, CDM, Other
+- `from_location` - presence, is an existing location identifier
+- `reason` - optional, one of no_space, unachievable_redirection, late_sitting_court, unavailable_resource_vehicle_or_staff, traffic_issues, mechanical_or_other_vehicle_failure, ineffective_route_planning, unachievable_ptr_request, other
+- `authorised_at` - optional, iso8601 date time
+- `authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -364,8 +364,8 @@ The common `occurred_at` field is used to indicate the start of the lodging.
 
 ### Attributes
 
-`location` - The location of the lodging
-`reason` - The reason for the lodging
+- `location` - The location of the lodging
+- `reason` - The reason for the lodging
 
 ### Request Example
 
@@ -392,8 +392,8 @@ The common `occurred_at` field is used to indicate the start of the lodging.
 
 ### Validations
 
-`location` - presence, is an existing location identifier
-`reason` - presence, one of overnight_lodging, lockout, operation_hmcts, court_cells, operation_tornado, operation_safeguard, other
+- `location` - presence, is an existing location identifier
+- `reason` - presence, one of overnight_lodging, lockout, operation_hmcts, court_cells, operation_tornado, operation_safeguard, other
 
 ### Triggers
 
@@ -432,11 +432,11 @@ The common `occurred_at` field is used to indicate the end of the lodging.
 
 ### Attributes
 
-`location` - The location of the lodging
+- `location` - The location of the lodging
 
 ### Validations
 
-`location` - presence, is an existing location identifier
+- `location` - presence, is an existing location identifier
 
 ### Triggers
 
@@ -456,8 +456,8 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
 
 ### Attributes
 
-`authorised_by` - The authoriser of the creation of this safeguard event.
-`authorised_at` - The date time of the the authoriser authorised the safeguard event.
+- `authorised_by` - The authoriser of the creation of this safeguard event.
+- `authorised_at` - The date time of the the authoriser authorised the safeguard event.
 
 ### Request Example
 
@@ -485,8 +485,8 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
 
 ### Validations
 
-`authorised_at` - optional, iso8601 date time
-`authorised_by` - presence, one of PMU, CDM, Other
+- `authorised_at` - optional, iso8601 date time
+- `authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -500,8 +500,8 @@ The procedure the Authority has in place to decant detained Prisoners where pris
 
 ### Attributes
 
-`authorised_by` - The authoriser of the creation of this safeguard event.
-`authorised_at` - The date time of the the authoriser authorised the safeguard event.
+- `authorised_by` - The authoriser of the creation of this safeguard event.
+- `authorised_at` - The date time of the the authoriser authorised the safeguard event.
 
 ### Request Example
 
@@ -528,8 +528,8 @@ The procedure the Authority has in place to decant detained Prisoners where pris
 
 ### Validations
 
-`authorised_at` - optional, iso8601 date time
-`authorised_by` - presence, one of PMU, CDM, Other
+- `authorised_at` - optional, iso8601 date time
+- `authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -543,9 +543,9 @@ Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court C
 
 ### Attributes
 
-`authorised_by` - The authoriser of the creation of this HMCTS event.
-`authorised_at` - The date time of the the authoriser authorised the HMCTS event.
-`court_cell_number` - The unique cell number that indicates where the person is staying during HMCTS.
+- `authorised_by` - The authoriser of the creation of this HMCTS event.
+- `authorised_at` - The date time of the the authoriser authorised the HMCTS event.
+- `court_cell_number` - The unique cell number that indicates where the person is staying during HMCTS.
 
 ### Request Example
 
@@ -573,9 +573,8 @@ Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court C
 
 ### Validations
 
-`authorised_at` - optional, iso8601 date time
-`authorised_by` - presence, one of PMU, CDM, Other
-
+- `authorised_at` - optional, iso8601 date time
+- `authorised_by` - presence, one of PMU, CDM, Other
 
 ### Triggers
 
@@ -593,7 +592,7 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the coll
 
 ### Attributes
 
-`expected_at` - A date time indicating when the vehicle is expected to arrive at the collection premises.
+- `expected_at` - A date time indicating when the vehicle is expected to arrive at the collection premises.
 
 ### Request Example
 
@@ -619,7 +618,7 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the coll
 
 ### Validations
 
-`expected_at` - presence, iso8601 datetime
+- `expected_at` - presence, iso8601 datetime
 
 ### Triggers
 
@@ -637,7 +636,7 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the arri
 
 ### Attributes
 
-`expected_at` - A date time indicating when the vehicle is expected to arrive at the premises.
+- `expected_at` - A date time indicating when the vehicle is expected to arrive at the premises.
 
 ### Request Example
 
@@ -663,7 +662,7 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the arri
 
 ### Validations
 
-`expected_at` - presence, iso8601 datetime
+- `expected_at` - presence, iso8601 datetime
 
 ### Triggers
 
@@ -679,7 +678,7 @@ The common `occurred_at` field should be used to indicate when the notification 
 
 ### Attributes
 
-None
+Common attributes, only
 
 ### Request Example
 
@@ -702,7 +701,7 @@ None
 
 ### Validations
 
-None
+Common validations, only
 
 ### Triggers
 
@@ -718,7 +717,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Attributes
 
-`vehicle_type` - Indicates the type of the vehicle being escort
+- `vehicle_type` - Indicates the type of the vehicle being escort
 
 ### Request Example
 
@@ -744,7 +743,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Validations
 
-`vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell, 12_cell
+- `vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell, 12_cell
 
 ### Triggers
 
