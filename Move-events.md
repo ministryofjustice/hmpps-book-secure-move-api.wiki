@@ -227,6 +227,7 @@ Move events do not alter the child journeys associated with the move: additional
 
 `to_location` - The location that the move is being redirected to.
 `move_type` - Indicates the type of move, e.g. prison transfer or court appearance (optional)
+`reason` - Indicates the reason for the redirect (optional)
 
 ### Request Example
 
@@ -252,6 +253,8 @@ Move events do not alter the child journeys associated with the move: additional
 ### Validations
 
 `to_location` - presence, is an existing location identifier
+`reason` - optional, one of no_space, serious_incident, covid, receiving_prison_request, force_majeure or other
+`move_type` - optional, one of court_appearance, court_other, hospital, police_transfer, prison_recall, prison_remand, prison_transfer or video_remand
 
 ### Triggers
 
