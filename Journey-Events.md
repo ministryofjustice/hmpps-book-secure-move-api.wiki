@@ -135,7 +135,7 @@ Recording a lockout event does not change the journey's state. After recording t
 
 ### Attributes
 
-`from_location` - The location the person was locked out from.
+- `from_location` - The location the person was locked out from.
 
 ### Request Example
 
@@ -161,7 +161,7 @@ Recording a lockout event does not change the journey's state. After recording t
 
 ### Validations
 
-`from_location` must be present in relationships.
+- `from_location` must be present in relationships.
 
 ### Triggers
 
@@ -175,7 +175,7 @@ Recording a lodging event does not change the journey's state and is purely an a
 
 ### Attributes
 
-`to_location` - The location the person was lodging in.
+- `to_location` - The location the person was lodging in.
 
 ### Request Example
 
@@ -201,7 +201,7 @@ Recording a lodging event does not change the journey's state and is purely an a
 
 ### Validations
 
-`from_location` must be present in relationships.
+- `from_location` must be present in relationships.
 
 ### Triggers
 
@@ -216,8 +216,8 @@ Indicates the moment when the person was expected to board the vehicle.
 
 ### Attributes
 
-`vehicle_reg` - the registration of the vehicle that was boarded. Required for reporting
-`vehicle_type` - indicates the type of the vehicle being boarded.
+- `vehicle_reg` - the registration of the vehicle that was boarded. Required for reporting
+- `vehicle_type` - indicates the type of the vehicle being boarded.
 
 ### Request Example
 
@@ -234,7 +234,7 @@ Indicates the moment when the person was expected to board the vehicle.
        "notes": "",
        "details": {
          "vehicle_reg": "BD51 SMR",
-         "vehicle_type": "pro_cab"
+         "vehicle_type": "mpv"
        }
      },
      "relationships": {
@@ -246,8 +246,8 @@ Indicates the moment when the person was expected to board the vehicle.
 
 ### Validations
 
-`vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell, 12_cell
-`vehicle_reg` - presence
+- `vehicle_type` - presence, one of cellular, mpv, other
+- `vehicle_reg` - presence
 
 ### Triggers
 
@@ -456,8 +456,8 @@ The vehicle was admitted through the outer gate of journey end location.
 
 ### Attributes
 
-`vehicle_reg` - the registration of the vehicle that was admitted through the outer gate. Required for reporting
-`supplier_personnel_id` - the unique identifier of the personnel driving the vehicle
+- `vehicle_reg` - the registration of the vehicle that was admitted through the outer gate. Required for reporting
+- `supplier_personnel_number` - the unique identifier of the personnel driving the vehicle
 
 ### Request Example
 
@@ -474,7 +474,7 @@ The vehicle was admitted through the outer gate of journey end location.
        "notes": "",
        "details": {
          "vehicle_reg": "BD51 SMR",
-         "supplier_personnel_id": "1234",
+         "supplier_personnel_number": "1234",
        },
      },
      "relationships": {
@@ -486,7 +486,7 @@ The vehicle was admitted through the outer gate of journey end location.
 
 ### Validations
 
-`vehicle_reg` must be present in attributes.
+- `vehicle_reg` must be present in attributes.
 
 ### Triggers
 
@@ -500,7 +500,7 @@ Person admitted to the Reception/Custody area of a designated location
 
 ### Attributes
 
-`supplier_personnel_id` - the unique identifier of the personnel handing over the person
+- `supplier_personnel_number` - the unique identifier of the personnel handing over the person
 
 ### Request Example
 
@@ -516,7 +516,7 @@ Person admitted to the Reception/Custody area of a designated location
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "notes": "",
        "details": {
-         "supplier_personnel_id": "1234",
+         "supplier_personnel_number": "1234",
        },
      },
      "relationships": {
