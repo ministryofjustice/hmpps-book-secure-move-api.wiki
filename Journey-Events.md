@@ -246,7 +246,7 @@ Indicates the moment when the person was expected to board the vehicle.
 
 ### Validations
 
-`vehicle_type` - presence, one of c4, pro_cab, mvp, 2_cell, 3_cell, 6_cell, 12_cell
+`vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell, 12_cell
 `vehicle_reg` - presence
 
 ### Triggers
