@@ -741,7 +741,7 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 
 ### Validations
 
-`vehicle_type` - presence, one of c4, pro_cab, mvp, 2_cell, 3_cell, 6_cell, 12_cell
+`vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell, 12_cell
 
 ### Triggers
 
