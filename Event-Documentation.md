@@ -111,38 +111,3 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 |---------------------------------------------|---------------------------------------------------------|
 | [PersonMovePlannedBedwatchHappened](#)             | Planned Bedwatch undertaken             |
 | [PersonMoveUnplannedBedwatchHappened](#)           | Unplanned Bedwatch undertaken           |
-
-
-
-### Workflows
-
-Supplier creates an event
-
-Given a predefined event
-When that event occurs
-The Supplier will POST to /api/prison_escort_records/:id/event
-With the predefined json structure
-And receive 201 success
-
-Book A Secure Move **PER user** views events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-
-Book A Secure Move **PER authority user** views events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-And can see an option to review specific events
-
-Book A Secure Move **PER authority user** reviews events
-
-Given a predefined PER event created by a supplier and a logged in user
-When the user navigates to the PER dashboard
-Then they see a list of events
-When the user clicks on the review event button
-Then they are taken to the edit event screen
-When they submit the event review
-Then the PER event is updated to the **reviewed** state
