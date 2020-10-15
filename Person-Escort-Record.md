@@ -10,11 +10,11 @@ The question definitions will be [versioned](#question-versioning).
 
 ## Endpoint walkthrough
 
-Given a new profile has been created, and the assessment answers for the profile have been populated. As a supplier I want to be able to:
+Given a new profile has been created and attached to a move, and the assessment answers for the profile have been populated. As a supplier I want to be able to:
 
 ### Create a new Person Escort Record
 
-Given an existing profile with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`, the following endpoint can be used to create a new Person Escort Record, associated to the profile, as well as the version of the questions framework as follows :
+Given an existing move with id: `ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154`, the following endpoint can be used to create a new Person Escort Record, associated to the move and the attached profile, as well as the version of the questions framework as follows :
 
 ```jsonc
 POST /person_escort_records
@@ -25,9 +25,9 @@ POST /person_escort_records
       "version": "1.2.0"
     },
     "relationships": {
-      "profile": {
+      "move": {
         "data": {
-          "type": "profiles",
+          "type": "moves",
           "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
         }
       }
@@ -38,7 +38,7 @@ POST /person_escort_records
 
 Specifying the version will associate the appropriate framework and associated questions matching the version.
 
-When successful, a new PER will be created and associated with the profile and framework:
+When successful, a new PER will be created and associated with the move, profile and framework:
 
 ```jsonc
 {
@@ -51,10 +51,16 @@ When successful, a new PER will be created and associated with the profile and f
       "confirmed_at": null
     },
     "relationships": {
+      "move": {
+        "data": {
+          "type": "moves",
+          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      },
       "profile": {
         "data": {
           "type": "profiles",
-          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+          "id": "df4sxq7e-e9ad-4ca3-9977-9bf69e3b9977"
         }
       },
       "responses": {
@@ -99,10 +105,16 @@ GET /person_escort_records/:recordId
       "confirmed_at": null
     },
     "relationships": {
+      "move": {
+        "data": {
+          "type": "moves",
+          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+        }
+      },
       "profile": {
         "data": {
           "type": "profiles",
-          "id": "ea5ace8e-e9ad-4ca3-9977-9bf69e3b6154"
+          "id": "df4sxq7e-e9ad-4ca3-9977-9bf69e3b9977"
         }
       },
       "responses": {
