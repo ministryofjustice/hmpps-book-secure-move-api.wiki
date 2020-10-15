@@ -437,7 +437,38 @@ If successful the move will now be associated to the same profile, assessment an
 
 ### NOMIS resources
 
-When a Person escort record is created from a prison location, NOMIS alerts, personal care needs and reasonable adjustments are synchronised with the responses to the new Person escort record. The specific codes that map each type of NOMIS resource to a question can be found in the [framework](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks) under the `nomis_mappings` key. 
+When a Person escort record is created from a prison location, NOMIS alerts, personal care needs and reasonable adjustments are synchronised with the responses to the new Person escort record. The specific codes that map each type of NOMIS resource to a question can be found in the [framework](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks) under the `nomis_mappings` key. This curated list of mappings to each question have been selected to help answer questions when NOMIS resources are present.
+
+An example of a NOMIS resource associated to a response would look like:
+```
+{
+  "type": "framework_nomis_mappings",
+  "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
+  "attributes": {
+    "code": "WHEEL_ACC",
+    "code_type": "reasonable_adjustment",
+    "code_description" "Wheelchair access",
+    "comments": "setup ramp to building"
+    "start_date": "2013-03-29"
+    "end_date":, "2013-03-29"
+    "creation_date": null,
+    "expiry_date": null
+  },
+  "relationships": {
+    "response": {
+      "data": {
+        "type": "framework_responses",
+        "id": "81b16573-db3c-4daa-aa56-42e7b2e20f31"
+      }
+    }
+  }
+}
+```
+NOMIS resources are not associated to a response if they have expired or become inactive. The following rules apply to each type of NOMIS resource for them to be synchronised to a response:
+
+- Alerts: should be active and not expired
+- Personal care needs: the status should equal the value ‘ON’, and the end date should be either empty, today or in the future
+- Reasonable adjustments: the end date should be either empty, today or in the future
 
 ## Question versioning
 
