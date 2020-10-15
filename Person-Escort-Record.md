@@ -435,6 +435,10 @@ POST /moves
 
 If successful the move will now be associated to the same profile, assessment answers and PER as the previous move.
 
+### NOMIS resources
+
+When a Person escort record is created from a prison location, NOMIS alerts, personal care needs and reasonable adjustments are synchronised with the responses to the new Person escort record. The specific codes that map each type of NOMIS resource to a question can be found in the [framework](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks) under the `nomis_mappings` key. 
+
 ## Question versioning
 
 To support changes to the PER such as adding or removing a question or changing the structure of sections, we will be providing support for multiple versions of question sets and their responses. This allows for us to support previous versions of questions for an agreed period of time.
