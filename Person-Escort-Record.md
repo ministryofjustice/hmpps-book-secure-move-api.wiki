@@ -464,7 +464,7 @@ An example of a NOMIS resource associated to a response would look like:
   }
 }
 ```
-NOMIS resources are not associated to a response if they have expired or become inactive. The following rules apply to each type of NOMIS resource for them to be synchronised to a response:
+NOMIS resources are not associated to a response if they are no longer relevant. The following rules apply to each type of NOMIS resource for them to be synchronised to a response:
 
 - Alerts: should be active and not expired
 - Personal care needs: the status should equal the value ‘ON’, and the end date should be either empty, today or in the future
