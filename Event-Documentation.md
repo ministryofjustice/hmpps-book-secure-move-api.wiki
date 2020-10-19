@@ -87,19 +87,19 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [PerMedicalAid](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Person-Escort-Record-Events#permedicalaid)                                                           | Medical aid                                               |
 | [PerPrisonerWelfare](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Person-Escort-Record-Events#perprisonerwelfare)                                                 | Prisoner Welfare                                          |
 
-### Incidents (implementation TBC)
+### Incident
 
-| Type                                        | Short Description                                       |
-|---------------------------------------------|---------------------------------------------------------|
-| [PersonMoveRoadTrafficAccident](#)  | Road traffic accident      |
-| [PersonMoveVehicleBrokeDown](#)     | Vehicle breakdown          |
-| [PersonMoveVehicleSystemsFailed](#) | Failure of vehicle systems |
-| [PersonMovePersonEscapedKPI](#)     | KPI Escape                 |
-| [PersonMovePersonEscaped](#)        | Non KPI Escape             |
-| [PersonMoveReleasedError](#)        | Released in error          |
-| [PersonMoveUsedForce](#)            | Use of Force               |
-| [PersonMoveAssault](#)              | Assault                    |
-| [PersonMoveDeathInCustody](#)       | Death in Custody           |
-| [PersonMoveSeriousInjury](#)        | Serious Injury             |
-| [PersonMoveMajorIncidentOther](#)   | Other Major Incidents      |
-| [PersonMoveMinorIncidentOther](#)   | Other Minor Incidents      |
+| Type                                                                                                                                                  | Short Description                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [PersonMoveAssault](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveassault)                           | Assault                                                   |
+| [PersonMoveDeathInCustody](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovedeathincustody)             | Death in Custody                                          |
+| [PersonMoveMajorIncidentOther](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovemajorincidentother)     | Other Major Incidents                                     |
+| [PersonMoveMinorIncidentOther](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveminorincidentother)     | Other Minor Incidents                                     |
+| [PersonMovePersonEscapedKpi](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovepersonescapedkpi)         | KPI Escape                                                |
+| [PersonMovePersonEscaped](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovepersonescaped)               | Non KPI Escape                                            |
+| [PersonMoveReleasedError](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovereleasederror)               | Released in error                                         |
+| [PersonMoveRoadTrafficAccident](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveroadtrafficaccident)   | Road traffic accident                                     |
+| [PersonMoveSeriousInjury](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveseriousinjury)               | Serious Injury                                            |
+| [PersonMoveUsedForce](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveusedforce)                       | Use of Force                                              |
+| [PersonMoveVehicleBrokeDown](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown)         | Vehicle breakdown                                         |
+| [PersonMoveVehicleSystemsFailed](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclesystemsfailed) | Failure of vehicle systems                                |
