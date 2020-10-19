@@ -103,11 +103,3 @@ Events must indicate their subject (Eventable), which falls into one of the foll
 | [PersonMoveSeriousInjury](#)        | Serious Injury             |
 | [PersonMoveMajorIncidentOther](#)   | Other Major Incidents      |
 | [PersonMoveMinorIncidentOther](#)   | Other Minor Incidents      |
-
-
-### Bed Watch (Implementation TBC)
-
-| Type                                        | Short Description                                       |
-|---------------------------------------------|---------------------------------------------------------|
-| [PersonMovePlannedBedwatchHappened](#)             | Planned Bedwatch undertaken             |
-| [PersonMoveUnplannedBedwatchHappened](#)           | Unplanned Bedwatch undertaken           |
