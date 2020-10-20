@@ -615,3 +615,48 @@ Common validations, only
 ### Triggers
 
 Changes a journey's state from `completed` to `in_progress`
+
+## JourneyChangeVehicle
+
+### Description
+
+Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVehicleBrokeDown](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown) or [PersonMoveVehicleSystemsFailed](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown) event a change of vehicle happens. Use this event to capture when this event occurs and needs to be stored.
+
+### Attributes
+
+- `vehicle_reg` - The registration of the vehicle
+- `previous_vehicle_reg` - The registration of the vehicle that needed replacing
+
+### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "JourneyChangeVehicle",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "vehicle_reg": "BD51 SMR",
+         "previous_vehicle_reg": "XA13 LYE"
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
+### Validations
+
+- `vehicle_reg` - presence
+- `previous_vehicle_reg` - presence
+
+### Triggers
+
+Updates the Journey `vehicle_registration` attribute which gets reflected in the JPC price calculations.
