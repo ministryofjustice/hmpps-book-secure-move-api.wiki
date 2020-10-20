@@ -620,7 +620,7 @@ Changes a journey's state from `completed` to `in_progress`
 
 ### Description
 
-Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVehicleBrokeDown](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown) or [PersonMoveVehicleSystemsFailed](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown) event a change of vehicle happens. Use this event to capture when this event occurs and needs to be stored.
+Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVehicleBrokeDown](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown) or [PersonMoveVehicleSystemsFailed](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclesystemsfailed) event a change of vehicle happens. Use this event to capture when this event occurs and needs to be stored.
 
 ### Attributes
 
