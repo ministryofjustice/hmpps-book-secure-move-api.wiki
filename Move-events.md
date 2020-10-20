@@ -748,3 +748,84 @@ The common `occurred_at` field is used to indicate when the custody handover occ
 ### Triggers
 
 None
+
+## MoveCrossSupplierDropOff
+
+### Description
+
+As a sending supplier handing over custody of a person during a move to another supplier, this event captures the moment when the person was dropped off
+to the new supplier.
+
+### Attributes
+
+Common attributes, only.
+
+### Request Example
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "event_type": "MoveCrossSupplierDropOff",
+      "occurred_at": "2020-06-16T10:20:30+01:00",
+      "recorded_at": "2020-06-16T10:20:30+01:00",
+      "notes": "",
+      "details": {}
+    },
+    "relationships": {
+      "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+    }
+  }
+}
+```
+
+### Validations
+
+Common validations, only.
+
+### Triggers
+
+None
+
+## MoveCrossSupplierPickUp
+
+### Description
+
+As a receiving supplier receiving a handover of custody of a person during a move from another supplier, this event captures the moment the
+receiving supplier received custody of the person being handed over.
+
+Use the `previous_move` relationship to tie this event and its move to the move record attached to the previous supplier.
+
+### Attributes
+
+- `previous_move`
+
+### Request Example
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "event_type": "MoveCrossSupplierPickUp",
+      "occurred_at": "2020-06-16T10:20:30+01:00",
+      "recorded_at": "2020-06-16T10:20:30+01:00",
+      "notes": "",
+      "details": {}
+    },
+    "relationships": {
+      "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+      "previous_move": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+    }
+  }
+}
+```
+
+### Validations
+
+- `previous_move` - presence, must exist in PECs database
+
+### Triggers
+
+None
