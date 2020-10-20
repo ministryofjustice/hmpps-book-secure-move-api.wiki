@@ -48,14 +48,6 @@ Court order/ warrant/ Placement Confirmation Form (For young people) made availa
 
 None
 
-## PerCourtNotifySupplierOfReturnDestination
-
-### Description
-### Attributes
-### Request Example
-### Validations
-
-
 ### Triggers
 
 ## PerCourtExcessiveDelayNotDueToSupplier
@@ -411,10 +403,65 @@ None
 ## PerCourtHearing
 
 ### Description
+
+Indicates that a court hearing took place.
+
 ### Attributes
+
+* `is_virtual` -  Is this a virtual court hearing?
+* `is_trial` -  Is this a trial?
+* `court_listing_at` - When was the court listing at?
+* `started_at` - When did the court hearing start?
+* `ended_at` - When did the court hearing end?
+* `agreed_at` - When was the agreed?
+* `court_outcome` - What was the outcome of the court hearing?
+* `location` - The location of the court hearing
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+ {
+   "data": {
+     "type": "events",
+     "attributes": {
+       "event_type": "PerCourtHearing",
+       "occurred_at": "2020-06-16T10:20:30+01:00",
+       "recorded_at": "2020-06-16T10:20:30+01:00",
+       "notes": "",
+       "details": {
+         "is_virtual": false,
+         "is_trial": false,
+         "court_listing_at": "2020-06-16T10:20:30+01:00",
+         "started_at": "2020-06-16T10:20:30+01:00",
+         "ended_at": "2020-06-16T10:20:30+01:00",
+         "agreed_at": "2020-06-16T10:20:30+01:00",
+         "court_outcome": "Court hearing was extended to another date."
+       }
+     },
+     "relationships": {
+       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
+       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+     }
+   }
+ }
+```
+
 ### Validations
+
+* `is_virtual` -  present, one of `true` or `false`
+* `is_trial` -  present, one of `true` or `false`
+* `court_listing_at` - presence, iso8601 datetime
+* `started_at` - presence, iso8601 datetime
+* `ended_at` - presence, iso8601 datetime
+* `agreed_at` - presence, iso8601 datetime
+* `court_outcome` - presence
+* `location` - presence, must exist in PECs database
+
 ### Triggers
+
+None
 
 ## PerCourtPreReleaseChecksCompleted
 
