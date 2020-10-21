@@ -197,7 +197,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": "Some value"
@@ -219,7 +218,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": "Yes"
@@ -237,7 +235,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": ["Level 1", "Level 2"]
@@ -255,7 +252,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": {
@@ -276,7 +272,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": [
@@ -307,7 +302,6 @@ PATCH /framework_responses/:responseId
 
 {
   "data": {
-    "id": "96b16573-db3c-4daa-aa56-42e7b2e20f31",
     "type": "framework_responses",
     "attributes": {
       "value": [
@@ -339,7 +333,6 @@ When all responses for questions have been provided, a PER can now be signed-off
 PATCH /person_escort_records/:recordId
 {
   "data": {
-    "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
     "type": "person_escort_records",
     "attributes": {
       "status": "confirmed"
