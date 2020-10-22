@@ -39,7 +39,8 @@ Please use the common `occurred_at` attribute to indicate the closest date time 
          "supplier_personnel_numbers": ["FOOABCD123", "FOOABCD124"],
          "vehicle_reg": "BD51 SMR",
          "reported_at": "2020-06-16T10:20:30+01:00",
-         "postcode": "SW1W 0NY"
+         "postcode": "SW1W 0NY",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -97,7 +98,8 @@ Use the `notes` attribute to give more detail about the systems failure.
          "supplier_personnel_numbers": ["FOOABCD123", "FOOABCD124"],
          "vehicle_reg": "BD51 SMR",
          "reported_at": "2020-06-16T10:20:30+01:00",
-         "postcode": "SW1W 0NY"
+         "postcode": "SW1W 0NY",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -151,7 +153,8 @@ Person Escaped - KPI breach
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123", "FOOABCD124"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -204,7 +207,8 @@ Person Escaped - no KPI breach
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123", "FOOABCD124"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -259,7 +263,8 @@ Please use the `notes` attribute to indicate the reason for the error.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123", "FOOABCD124"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -313,7 +318,8 @@ Please use the `notes` attribute to indicate the details of the force used.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -368,7 +374,8 @@ Please use the `notes` attribute to indicate the details of the assault.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -423,7 +430,8 @@ Please use the `notes` attribute to indicate any additional information that is 
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123", "BARABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -478,7 +486,8 @@ Please use the `notes` attribute to indicate any additional information that is 
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123", "BARABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -533,7 +542,8 @@ Please use the `notes` attribute to indicate as much information as possible.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -586,7 +596,8 @@ An incident the supplier personnel deemed as minor but note worthy.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -641,7 +652,8 @@ Please use the `notes` attribute to indicate as much information as possible.
        "details": {
          "supplier_personnel_numbers": ["FOOABCD123"],
          "vehicle_reg": "BD51 SMR",
-         "reported_at": "2020-06-16T10:20:30+01:00"
+         "reported_at": "2020-06-16T10:20:30+01:00",
+         "fault_classification": "investigation"
        }
      },
      "relationships": {
@@ -674,8 +686,8 @@ Indicates the time a person was booked into the receiving establishment.
 
 ### Attributes
 
-- `supplier_personnel_numbers` - A list of supplier personnel indicators that were involved with the incident
-- `location` - The location the incident occurred or the destination the vehicle was headed
+- `supplier_personnel_number` - Supplier personnel indicator that indicates the representative from the supplier
+- `location` - The receiving establishment location
 
 ### Request Example
 
