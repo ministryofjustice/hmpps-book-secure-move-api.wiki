@@ -463,6 +463,37 @@ NOMIS resources are not associated to a response if they are no longer relevant.
 - Personal care needs: the status should equal the value ‘ON’, and the end date should be either empty, today or in the future
 - Reasonable adjustments: the end date should be either empty, today or in the future
 
+### Pre-filling from a previous Person Escort Record
+
+If a previous Person Escort Record for a person has been completed and confirmed, responses can be used to pre-populate a new Person Escort Record's responses on creation for the same person. The specific questions that can be pre-filled by previous ones can be found in the [framework](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks) where the `prefill` key is set to either true or false. 
+
+When a response is pre-filled the `prefilled` attribute will be marked as true on the response, and the `value` attribute will be populated with the previous value for the same question:
+
+```
+{
+  "id": "84ec1f25-1c41-48d5-b912-71478e413da0",
+  "type": "framework_responses",
+  "attributes": {
+  "value": "Yes",
+  "responded": false,
+  "prefilled": true,
+  "value_type": "string"
+},
+```
+The previous Person Escort Record will also be associated to the current Person Escort Record through the `prefill_source` relationship as follows: 
+
+```
+"relationships": {
+  "prefill_source": {
+    "data": {
+      "id": "895cdca1-f690-431e-8c73-2e8c1d91c166",
+      "type": "person_escort_records"
+    }
+  },
+  ...
+}
+```
+
 ## Question versioning
 
 To support changes to the PER such as adding or removing a question or changing the structure of sections, we will be providing support for multiple versions of question sets and their responses. This allows for us to support previous versions of questions for an agreed period of time.
