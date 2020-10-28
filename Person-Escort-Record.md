@@ -474,10 +474,11 @@ When a response is pre-filled the `prefilled` attribute will be marked as true o
   "id": "84ec1f25-1c41-48d5-b912-71478e413da0",
   "type": "framework_responses",
   "attributes": {
-  "value": "Yes",
-  "responded": false,
-  "prefilled": true,
-  "value_type": "string"
+    "value": "Yes",
+    "responded": false,
+    "prefilled": true,
+    "value_type": "string"
+  }
 },
 ```
 The previous Person Escort Record will also be associated to the current Person Escort Record through the `prefill_source` relationship as follows: 
