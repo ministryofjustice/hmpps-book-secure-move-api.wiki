@@ -58,7 +58,7 @@ Please use the common `occurred_at` attribute to indicate the closest date time 
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `postcode` - presence, must be a valid UK postcode
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -117,7 +117,7 @@ Use the `notes` attribute to give more detail about the systems failure.
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `postcode` - presence, must be a valid UK postcode
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -171,7 +171,7 @@ Person Escaped - KPI breach
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if escape was from the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -225,7 +225,7 @@ Person Escaped - no KPI breach
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if escape was from the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -280,7 +280,7 @@ Please use the `notes` attribute to indicate the reason for the error.
 - `supplier_personnel_numbers` - presence
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -336,7 +336,7 @@ Please use the `notes` attribute to indicate the details of the force used.
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if force was applied in a supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -392,7 +392,7 @@ Please use the `notes` attribute to indicate the details of the assault.
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if assault was in the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -448,7 +448,7 @@ Please use the `notes` attribute to indicate any additional information that is 
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if death was in the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -504,7 +504,7 @@ Please use the `notes` attribute to indicate any additional information that is 
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if serious injury occurred in the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -560,7 +560,7 @@ Please use the `notes` attribute to indicate as much information as possible.
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if major incident occurred in the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -614,7 +614,7 @@ An incident the supplier personnel deemed as minor but note worthy.
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
 - `vehicle_reg` - optional, required if incident occurred in the supplier vehicle
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
@@ -670,7 +670,7 @@ Please use the `notes` attribute to indicate as much information as possible.
 - `vehicle_reg` - presence
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
-- `fault_classification` - presence, one of 'not_supplier', 'supplier', or 'investigation'
+- `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
 
