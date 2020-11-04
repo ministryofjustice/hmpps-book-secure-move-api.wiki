@@ -667,7 +667,7 @@ Use the `occurred_at` common attribute to indicate the date and time when the tr
    "data": {
      "type": "events",
      "attributes": {
-       "event_type": "PerCourtAllDocumentationProvidedToSupplier",
+       "event_type": "PerMedicalAid",
        "occurred_at": "2020-06-16T10:20:30+01:00",
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "notes": "",
