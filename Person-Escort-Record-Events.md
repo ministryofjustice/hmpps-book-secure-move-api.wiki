@@ -375,7 +375,7 @@ Supplier to record any other reportable events that may occur at Court that may 
    "data": {
      "type": "events",
      "attributes": {
-       "event_type": "PerCourtReturnToCustodyAreaFromVisitorArea",
+       "event_type": "PerCourtTask",
        "occurred_at": "2020-06-16T10:20:30+01:00",
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "notes": "",
