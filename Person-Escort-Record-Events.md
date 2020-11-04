@@ -618,7 +618,7 @@ Person returned to court custody area from court dock
    "data": {
      "type": "events",
      "attributes": {
-       "event_type": "PerCourtAllDocumentationProvidedToSupplier",
+       "event_type": "PerCourtReturnToCustodyAreaFromDock",
        "occurred_at": "2020-06-16T10:20:30+01:00",
        "recorded_at": "2020-06-16T10:20:30+01:00",
        "notes": "",
