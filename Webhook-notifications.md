@@ -145,3 +145,7 @@ Move updates come through as a notification of `event_type`: **`update_move`**. 
 ### Update Move Status
 
 If the status of a move is changed, a notification of `event_type`: **`update_move_status`** will be sent. This will mean that either just the status of the move has changed, or some other details have changed **and** the status has changed. A supplier is expected to watch for a move status of `requested` in order to process the move booking. This is considered formal notification of the move.
+
+### Confirm Person Escort Record on Move
+
+If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this event to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
