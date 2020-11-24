@@ -503,8 +503,8 @@ Versioning for the PER question definitions will be separate from API versioning
 
 ## Notifications
 
-After all responses of a Person Escort Record have been provided, a PER can be signed-off to mark completion. This is done by "confirming" the PER. After this action is successful, a [Webhook Notification](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Webhook-notifications)​ will be triggered for the associated move as well as an email Notification. We will be utilising the move notification, with the event type ​`confirm_person_escort_record​`​ for this action. Please ensure checking the Person Escort Record associated with the move after receiving a `confirm_person_escort_record` notification to ensure all data and records are up to date, as special vehicle requests can be amended in the PER. 
-An example of an `confirm_person_escort_record` Webhook notification:
+After all responses of a Person Escort Record have been provided, a PER can be signed-off to mark completion. This is done by "confirming" the PER. After this action is successful, a [Webhook Notification](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Webhook-notifications)​ will be triggered for the associated move as well as an email notification. We will be utilising the move notification, with the event type ​`confirm_person_escort_record​`​ for this action. Please ensure checking the Person Escort Record associated with the move after receiving a `confirm_person_escort_record` notification to ensure all data and records are up to date, as special vehicle requests can be amended in the PER. 
+An example of a `confirm_person_escort_record` Webhook notification:
 ```
 {
   "data": {
