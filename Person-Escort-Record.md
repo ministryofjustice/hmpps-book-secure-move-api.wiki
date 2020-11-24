@@ -205,7 +205,7 @@ PATCH /framework_responses/:responseId
 }
 ```
 
-When successful, a response will now be marked as answered with the given value. If an invalid answer was otherwise supplied, a validation error will be returned instead.
+When successful, a response will now be marked as answered with the given value, and the `responded` field will be marked as true. If an invalid answer was otherwise supplied, a validation error will be returned instead.
 
 There are different types of values according to the type of question being answered:
 
@@ -341,7 +341,9 @@ PATCH /person_escort_records/:recordId
 }
 ```
 
-The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions. Setting the status as confirmed will also record the timestamp of confirmation.
+The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions. Setting the status as confirmed will also record the timestamp of confirmation. 
+
+The completion status of all relevant questions being answered is calculated by the `responded` field on each response. The `responded` field is marked as true if a response has been reviewed by a user and a response value is sent back to the API. For conditional questions that are not required, an empty value needs to be sent to the API to indicate a review has been attempted to ensure that a user has viewed the question and chose not to answer it, even if no response was provided. The values to responses only need to be provided for the path of responses required, including any that are dependent on the answers to previous questions, regardless if they are optional or not. 
 
 ### Submitting an entire PER
 
