@@ -501,6 +501,34 @@ To support changes to the PER such as adding or removing a question or changing 
 
 Versioning for the PER question definitions will be separate from API versioning because the API will not change when only changing the PER questions or definitions.
 
+## Notifications
+
+After all responses of a Person Escort Record have been provided, a PER can be signed-off to mark completion. This is done by "confirming" the PER. After this action is successful, a [Webhook Notification](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Webhook-notifications)​ will be triggered for the associated move as well as an email Notification. We will be utilising the move notification, with the event type ​`confirm_person_escort_record​`​ for this action. Please ensure checking the Person Escort Record associated with the move after receiving a `confirm_person_escort_record` notification to ensure all data and records are up to date, as special vehicle requests can be amended in the PER. 
+An example of an `confirm_person_escort_record` Webhook notification:
+```
+{
+  "data": {
+    "id": "​0706f16b-d849-4f3e-a324-6a43bca5f0e5​",
+    "type": "​notifications​",
+    "attributes": {
+      "event_type": "​confirm_person_escort_record​",
+      "timestamp": "​2020-02-18T17:43:08+00:00"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "​149f1c27-1b7d-4c60-a4d4-ae8afbe92501",
+          "type": "​moves"
+        },
+        "links": {
+          "self": "https://server/api/moves/149f1c27-1b7d-4c60-a4d4-ae8afbe92501"
+        }
+      }
+    }
+  }
+}
+```
+
 ## Further discussions and communication
 
 To invite further discussions and feedback, we propose that both the technical supplier teams as well as the API teams communicate directly via Slack to shorten the feedback loop and to allow for technical questions and concerns to be addressed quickly and efficiently.
