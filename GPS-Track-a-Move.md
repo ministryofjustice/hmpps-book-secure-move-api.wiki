@@ -2,7 +2,7 @@
 
 ## Authorisation
 
-The API will use API keys, provided in the `X-API-Key header`.
+The API will use API keys, provided in the `X-API-Key` header.
 
 ## API signature / data structure
 
