@@ -31,6 +31,8 @@ POST /tracks
  ]
 ```
 
+## Data Fields
+
 | Parameter | Format | Notes | Mandatory |
 |-|-|-|-|
 | altitude | number | Height above/below sea level in metres | no |
