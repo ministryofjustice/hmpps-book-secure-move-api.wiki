@@ -1,4 +1,4 @@
-# ******DRAFT****** Events (Version 2)
+Events (Version 2)
 
 ## Summary
 
