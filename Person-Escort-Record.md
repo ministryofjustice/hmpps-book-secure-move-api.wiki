@@ -429,6 +429,7 @@ POST /moves
 ```
 
 If successful the move will now be associated to the same profile, assessment answers and PER as the previous move.
+The PER will be accessible from the new move through the profile, however the PER itself will remain associated to the previous move for maintaining data integrity, and audit reasons.
 
 ### NOMIS resources
 
