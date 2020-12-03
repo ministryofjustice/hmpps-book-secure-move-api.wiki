@@ -17,20 +17,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveAccept",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:28 +0000",
+      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveAccept"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "18cf2777-a0e4-4cac-947b-44316580b33d"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -57,22 +64,29 @@ Approving a move will change the move status to `requested` and update with the 
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveApprove",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "date": "2020-05-17",
-       "create_in_nomis": "true",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "date": "2020-06-16",
+        "create_in_nomis": true
+      },
+      "event_type": "MoveApprove"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "34dadfc0-1f24-45c5-ba40-fc95e1097119"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -98,25 +112,30 @@ Rejecting a move will change the move status to `cancelled`, the move cancellati
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveReject",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "There was no space at the prison",
-       "details": {
-         "rejection_reason": "no_space_at_receiving_prison",
-         "rebook": true,
-         "cancellation_reason_comment": "There was no space at the prison"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "rejection_reason": "no_space_at_receiving_prison",
+        "cancellation_reason_comment": "It was a mistake",
+        "rebook": false
+      },
+      "event_type": "MoveReject"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "db6a65c8-4385-4d17-afcd-767d06529a61"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -143,24 +162,29 @@ Move events do not alter the child journeys associated with the move: additional
 ### Request Example
 
 ```json
- {
+{
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveCancel",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": "",
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
       "details": {
         "cancellation_reason": "made_in_error",
-        "cancellation_reason_comment": "Administrative error"
-      }
+        "cancellation_reason_comment": "It was a mistake"
+      },
+      "event_type": "MoveCancel"
     },
     "relationships": {
-      "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "a3d77087-6ede-4805-9488-8ebdaa58cbd7"
+        }
+      }
     }
   }
- }
+}
 ```
 
 ### Validations
@@ -189,20 +213,27 @@ Common attributes, only
 ### Request Example
 
 ```json
- {
+{
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveStart",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:51:28 +0000",
+      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveStart"
     },
     "relationships": {
-      "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "ce0f04c6-5b10-4978-b7e3-49e616ea20e2"
+        }
+      }
     }
   }
- }
+}
 ```
 
 ### Validations
@@ -232,22 +263,35 @@ Move events do not alter the child journeys associated with the move: additional
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveRedirect",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": { "move_type": "court_appearance" }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "to_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:28 +0000",
+      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "reason": "no_space",
+        "move_type": "court_appearance"
+      },
+      "event_type": "MoveRedirect"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "ca3e5f7c-1592-4256-8953-218cea2e98df"
+        }
+      },
+      "to_location": {
+        "data": {
+          "id": "0459732f-0794-4807-b345-36a490224efe",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -281,13 +325,20 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveComplete",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveComplete"
     },
     "relationships": {
-      "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "95e6d8c0-9339-4ca9-b721-d8abc57d8b46"
+        }
+      }
     }
   }
 }
@@ -319,26 +370,36 @@ Move events do not alter the child journeys associated with the move: additional
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveLockout",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "There was no space at the designated location so we locked out.",
-       "details": {
-         "reason": "no_space",
-         "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "PMU",
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "from_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "reason": "no_space",
+        "authorised_at": "2020-12-03T10:51:30+00:00",
+        "authorised_by": "PMU"
+      },
+      "event_type": "MoveLockout"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "1e33a1a7-cb08-454d-9f53-df900842f7ed"
+        }
+      },
+      "from_location": {
+        "data": {
+          "id": "deb9ae4c-39f4-40ab-a1a7-2a88bd7fbad4",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -370,24 +431,34 @@ The common `occurred_at` field is used to indicate the start of the lodging.
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveLodgingStart",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "reason": "lockout"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "journey", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "reason": "overnight_lodging"
+      },
+      "event_type": "MoveLodgingStart"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "7712fe99-dd51-4a7f-897d-b13dde4016de"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "6f807f8e-be9e-4b19-96cb-5f52d9f96230",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -413,21 +484,33 @@ The common `occurred_at` field is used to indicate the end of the lodging.
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveLodgingEnd",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journey", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveLodgingEnd"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "189753a8-3539-4184-bc56-ed36d983d43c"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "752b83ce-1da7-4fff-9a8b-6696250b2736",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Attributes
@@ -462,25 +545,29 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveOperationSafeguard",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "reason": "no_space",
-         "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "PMU",
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "authorised_at": "2020-12-03T10:51:29+00:00",
+        "authorised_by": "PMU"
+      },
+      "event_type": "MoveOperationSafeguard"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "d08055f2-cfef-422a-91e5-822a59704866"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -506,24 +593,29 @@ The procedure the Authority has in place to decant detained Prisoners where pris
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveOperationTornado",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "PMU"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "authorised_at": "2020-12-03T10:51:30+00:00",
+        "authorised_by": "PMU"
+      },
+      "event_type": "MoveOperationTornado"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "69b3da08-cb09-42a1-8f0a-ac9ee4a4a6d2"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -535,7 +627,7 @@ The procedure the Authority has in place to decant detained Prisoners where pris
 
 None
 
-## MoveOperationHMCTS
+## MoveOperationHmcts
 
 ### Description
 
@@ -550,25 +642,30 @@ Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court C
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveOperationHMCTS",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "authorised_at": "2020-06-16T10:20:30+01:00",
-         "authorised_by": "PMU",
-         "court_cell_number": "17b"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "authorised_at": "2020-12-03T10:51:29+00:00",
+        "authorised_by": "PMU",
+        "court_cell_number": "6b"
+      },
+      "event_type": "MoveOperationHmcts"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -597,23 +694,28 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the coll
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveNotifyPremisesOfEta",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "No traffic.",
-       "details": {
-         "expected_at": "2020-06-16T10:20:30+01:00"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:30 +0000",
+      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "expected_at": "2020-06-16T10:20:30+01:00"
+      },
+      "event_type": "MoveNotifyPremisesOfExpectedCollectionTime"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "46edd570-ade0-4686-9506-0e0e394a735e"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -641,23 +743,28 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the arri
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveNotifyPremisesOfEta",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "Arriving in 30 minutes",
-       "details": {
-         "expected_at": "2020-06-16T10:20:30+01:00"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:28 +0000",
+      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "expected_at": "2020-06-16T10:20:30+01:00"
+      },
+      "event_type": "MoveNotifyPremisesOfEta"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "e2b37d20-0c80-44d3-beeb-91337deda52d"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -683,20 +790,27 @@ Common attributes, only
 ### Request Example
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "MoveNotifyPremisesOfArrivalIn30Mins",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "Arriving in 30 minutes"
-     },
-     "relationships": {
-       "eventable": { "type": "moves", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveNotifyPremisesOfArrivalIn30Mins"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "088f40bc-16f4-4beb-932b-483010e01cc0"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -726,16 +840,21 @@ The common `occurred_at` field is used to indicate when the custody handover occ
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveCollectionByEscort",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": "",
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
       "details": {
         "vehicle_type": "pro_cab"
-      }
+      },
+      "event_type": "MoveCollectionByEscort"
     },
     "relationships": {
-      "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "1f94d5bc-d8d7-4e6a-807f-212ed64bb975"
+        }
+      }
     }
   }
 }
@@ -767,14 +886,20 @@ Common attributes, only.
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveCrossSupplierDropOff",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": "",
-      "details": {}
+      "occurred_at": "2020-12-03 10:51:28 +0000",
+      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveCrossSupplierDropOff"
     },
     "relationships": {
-      "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "f0223880-f53d-4cab-84fb-94d964bd758c"
+        }
+      }
     }
   }
 }
@@ -808,15 +933,26 @@ Use the `previous_move` relationship to tie this event and its move to the move 
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "MoveCrossSupplierPickUp",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": "",
-      "details": {}
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "MoveCrossSupplierPickUp"
     },
     "relationships": {
-      "eventable": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-      "previous_move": { "type": "move", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "30256e9a-b81d-4c78-b939-f0f0437ebff7"
+        }
+      },
+      "previous_move": {
+        "data": {
+          "id": "f8b042a9-96ed-4e08-8cf4-25c089fd095e",
+          "type": "locations"
+        }
+      }
     }
   }
 }
