@@ -21,6 +21,39 @@ Events must indicate their subject (Eventable), which is one of the following ty
 - `Person`
 - `Profile`
 
+### Common event parameters
+
+In the body of every request to create an event, we support the following attributes:
+
+Explicit fields clients provider:
+
+- `occurred_at` - The closest feasible approximation of when the event was expected to have occurred
+- `recorded_at` - The time the event was first recorded into the system that the event was recorded on before it arrives in our servers
+- `notes` - Arbitrary and unstructured notes that give human readable additional information that is relevant to stakeholders that might review the current event being created
+- `eventable` - Always passed as a JSON:API relationship, this is the subject of the event (see above) and event-specific documentation links provided below
+
+Implicit fields we generate:
+
+- `created_at` - When was the event resource inserted into our database
+- `updated_at` - When was the event resource last updated (events are immutable and this should be the same as `created_at` in theory)
+- `supplier_id` - We tag events that were created by a supplier with the supplier's id for auditing and security
+
+### Event-specific parameters
+
+In the body of all event requests you will need to specify the `event_type` attribute (see specific event documentation - links provided for all events below).
+
+The `event_type` attribute is important because it affects the kinds of validations and triggers that the generation of the current event leads too. For example, for state-transition events which are used to change the `status` of a `Move` resource or `state` of a `Journey` resource the `event_type` field will lead to the relevant transition behaviour for that event.
+
+In addition to the event type, each individually specced event defines a set of parameters that it alone supports. These parameters are all nested flatly under the `details` attribute.
+
+### Event ordering
+
+We always order by and execute triggers according to the `occurred_at` field. This is to guarantee that (especially for a `Journey` resource) all events triggers run in the correct order.
+
+For a Journey this means a transition won't take hold until all events are received and created with the correct applied order.
+
+We call this ordered list of events for an eventable internally the eventable's event log.
+
 ### Journey Events
 
 | Type                                                                                                                                                         | Short Description                                                    | On V1?                   | Result                                                                               |
