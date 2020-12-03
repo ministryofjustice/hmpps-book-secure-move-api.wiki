@@ -23,13 +23,20 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "JourneyStart",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyStart"
     },
     "relationships": {
-      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "1ac0e4b3-786b-4dee-a0ce-9ae4035963ac"
+        }
+      }
     }
   }
 }
@@ -64,13 +71,20 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "JourneyCancel",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:50:31 +0000",
+      "recorded_at": "2020-12-03 10:50:31 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyCancel"
     },
     "relationships": {
-      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "ed0ec488-2875-45bb-9594-4b4bb7fa8cb3"
+        }
+      }
     }
   }
 }
@@ -107,13 +121,20 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "JourneyComplete",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:50:32 +0000",
+      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyComplete"
     },
     "relationships": {
-      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "efd413e2-00c5-4f0c-bc4b-ab38c728ba51"
+        }
+      }
     }
   }
 }
@@ -146,14 +167,26 @@ Recording a lockout event does not change the journey's state. After recording t
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "JourneyLockout",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyLockout"
     },
     "relationships": {
-      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-      "from_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "868a6c7e-f3b7-4ed8-aae3-ea737f599956"
+        }
+      },
+      "from_location": {
+        "data": {
+          "id": "e2374a91-af87-44a2-8c68-171ca0aafffa",
+          "type": "locations"
+        }
+      }
     }
   }
 }
@@ -186,14 +219,26 @@ Recording a lodging event does not change the journey's state and is purely an a
   "data": {
     "type": "events",
     "attributes": {
-      "event_type": "JourneyLodging",
-      "occurred_at": "2020-06-16T10:20:30+01:00",
-      "recorded_at": "2020-06-16T10:20:30+01:00",
-      "notes": ""
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyLodging"
     },
     "relationships": {
-      "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-      "to_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "419b99fd-691f-4a00-9487-1021de358a0d"
+        }
+      },
+      "to_location": {
+        "data": {
+          "id": "99c66b71-f89e-4e04-be4d-7b9d094db018",
+          "type": "locations"
+        }
+      }
     }
   }
 }
@@ -207,7 +252,7 @@ Recording a lodging event does not change the journey's state and is purely an a
 
 None
 
-## JourneyPersonBoardVehicle
+## JourneyPersonBoardsVehicle
 
 ### Description
 
@@ -224,29 +269,34 @@ Indicates the moment when the person was expected to board the vehicle.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyPersonBoardVehicle",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "vehicle_reg": "BD51 SMR",
-         "vehicle_type": "mpv"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:34 +0000",
+      "recorded_at": "2020-12-03 10:50:34 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "vehicle_type": "pro_cab",
+        "vehicle_reg": "CQE-2755"
+      },
+      "event_type": "JourneyPersonBoardsVehicle"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "0cdbbeb7-a813-4ae6-bab6-ebaa30ee070c"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
 
-- `vehicle_type` - presence, one of cellular, mpv, other
+- `vehicle_type` - presence, one of c4, pro_cab, mpv, 2_cell, 3_cell, 6_cell or 12_cell
 - `vehicle_reg` - presence
 
 ### Triggers
@@ -266,20 +316,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyPersonLeaveVehicle",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyPersonLeaveVehicle"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "c46efa19-17c7-4bdc-a228-3ca00875bfe0"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -305,20 +362,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyReadyToExit",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:32 +0000",
+      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyReadyToExit"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "3dc7a534-da02-4784-976e-4c29ed1ec11b"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -346,20 +410,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyReject",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:32 +0000",
+      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyReject"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "e79aa38e-d432-474e-9b54-cd5c0aa5ed3e"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -385,20 +456,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyExitThroughOuterGate",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:32 +0000",
+      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyExitThroughOuterGate"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "91297dea-9648-4efe-9f6a-e2162c02ea27"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -424,20 +502,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyArriveAtOuterGate",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyArriveAtOuterGate"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "9274313a-8e87-4ff0-82e6-248d72464a4f"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -464,24 +549,29 @@ The vehicle was admitted through the outer gate of journey end location.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyAdmitThroughOuterGate",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "vehicle_reg": "BD51 SMR",
-         "supplier_personnel_number": "1234",
-       },
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "vehicle_reg": "DYV-5576",
+        "supplier_personnel_number": "cd0c8221-6d7a-453d-b7f6-8816bf40a17d"
+      },
+      "event_type": "JourneyAdmitThroughOuterGate"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "05307eb0-141d-4ffb-80e5-6010eafaab28"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -507,23 +597,28 @@ Person admitted to the Reception/Custody area of a designated location
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyHandoverToDestination",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "supplier_personnel_number": "1234",
-       },
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:34 +0000",
+      "recorded_at": "2020-12-03 10:50:34 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "cb90b124-b1b6-4ebb-b5a2-e50bc09db5e6"
+      },
+      "event_type": "JourneyHandoverToDestination"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "8daaef1c-a3f2-481e-be95-cd3aa3d96cb9"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -551,20 +646,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyUncancel",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyUncancel"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "0f8bdc1c-0494-4a24-83ee-223dbf153a2c"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -592,20 +694,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyUncomplete",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": ""
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyUncomplete"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "742146df-2293-49da-9420-517011c3f748"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -632,24 +741,29 @@ Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVe
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "JourneyChangeVehicle",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "vehicle_reg": "BD51 SMR",
-         "previous_vehicle_reg": "XA13 LYE"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "journeys", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:50:33 +0000",
+      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "vehicle_reg": "YYR-3044",
+        "previous_vehicle_reg": "CID-1535"
+      },
+      "event_type": "JourneyChangeVehicle"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "d7bb8e16-6f35-4997-abe1-46eb53fa8dc0"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
