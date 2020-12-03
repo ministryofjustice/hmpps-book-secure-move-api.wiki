@@ -19,24 +19,34 @@ Court order/ warrant/ Placement Confirmation Form (For young people) made availa
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtAllDocumentationProvidedToSupplier",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "subtype": "warrant"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "court_location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "subtype": "warrant"
+      },
+      "event_type": "PerCourtAllDocumentationProvidedToSupplier"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "53f7e9a3-0d3a-4667-b6d5-793a4d53d673"
+        }
+      },
+      "court_location": {
+        "data": {
+          "id": "e3da777d-0daa-4bbf-a010-3ed6dbc69aa9",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -71,26 +81,36 @@ Excessive delay caused by party other than Supplier. Can have one of two subtype
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtExcessiveDelayNotDueToSupplier",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "subtype": "making_prisoner_available_for_loading",
-         "ended_at": "2020-06-16T10:20:30+01:00",
-         "vehicle_reg": "BD51 SMR"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "subtype": "making_prisoner_available_for_loading",
+        "vehicle_reg": "YPX-8952",
+        "ended_at": "2020-12-03T10:51:40+00:00"
+      },
+      "event_type": "PerCourtExcessiveDelayNotDueToSupplier"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "61db4479-eb38-4793-9c30-eafa9560dbcc"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "eb9297f1-ca85-4f83-8ffd-aba533bfe38f",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -119,22 +139,33 @@ Indicates when a cell risk assessment was done for a person at court.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtCellShareRiskAssessment",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {}
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "PerCourtCellShareRiskAssessment"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "c821a731-854f-42c3-9854-18ba4bcf6e6a"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "41ad59c5-6bbe-417d-af6d-f38bb9213c7c",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 
@@ -160,24 +191,34 @@ Time placed in court custody cell.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtAssignCellInCustody",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "court_cell_number": "7b"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "court_cell_number": "7b"
+      },
+      "event_type": "PerCourtAssignCellInCustody"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "2ebe3e7c-1d34-43f1-b476-5a2c692a7d57"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "707b73f1-db5f-4c02-a0db-ad1664183b64",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -205,22 +246,33 @@ Person ready and available within court custody area.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtReadyInCustody",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {}
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "PerCourtReadyInCustody"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "b3247bbd-cb48-4a1b-8f52-7104923bba44"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "b6468f00-3449-4da7-897a-86ec5563bd58",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -244,22 +296,33 @@ Person taken from court custody to court dock
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtTakeFromCustodyToDock",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {}
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "PerCourtTakeFromCustodyToDock"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "e590f9ae-ad36-4204-aaff-45f572795084"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "3b52b124-f75c-41f0-aa54-9ae7a4de7e31",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -285,22 +348,33 @@ Supplier court custody staff escort person to visitor area.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtTakeToSeeVisitors",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {}
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "PerCourtTakeToSeeVisitors"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "da43f5cd-86ae-4d71-ac78-ebec4923fbe1"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "a0b8622f-2595-4f34-b8a9-572806fa7517",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -327,24 +401,35 @@ Supplier court custody staff escort person from visitor area back to custody are
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtReturnToCustodyAreaFromVisitorArea",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "court_cell_number": "7b"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "85c76c45-661d-434e-882b-39c855d65392",
+        "court_cell_number": "7b"
+      },
+      "event_type": "PerCourtReturnToCustodyAreaFromVisitorArea"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "727ca45c-7f9d-46c1-918e-fd4d89a5da01"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "fb4009bc-756a-4fec-a657-271a85de0bb9",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -371,24 +456,34 @@ Supplier to record any other reportable events that may occur at Court that may 
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtTask",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "court_cell_number": "7b"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "0a1c678f-6c0f-4806-8cfe-919ea60dd261"
+      },
+      "event_type": "PerCourtTask"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "8a5b9c10-da35-4d1f-b2ec-e8b071ba4db4"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "3e735102-0d9d-45bb-80e4-cf2b8fa89a33",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -422,30 +517,40 @@ Indicates that a court hearing took place.
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtHearing",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "is_virtual": false,
-         "is_trial": false,
-         "court_listing_at": "2020-06-16T10:20:30+01:00",
-         "started_at": "2020-06-16T10:20:30+01:00",
-         "ended_at": "2020-06-16T10:20:30+01:00",
-         "agreed_at": "2020-06-16T10:20:30+01:00",
-         "court_outcome": "Court hearing was extended to another date."
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "is_virtual": true,
+        "is_trial": true,
+        "court_listing_at": "2020-12-03T10:51:40+00:00",
+        "started_at": "2020-12-03T10:51:40+00:00",
+        "ended_at": "2020-12-03T10:51:40+00:00",
+        "agreed_at": "2020-12-03T10:51:40+00:00",
+        "court_outcome": "Defendant acquitted"
+      },
+      "event_type": "PerCourtHearing"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "049074f3-e4ec-450a-bdfe-3896567706fa"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "ece2447d-95bb-4fef-8dea-73e8f9fe0ce7",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -479,24 +584,34 @@ Pre-release checks
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtPreReleaseChecksCompleted",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "supplier_personnel_number": "1234"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "a22f43d7-6f8c-48ee-8c02-45dcfdf05afd"
+      },
+      "event_type": "PerCourtPreReleaseChecksCompleted"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "983ca584-d83b-42dd-a155-a2a20a3e3f25"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "d9f4d14d-649d-4e1e-9cca-80af2659037c",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -524,24 +639,34 @@ Person left custody area after release
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtRelease",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "supplier_personnel_number": "1234"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "3f5d2cbb-d48b-4095-8f59-6bdca13fc593"
+      },
+      "event_type": "PerCourtRelease"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "97defe02-b812-408c-8b16-d8db5b17774a"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "2baa8a58-154a-4e54-9809-40ee238fde43",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -569,24 +694,34 @@ Person left custody area after release on bail
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtReleaseOnBail",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "supplier_personnel_number": "1234"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:40 +0000",
+      "recorded_at": "2020-12-03 10:51:40 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "b53f2e79-d811-48d6-bf9c-e6507be13c40"
+      },
+      "event_type": "PerCourtReleaseOnBail"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "15a3ac54-31cd-4bf1-8d78-cc427717d587"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "349bfb2e-811e-49c2-950a-e04caff0b8e6",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -614,24 +749,34 @@ Person returned to court custody area from court dock
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerCourtReturnToCustodyAreaFromDock",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-         "court_cell_number": "7b"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "court_cell_number": "7b"
+      },
+      "event_type": "PerCourtReturnToCustodyAreaFromDock"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "31e6bc56-e632-43f2-94ca-ade9620954f9"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "634584cd-7e80-4d26-be49-00b8e40fd851",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
@@ -663,29 +808,39 @@ Use the `occurred_at` common attribute to indicate the date and time when the tr
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerMedicalAid",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "",
-       "details": {
-          "advised_at":  "2020-06-16T10:20:30+01:00",
-          "advised_by": "Bob Hoskins",
-          "treated_at": "2020-06-16T10:20:30+01:00",
-          "treated_by": "Germaine Greer",
-          "supplier_personnel_number": "1234",
-          "vehicle_reg": "BD51 SMR"
-       }
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "advised_by": "Marc Lynch",
+        "advised_at": "2020-12-03T10:51:41+00:00",
+        "treated_by": "Lorelei Roberts LLD",
+        "treated_at": "2020-12-03T10:51:41+00:00",
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerMedicalAid"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
 ```
 
 
@@ -706,10 +861,69 @@ None
 ## PerPrisonerWelfare
 
 ### Description
+
+Record a welfare event for the current Person Escort Record.
+
 ### Attributes
+
+* `given_at` - Date and time the welfare was given to the person
+* `outcome` - Whether the person accepted or rejected the welfare offered
+* `subtype` - The type of welfare given (see validations for available types)
+* `supplier_personnel_number` - Indicates the supplier personnel around during the welfare event
+* `vehicle_reg` - The vehicle registration if the welfare was supplied in a vehicle
+* `location` - Location the welfare was provided
+
 ### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "given_at": "2020-12-03T10:51:41+00:00",
+        "outcome": "accepted",
+        "subtype": "food",
+        "supplier_personnel_number": "bf170d77-dd0d-49e7-bdcc-1582e35a8408",
+        "vehicle_reg": "ZUW-6359"
+      },
+      "event_type": "PerPrisonerWelfare"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "db1ae132-4973-4400-a79d-059a8fdb95ce"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "505d4b1c-06b0-4bf9-84ae-58322de80854",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
 ### Validations
+
+* `given_at` - presence, iso8601 datetime
+* `outcome` - presence, one of accepted, rejected
+* `subtype` - presence, one of comfort_break, food, beverage, additional_clothing, relevant_information_given, miscellaneous_welfare
+* `supplier_personnel_number` - presence
+* `vehicle_reg` - optional (provide if given in vehicle)
+* `location` - presence
+
 ### Triggers
+
+None
 
 ## PerGeneric
 
@@ -726,22 +940,27 @@ Common attributes, only
 `POST /api/events`
 
 ```json
- {
-   "data": {
-     "type": "events",
-     "attributes": {
-       "event_type": "PerGeneric",
-       "occurred_at": "2020-06-16T10:20:30+01:00",
-       "recorded_at": "2020-06-16T10:20:30+01:00",
-       "notes": "Some miscellaneous thing happened of note.",
-       "details": {}
-     },
-     "relationships": {
-       "eventable": { "type": "person_escort_records", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" },
-       "location": { "type": "locations", "id": "0003a13f-a6e4-4b33-aa57-60c172f993e7" }
-     }
-   }
- }
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "PerGeneric"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "a5f103e5-37e4-437e-93ef-be409002a7a8"
+        }
+      }
+    }
+  }
+}
 ```
 
 ### Validations
