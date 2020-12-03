@@ -13,7 +13,7 @@ Events fall into one of 4 business categories:
 - Payment
 - Incident
 
-Events must indicate their subject (Eventable), which falls into one of the following categories
+Events must indicate their subject (Eventable), which is one of the following types:
 
 - `Move`
 - `Journey`
