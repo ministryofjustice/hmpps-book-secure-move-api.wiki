@@ -38,7 +38,7 @@ Implicit fields we generate:
 - `updated_at` - When was the event resource last updated (events are immutable and this should be the same as `created_at` in theory)
 - `supplier_id` - We tag events that were created by a supplier with the supplier's id for auditing and security
 
-### Event-specific parameters
+### Specific event parameters
 
 In the body of all event requests you will need to specify the `event_type` attribute (see specific event documentation - links provided for all events below).
 
