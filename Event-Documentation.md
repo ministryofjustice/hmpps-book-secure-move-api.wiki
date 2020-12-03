@@ -54,6 +54,8 @@ For a Journey this means a transition won't take hold until all events are recei
 
 We call this ordered list of events for an eventable internally the eventable's event log.
 
+**Events are immutable**: this means that once you've created an event, you can't change it. __Please contact Book A Secure Move Dev team if you have a need to update an existing event__
+
 ### Journey Events
 
 | Type                                                                                                                                                         | Short Description                                                    | On V1?                   | Result                                                                               |
