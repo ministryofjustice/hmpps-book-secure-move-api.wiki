@@ -965,3 +965,60 @@ Use the `previous_move` relationship to tie this event and its move to the move 
 ### Triggers
 
 None
+
+## PersonMoveBookedIntoReceivingEstablishment
+
+### Description
+
+Indicates the time a person was booked into the receiving establishment.
+
+(Adults) Where unavailable CDI to fall back on the latest time the person was returned to the court custody area from the court dock.
+
+### Attributes
+
+- `supplier_personnel_number` - Supplier personnel indicator that indicates the representative from the supplier
+- `location` - The receiving establishment location
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:29 +0000",
+      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "dd8b1f8a-45dd-4bdc-8a5c-2a124b676b8c"
+      },
+      "event_type": "PersonMoveBookedIntoReceivingEstablishment"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "2dcbca4e-702f-47a8-bbe5-2ca50edb32c8"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "3f7d60e0-c2a2-4547-a79f-3d1e16bd8cfa",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+- `supplier_personnel_number` - presence
+- `location` - presence, is an existing location identifier
+
+### Triggers
+
+None
