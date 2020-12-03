@@ -25,7 +25,7 @@ Events must indicate their subject (Eventable), which is one of the following ty
 
 In the body of every request to create an event, we support the following attributes:
 
-Explicit fields clients provider:
+Explicit fields clients provide:
 
 - `occurred_at` - The closest feasible approximation of when the event was expected to have occurred
 - `recorded_at` - The time the event was first recorded into the system that the event was recorded on before it arrives in our servers
