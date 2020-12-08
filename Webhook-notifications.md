@@ -149,3 +149,7 @@ If the status of a move is changed, a notification of `event_type`: **`update_mo
 ### Confirm Person Escort Record on Move
 
 If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this event to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
+
+### Confirm Youth Risk Assessment on Move
+
+If the status of a Youth Risk Assessment is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. A supplier is expected to check the Youth Risk Assessment associated with the move after receiving this event to ensure all data and records are up to date.
