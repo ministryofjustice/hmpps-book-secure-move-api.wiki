@@ -198,7 +198,7 @@ GET /youth_risk_assessments/:recordId
 }
 ```
 
-### Submit a response for a PER question
+### Submit a response for an assessment question
 
 To answer a question, a value can be passed to the response using the following endpoint:
 
@@ -337,7 +337,7 @@ PATCH /framework_responses/:responseId
 
 ### Completing the Assessment
 
-When all responses for questions have been provided, an assessment can now be signed-off to mark completion, using the following endpoint:
+When all responses for questions have been provided, an assessment can now be signed-off to mark completion, using the following endpoints:
 
 ```jsonc
 PATCH /person_escort_records/:recordId
@@ -514,7 +514,7 @@ The previous assessment will also be associated to the current assessment throug
 
 To support changes to the assessment such as adding or removing a question or changing the structure of sections, we will be providing support for multiple versions of question sets and their responses. This allows for us to support previous versions of questions for an agreed period of time.
 
-Versioning for the assessments' question definitions will be separate from API versioning because the API will not change when only changing the PER questions or definitions.
+Versioning for the assessments' question definitions will be separate from API versioning because the API will not change when only changing the assessment questions or definitions.
 
 ## Notifications
 
