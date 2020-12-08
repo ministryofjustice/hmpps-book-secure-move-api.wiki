@@ -29,7 +29,7 @@ POST /person_escort_records
 POST /youth_risk_assessments
 {
   "data": {
-    "type": "person_escort_records|youth_risk_assessments",
+    "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
     "attributes": {
       "version": "1.2.0"
     },
@@ -53,7 +53,7 @@ When successful, a new assessment will be created and associated with the move, 
 {
   "data": {
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
-    "type": "person_escort_records|youth_risk_assessments",
+    "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
     "attributes": {
       "status": "not_started",
       "version": "1.2.0",
@@ -108,7 +108,7 @@ GET /youth_risk_assessments/:recordId
 {
   "data": {
     "id": "f0a91e16-1b0e-4e1f-93fe-319dda9933e6",
-    "type": "person_escort_records|youth_risk_assessments",
+    "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
     "attributes": {
       "version": "1.2.0",
       "status": "not_started",
@@ -344,7 +344,7 @@ PATCH /person_escort_records/:recordId
 PATCH /youth_risk_assessments/:recordId
 {
   "data": {
-    "type": "person_escort_records"youth_risk_assessments",
+    "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
     "attributes": {
       "status": "confirmed"
     }
@@ -503,7 +503,7 @@ The previous assessment will also be associated to the current assessment throug
   "prefill_source": {
     "data": {
       "id": "895cdca1-f690-431e-8c73-2e8c1d91c166",
-      "type": "person_escort_records|youth_risk_assessments"
+      "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
     }
   },
   ...
