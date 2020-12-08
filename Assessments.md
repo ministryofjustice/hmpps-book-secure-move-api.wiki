@@ -15,7 +15,7 @@ The question definitions will be [versioned](#question-versioning).
 
 ## Endpoint walkthrough
 
-All supported assessments follow the same rules and patterns around creation (`POST`), update (`PATCH`), answering responses and retrieving data (`GET`) methods, however endpoint path names are particular to each assessment:
+All supported assessments follow the same rules and patterns around creation (`POST`), update (`PATCH`), answering questions (`PATCH`) and retrieving data (`GET`) methods, however endpoint path names are particular to each assessment:
 `/person-escort-records` and `/youth-risk-assessments`.
 
 Given a new profile has been created and attached to a move. As a supplier I want to be able to:
