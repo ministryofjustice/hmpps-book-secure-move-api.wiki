@@ -9,7 +9,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls) - management of Journeys
 * [Assessments](Assessments) - details on supported Framework Assessments
-    * [Person Escort Record](Person-Escort-Record) - details on the PER
-    * [Youth Risk Assessment](Youth-Risk-Assessment) - details on the youth risk assessment
+    * [Person Escort Record](Person-Escort-Record)
+    * [Youth Risk Assessment](Youth-Risk-Assessment)
 * [Event Documentation](Event-Documentation)
 * [GPS Track a move](GPS-Track-a-Move)
