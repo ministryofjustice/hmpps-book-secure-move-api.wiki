@@ -8,7 +8,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls) - management of Journeys
-* [Assessments](Assessments) - details on the Person Escort Record and the Youth Risk assessment
+* [Assessments](Assessments) - details on supported Framework Assessments
     * [Person Escort Record](Person-Escort-Record) - details on the PER
     * [Youth Risk Assessment](Youth-Risk-Assessment) - details on the youth risk assessment
 * [Event Documentation](Event-Documentation)
