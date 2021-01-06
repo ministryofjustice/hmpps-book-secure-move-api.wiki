@@ -2,6 +2,54 @@
 
 This page documents Person Escort Record Events that can happen in the Book A Secure Move API
 
+## PerConfirmation
+
+### Description
+
+When a PER is confirmed, the following event is automatically triggered, and will hold the time the PER was confirmed as well as who confirmed it.
+
+### Attributes
+
+`confirmed_at` - Indicates the timestamp a PER was confirmed
+
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03 10:51:41 +0000",
+      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "notes": "Automatically generated event",
+      "details": {
+        "confirmed_at": "2020-12-03 10:51:41 +0000"
+      },
+      "event_type": "PerConfirmation"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "53f7e9a3-0d3a-4667-b6d5-793a4d53d673"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `confirmed_at` - presence
+
+### Triggers
+
+None
+
 ## PerCourtAllDocumentationProvidedToSupplier
 
 ### Description
@@ -57,8 +105,6 @@ Court order/ warrant/ Placement Confirmation Form (For young people) made availa
 ### Triggers
 
 None
-
-### Triggers
 
 ## PerCourtExcessiveDelayNotDueToSupplier
 
