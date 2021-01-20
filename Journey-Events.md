@@ -2,13 +2,34 @@
 
 This document describes journey events in the Book A Secure Move Api.
 
+The typical order of journey events during the pick-up process from a designated location is expected to be:
+
+1. [JourneyArriveAtOuterGate](#JourneyArriveAtOuterGate) (of pick-up location)
+2. [JourneyAdmitThroughOuterGate](#JourneyAdmitThroughOuterGate) (of pick-up location)
+3. [JourneyAdmitToReception](#JourneyAdmitToReception) (of pick-up location)
+4. [JourneyHandoverToSupplier](#JourneyHandoverToSupplier)
+5. [JourneyPersonBoardVehicle](#JourneyPersonBoardVehicle)
+6. [JourneyStart](#JourneyStart)
+7. [JourneyReadyToExit](#JourneyReadyToExit) (pick-up location)
+8. [JourneyExitThroughOuterGate](#JourneyExitThroughOuterGate) (of pick-up location)
+
+The typical order of journey events during the drop-off process at a designated location is expected to be:
+
+1. [JourneyArriveAtOuterGate](#JourneyArriveAtOuterGate) (of drop-off location)
+2. [JourneyAdmitThroughOuterGate](#JourneyAdmitThroughOuterGate) (of drop-off location)
+3. [JourneyAdmitToReception](#JourneyAdmitToReception) (of drop-off location)
+4. [JourneyPersonLeaveVehicle](#JourneyPersonLeaveVehicle)
+5. [JourneyHandoverToDestination](#JourneyHandoverToDestination)
+6. [JourneyComplete](#JourneyComplete)
+
+
 ## JourneyStart
 
 ### Description
 
-Starting a journey will change the `proposed` journey state to `in_progress`.
+Starting a journey will change the `proposed` journey state to `in_progress`. Suppliers must start Moves and Journeys when the person requested to be moved via the Book a Secure Move service has boarded the van.
 
-Journey events do not alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
+Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 
 ### Attributes
 
@@ -23,8 +44,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -102,7 +123,7 @@ Updates the journey status to cancelled
 
 ### Description
 
-Completing a journey will change the journey state from `in_progress` to `completed`.
+Completing a journey will change the journey state from `in_progress` to `completed`. Suppliers must complete Moves and Journeys when the person has been handed over to staff at the designated location.
 
 Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 for billing.
@@ -121,8 +142,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:32 +0000",
-      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "occurred_at": "2020-12-03T10:50:32+00:00",
+      "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -148,11 +169,11 @@ Common validations, only
 
 Updates the journey status to `completed`
 
-## JourneyLockout
+## ~JourneyLockout~ DEPRECATED
 
 ### Description
 
-Recording a lockout event does not change the journey's state. After recording the lockout, the journey should be completed or cancelled and additional journey records created to a new location.
+**DEPRECATED** Recording a lockout event does not change the journey's state. After recording the lockout, the journey should be completed or cancelled and additional journey records created to a new location.
 
 ### Attributes
 
@@ -167,8 +188,8 @@ Recording a lockout event does not change the journey's state. After recording t
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -200,11 +221,11 @@ Recording a lockout event does not change the journey's state. After recording t
 
 None
 
-## JourneyLodging
+## ~JourneyLodging~ DEPRECATED
 
 ### Description
 
-Recording a lodging event does not change the journey's state and is purely an auditing event.
+**DEPRECATED** Recording a lodging event does not change the journey's state and is purely an auditing event.
 
 ### Attributes
 
@@ -219,8 +240,8 @@ Recording a lodging event does not change the journey's state and is purely an a
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -273,8 +294,8 @@ Indicates the moment when the person was expected to board the vehicle.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:34 +0000",
-      "recorded_at": "2020-12-03 10:50:34 +0000",
+      "occurred_at": "2020-12-03T10:50:34+00:00",
+      "recorded_at": "2020-12-03T10:50:34+00:00",
       "notes": "Additional information about this event",
       "details": {
         "vehicle_type": "pro_cab",
@@ -320,8 +341,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -351,7 +372,7 @@ None
 
 ### Description
 
-Escort vehicle loaded and ready to exit from the Designated location.
+Escort vehicle loaded and ready to exit from the pick-up designated location. The location must be specified in the relationship data of the request.
 
 ### Attributes
 
@@ -366,8 +387,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:32 +0000",
-      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "occurred_at": "2020-12-03T10:50:32+00:00",
+      "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -378,6 +399,12 @@ Common attributes, only
         "data": {
           "type": "journeys",
           "id": "3dc7a534-da02-4784-976e-4c29ed1ec11b"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "0ee995d1-9390-4e85-9f5a-c6a436716234",
+          "type": "locations"
         }
       }
     }
@@ -414,8 +441,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:32 +0000",
-      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "occurred_at": "2020-12-03T10:50:32+00:00",
+      "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -445,7 +472,7 @@ Changes the state of a journey from `proposed` to `rejected`
 
 ### Description
 
-The vehicle exited through the outer gate.
+The vehicle exited through the outer gate of the pick-up designated location. The location must be specified in the relationship data of the request.
 
 ### Attributes
 
@@ -460,8 +487,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:32 +0000",
-      "recorded_at": "2020-12-03 10:50:32 +0000",
+      "occurred_at": "2020-12-03T10:50:32+00:00",
+      "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -472,6 +499,12 @@ Common attributes, only
         "data": {
           "type": "journeys",
           "id": "91297dea-9648-4efe-9f6a-e2162c02ea27"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "0ee995d1-9390-4e85-9f5a-c6a436716234",
+          "type": "locations"
         }
       }
     }
@@ -491,7 +524,7 @@ None
 
 ### Description
 
-The vehicle for the current journey has arrived at the outer gate.
+The vehicle for the current journey has arrived at the outer gate of the pick-up or drop-off designated location. The location must be specified in the relationship data of the request.
 
 ### Attributes
 
@@ -506,8 +539,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -518,6 +551,12 @@ Common attributes, only
         "data": {
           "type": "journeys",
           "id": "9274313a-8e87-4ff0-82e6-248d72464a4f"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "0ee995d1-9390-4e85-9f5a-c6a436716234",
+          "type": "locations"
         }
       }
     }
@@ -537,12 +576,12 @@ None
 
 ### Description
 
-The vehicle was admitted through the outer gate of journey end location.
+The vehicle was admitted through the outer gate of the pick-up or drop-off designated location. The location must be specified in the relationship data of the request.
 
 ### Attributes
 
 - `vehicle_reg` - the registration of the vehicle that was admitted through the outer gate. Required for reporting
-- `supplier_personnel_number` - the unique identifier of the personnel driving the vehicle
+- `supplier_personnel_number` - the supplier's unique identifier of the personnel driving the vehicle
 
 ### Request Example
 
@@ -553,8 +592,8 @@ The vehicle was admitted through the outer gate of journey end location.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
         "vehicle_reg": "DYV-5576",
@@ -567,6 +606,12 @@ The vehicle was admitted through the outer gate of journey end location.
         "data": {
           "type": "journeys",
           "id": "05307eb0-141d-4ffb-80e5-6010eafaab28"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "0ee995d1-9390-4e85-9f5a-c6a436716234",
+          "type": "locations"
         }
       }
     }
@@ -582,15 +627,15 @@ The vehicle was admitted through the outer gate of journey end location.
 
 None
 
-## JourneyHandoverToDestination
+## JourneyAdmitToReception
 
 ### Description
 
-Person admitted to the Reception/Custody area of a designated location
+The supplier has been admitted to the reception of the pick-up or drop-off designated location in order to perform a handover. The location must be specified in the relationship data of the request.
 
 ### Attributes
 
-- `supplier_personnel_number` - the unique identifier of the personnel handing over the person
+Common attributes, only
 
 ### Request Example
 
@@ -601,8 +646,107 @@ Person admitted to the Reception/Custody area of a designated location
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:34 +0000",
-      "recorded_at": "2020-12-03 10:50:34 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+      },
+      "event_type": "JourneyAdmitToReception"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "05307eb0-141d-4ffb-80e5-6010eafaab28"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "0ee995d1-9390-4e85-9f5a-c6a436716234",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+Common validations, only
+
+### Triggers
+
+None
+
+## JourneyHandoverToDestination
+
+### Description
+
+Person admitted to the Reception/Custody area of a designated location and handed over
+
+### Attributes
+
+- `supplier_personnel_number` - the supplier's unique identifier of the personnel handing over the person
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:50:34+00:00",
+      "recorded_at": "2020-12-03T10:50:34+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "cb90b124-b1b6-4ebb-b5a2-e50bc09db5e6"
+      },
+      "event_type": "JourneyHandoverToDestination"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "journeys",
+          "id": "8daaef1c-a3f2-481e-be95-cd3aa3d96cb9"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+Common validations, only
+
+### Triggers
+
+None
+
+## JourneyHandoverToSupplier
+
+### Description
+
+Person handed over from a pick-up designated location to the custody of the supplier
+
+### Attributes
+
+- `supplier_personnel_number` - the supplier's unique identifier of the personnel handing over the person
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:50:34+00:00",
+      "recorded_at": "2020-12-03T10:50:34+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "cb90b124-b1b6-4ebb-b5a2-e50bc09db5e6"
@@ -650,8 +794,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -698,8 +842,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -745,8 +889,8 @@ Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVe
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:50:33 +0000",
-      "recorded_at": "2020-12-03 10:50:33 +0000",
+      "occurred_at": "2020-12-03T10:50:33+00:00",
+      "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
         "vehicle_reg": "YYR-3044",
