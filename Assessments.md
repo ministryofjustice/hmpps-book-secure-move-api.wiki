@@ -593,7 +593,7 @@ GET /reference/frameworks
 To view all questions and flags for a single framework version, the following endpoint and query parameters can be used to retrieve all those included resources:
 
 ```
-GET /reference/frameworks/:frameworkId?include=questions.flags,questions.descendants.**,questions.descendants.flags
+GET /reference/frameworks/:frameworkId?include=questions,questions.flags,questions.descendants.**,questions.descendants.flags
 {
   "data": {
     "id": "ca6bdd16-66ae-4b4a-8ea1-301f5fd95825",
