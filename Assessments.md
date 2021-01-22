@@ -543,7 +543,123 @@ An example of a `confirm_person_escort_record` Webhook notification:
   }
 }
 ```
+## Frameworks
 
+To view frameworks available via the API, for both the Person Escort Record and Youth Risk Assessment, the following endpoint can be used to retrieve all versions available:
+```
+GET /reference/frameworks
+{
+  "data": [
+    {
+      "id": "c1a49a29-66fc-4f27-91b1-1435b4bbc881",
+      "type": "frameworks",
+      "attributes": {
+        "name": "youth-risk-assessment",
+        "version": "2.1.0"
+      },
+      "relationships": {}
+    },
+    {
+      "id": "ca6bdd16-66ae-4b4a-8ea1-301f5fd95825",
+      "type": "frameworks",
+      "attributes": {
+        "name": "person-escort-record",
+        "version": "2.1.0"
+      },
+      "relationships": {}
+    },
+    {
+      "id": "21979a9f-7e92-45e7-870a-87ef448ea591",
+      "type": "frameworks",
+      "attributes": {
+        "name": "youth-risk-assessment",
+        "version": "2.0.0"
+      },
+      "relationships": {}
+    },
+    {
+      "id": "5eec5ea5-0bda-42bb-a87f-1b8b1840910f",
+      "type": "frameworks",
+      "attributes": {
+        "name": "person-escort-record",
+        "version": "2.0.0"
+      },
+      "relationships": {}
+    }
+  ]
+}
+```
+
+To view all questions and flags for a single framework version, the following endpoint and query parameters can be used to retrieve all those included resources:
+
+```
+GET /reference/frameworks/:frameworkId?include=questions.flags,questions.descendants.**,questions.descendants.flags
+{
+  "data": {
+    "id": "ca6bdd16-66ae-4b4a-8ea1-301f5fd95825",
+    "type": "frameworks",
+    "attributes": {
+      "name": "person-escort-record",
+      "version": "2.1.0"
+    },
+    "relationships": {
+      "questions": {
+        "data": [
+          {
+            "id": "4bf27cbb-e55d-4b5d-8165-89261c53780c",
+            "type": "framework_questions"
+          },
+          ...
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "4bf27cbb-e55d-4b5d-8165-89261c53780c",
+      "type": "framework_questions",
+      "attributes": {
+        "key": "communication-needs",
+        "section": "risk-information",
+        "question_type": "radio",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "response_type": "object::followup_comment"
+      },
+      "relationships": {
+        "descendants": {
+          "data": [
+            {
+              "id": "77376765-6047-4978-8252-d02623ae4a27",
+              "type": "framework_questions"
+            }
+          ]
+        },
+        "flags": {
+          "data": [
+            {
+              "id": "eed2edd2-d78c-4af1-8b9e-0d74892876c5",
+              "type": "framework_flags"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eed2edd2-d78c-4af1-8b9e-0d74892876c5",
+      "type": "framework_flags",
+      "attributes": {
+        "flag_type": "alert",
+        "title": "Other risks",
+        "question_value": "Yes"
+      }
+    },
+    ...
+  ]
+}
+```
 ## Further discussions and communication
 
 To invite further discussions and feedback, we propose that both the technical supplier teams as well as the API teams communicate directly via Slack to shorten the feedback loop and to allow for technical questions and concerns to be addressed quickly and efficiently.
