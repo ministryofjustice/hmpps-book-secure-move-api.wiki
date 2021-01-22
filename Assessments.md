@@ -11,7 +11,7 @@ In the following document we have outlined a **high level** approach to the asse
 
 An assessment's list of questions, their content and hierarchy, as well as the expected answers will be provided via a "questions and answers" [framework](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks) as a set of YAML definitions, one for each section. These definitions will describe the questions, their format and validation rules. The supplier can choose to import them (for example to enable them to apply validations themselves) or simply use them as a reference to understand the structure of the questions. The framework will also be used to version different sets of questions in the API.
 
-The question definitions will be [versioned](#question-versioning).
+The question definitions will be [versioned](#question-versioning). To view all versions available through the API please refer to [framework endpoints](#frameworks).
 
 ## Endpoint walkthrough
 
