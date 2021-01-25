@@ -22,11 +22,11 @@ When a PER is confirmed, the following event is automatically triggered, and wil
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Automatically generated event",
       "details": {
-        "confirmed_at": "2020-12-03 10:51:41 +0000"
+        "confirmed_at": "2020-12-03T10:51:41+00:00"
       },
       "event_type": "PerConfirmation"
     },
@@ -71,8 +71,8 @@ Court order/ warrant/ Placement Confirmation Form (For young people) made availa
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "subtype": "warrant"
@@ -346,8 +346,8 @@ Person taken from court custody to court dock
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -398,8 +398,8 @@ Supplier court custody staff escort person to visitor area.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -451,8 +451,8 @@ Supplier court custody staff escort person from visitor area back to custody are
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "85c76c45-661d-434e-882b-39c855d65392",
@@ -506,8 +506,8 @@ Supplier to record any other reportable events that may occur at Court that may 
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "0a1c678f-6c0f-4806-8cfe-919ea60dd261"
@@ -634,8 +634,8 @@ Pre-release checks
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "a22f43d7-6f8c-48ee-8c02-45dcfdf05afd"
@@ -689,8 +689,8 @@ Person left custody area after release
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "3f5d2cbb-d48b-4095-8f59-6bdca13fc593"
@@ -799,8 +799,8 @@ Person returned to court custody area from court dock
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "court_cell_number": "7b"
@@ -858,8 +858,8 @@ Use the `occurred_at` common attribute to indicate the date and time when the tr
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "advised_by": "Marc Lynch",
@@ -928,8 +928,8 @@ Record a welfare event for the current Person Escort Record.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
         "given_at": "2020-12-03T10:51:41+00:00",
@@ -990,8 +990,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:41 +0000",
-      "recorded_at": "2020-12-03 10:51:41 +0000",
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
