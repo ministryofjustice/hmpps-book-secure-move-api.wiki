@@ -8,4 +8,5 @@
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
 * [Event Documentation](Event-Documentation)
+    * [Journey Events](Journey-Events)
 * [GPS Track a move](GPS-Track-a-Move)
