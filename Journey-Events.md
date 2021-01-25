@@ -8,7 +8,7 @@ The typical order of journey events during the pick-up process from a designated
 2. [JourneyAdmitThroughOuterGate](#JourneyAdmitThroughOuterGate) (of pick-up location)
 3. [JourneyAdmitToReception](#JourneyAdmitToReception) (of pick-up location)
 4. [JourneyHandoverToSupplier](#JourneyHandoverToSupplier)
-5. [JourneyPersonBoardVehicle](#JourneyPersonBoardVehicle)
+5. [JourneyPersonBoardsVehicle](#JourneyPersonBoardsVehicle)
 6. [JourneyStart](#JourneyStart)
 7. [JourneyReadyToExit](#JourneyReadyToExit) (pick-up location)
 8. [JourneyExitThroughOuterGate](#JourneyExitThroughOuterGate) (of pick-up location)
