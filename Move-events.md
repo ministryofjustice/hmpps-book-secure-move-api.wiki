@@ -970,7 +970,9 @@ None
 
 ### Description
 
-Indicates the time a person was booked into the receiving establishment.
+NB: this event is for **Court to Prison moves only**
+
+Indicates the time a person was booked into the receiving prison from a court: i.e. when the supplier informs the receiving prison of an incoming person (person booked into receiving establishment) - this is sent prior to the person being moved.
 
 (Adults) Where unavailable CDI to fall back on the latest time the person was returned to the court custody area from the court dock.
 
