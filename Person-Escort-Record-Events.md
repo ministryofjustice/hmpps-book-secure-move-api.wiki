@@ -841,13 +841,13 @@ When a PER is handed over, the following event is automatically triggered, and w
 
 ### Attributes
 
-`dispatching_officer` - Name of the officer handing over the person
-`dispatching_officer_id` - Identification number of the officer handing over the person
-`dispatching_officer_contact` - Contact phone number of the officer handing over the person
-`receiving_officer` - Name of the officer receiving the person
-`receiving_officer_id` - Identification number of the officer receiving the person
-`receiving_officer_contact` - Contact phone number of the officer receiving the person
-`receiving_officer_organisation` - Organisation name of the receiving officer
+* `dispatching_officer` - Name of the officer handing over the person
+* `dispatching_officer_id` - Identification number of the officer handing over the person
+* `dispatching_officer_contact` - Contact phone number of the officer handing over the person
+* `receiving_officer` - Name of the officer receiving the person
+* `receiving_officer_id` - Identification number of the officer receiving the person
+* `receiving_officer_contact` - Contact phone number of the officer receiving the person
+* `receiving_officer_organisation` - Organisation name of the receiving officer
 
 ### Request Example
 
