@@ -2,7 +2,7 @@
 
 This page documents Person Escort Record Events that can happen in the Book A Secure Move API
 
-## PerConfirmation
+## PerConfirmation (soon to be deprecated)
 
 ### Description
 
@@ -830,6 +830,67 @@ Person returned to court custody area from court dock
 * `location` - presence
 
 ### Triggers
+
+## PerHandover (soon to replace PerConfirmation)
+
+### Description
+
+When a PER is handed over, the following event is automatically triggered, and will hold the time the PER was occurred as well as details of the officers dispatching and receiving the person involved.
+
+**Note** that this event replaces the previous `PerConfirmation` event.
+
+### Attributes
+
+`dispatching_officer` - Name of the officer handing over the person
+`dispatching_officer_id` - Identification number of the officer handing over the person
+`dispatching_officer_contact` - Contact phone number of the officer handing over the person
+`receiving_officer` - Name of the officer receiving the person
+`receiving_officer_id` - Identification number of the officer receiving the person
+`receiving_officer_contact` - Contact phone number of the officer receiving the person
+`receiving_officer_organisation` - Organisation name of the receiving officer
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Automatically generated event",
+      "details": {
+        "dispatching_officer": "Mr. Officer",
+        "dispatching_officer_id": "12345",
+        "dispatching_officer_contact": "01 811 8055",
+        "receiving_officer": "Mrs. Officer",
+        "receiving_officer_id": "54321",
+        "receiving_officer_contact": "",
+        "receiving_officer_organisation": "Suppliers & Sons",
+      },
+      "event_type": "PerHandover"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "53f7e9a3-0d3a-4667-b6d5-793a4d53d673"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+None
+
+### Triggers
+
+None
 
 ## PerMedicalAid
 
