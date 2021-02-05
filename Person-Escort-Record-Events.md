@@ -837,6 +837,8 @@ Person returned to court custody area from court dock
 
 When a PER is handed over, the following event is automatically triggered, and will hold the time the PER was occurred as well as details of the officers dispatching and receiving the person involved.
 
+Use the `occurred_at` common attribute to indicate the date and time when the handover occurred.
+
 **Note** that this event replaces the previous `PerConfirmation` event.
 
 ### Attributes
