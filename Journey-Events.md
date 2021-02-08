@@ -751,7 +751,7 @@ Person handed over from a pick-up designated location to the custody of the supp
       "details": {
         "supplier_personnel_number": "cb90b124-b1b6-4ebb-b5a2-e50bc09db5e6"
       },
-      "event_type": "JourneyHandoverToDestination"
+      "event_type": "JourneyHandoverToSupplier"
     },
     "relationships": {
       "eventable": {
