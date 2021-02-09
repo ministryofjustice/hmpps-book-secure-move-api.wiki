@@ -6,7 +6,7 @@ This page documents events that can be created about incidents that might happen
 
 ### Description
 
-Indicates a breakdown event and the exact `postcode` of the event. If a change of vehicle was necessary, please indicate the
+Indicates a breakdown event and the exact `postcode` of the event. If the `postcode` is not available, the `location_description` must be provided. If a change of vehicle was necessary, please indicate the
 new/old vehicle registrations using the [JourneyChangeVehicle](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Journey-Events#journeychangevehicle) event.
 
 Use the `notes` to indicate the reason for the breakdown.
@@ -19,7 +19,8 @@ Please use the common `occurred_at` attribute to indicate the closest date time 
 - `vehicle_reg` - The registration of the vehicle
 - `reported_at` - The date time the incident was reported
 - `location` - The location the incident occurred or the destination the vehicle was headed
-- `postcode` - The exact postcode where the incident occurred
+- `postcode` - The exact postcode where the incident occurred, if available
+- `location_description` - A freetext description of the location, required if the postcode cannot be provided
 - `fault_classification` - Indicates who is at fault for this incident.
 
 ### Request Example
@@ -40,7 +41,8 @@ Please use the common `occurred_at` attribute to indicate the closest date time 
         ],
         "vehicle_reg": "WQZ-8452",
         "reported_at": "2020-12-03T10:51:28+00:00",
-        "postcode": "W1A 1AA"
+        "postcode": "W1A 1AA",
+        "location_description": "Portland Place, London"
       },
       "event_type": "PersonMoveVehicleBrokeDown"
     },
@@ -68,7 +70,8 @@ Please use the common `occurred_at` attribute to indicate the closest date time 
 - `vehicle_reg` - presence
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
-- `postcode` - presence, must be a valid UK postcode
+- `postcode` - must be a valid UK postcode
+- `location_description` - presence - unless the postcode is provided
 - `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
@@ -79,7 +82,7 @@ None
 
 ### Description
 
-This event indicates a system failure in the vehicle. It may or may not lead to a breakdown and/or change of vehicle event.
+This event indicates a system failure in the vehicle. If the `postcode` is not available, the `location_description` must be provided. It may or may not lead to a breakdown and/or change of vehicle event.
 
 Use the `notes` attribute to give more detail about the systems failure.
 
@@ -89,7 +92,8 @@ Use the `notes` attribute to give more detail about the systems failure.
 - `vehicle_reg` - The registration of the vehicle
 - `reported_at` - The date time the incident was reported
 - `location` - The location the incident occurred or the destination the vehicle was headed
-- `postcode` - The exact postcode where the incident occurred
+- `postcode` - The exact postcode where the incident occurred, if available
+- `location_description` - A freetext description of the location, required if the postcode cannot be provided
 - `fault_classification` - Indicates who is at fault for this incident.
 
 ### Request Example
@@ -110,7 +114,8 @@ Use the `notes` attribute to give more detail about the systems failure.
         ],
         "vehicle_reg": "DUB-7704",
         "reported_at": "2020-12-03T10:51:28+00:00",
-        "postcode": "W1A 1AA"
+        "postcode": "W1A 1AA",
+        "location_description": "Portland Place, London"
       },
       "event_type": "PersonMoveVehicleSystemsFailed"
     },
@@ -138,7 +143,8 @@ Use the `notes` attribute to give more detail about the systems failure.
 - `vehicle_reg` - presence
 - `reported_at` - presence, iso8601 date
 - `location` - presence, is an existing location identifier
-- `postcode` - presence, must be a valid UK postcode
+- `postcode` - must be a valid UK postcode
+- `location_description` - presence - unless the postcode is provided
 - `fault_classification` - presence, one of 'was_not_supplier', 'supplier', or 'investigation'
 
 ### Triggers
