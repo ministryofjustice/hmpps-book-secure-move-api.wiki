@@ -105,9 +105,9 @@ Rejecting a move will change the move status to `cancelled`, the move cancellati
 
 ### Attributes
 
-- `rejection_reason` - Indicates if the move should be automatically rebooked in 7 days time
+- `rebook` - Indicates if the move should be automatically rebooked in 7 days time (boolean)
 - `cancellation_reason_comment` - Optional comment explaining why the move was cancelled
-- `rebook` - The reason the move has been rejected
+- `rejection_reason` - The reason the move has been rejected
 
 ### Request Example
 
