@@ -148,17 +148,17 @@ If the status of a move is changed, a notification of `event_type`: **`update_mo
 
 ### Confirm Person Escort Record on Move
 
-If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this event to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
+If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this notification to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
 
-**N.B.** This event is now deprecated and replaced with the **`handover_person_escort_record`** event.
+**N.B.** This notification is now deprecated and replaced with the **`handover_person_escort_record`** notification.
 
 ### Confirm Youth Risk Assessment on Move
 
-If the status of a Youth Risk Assessment is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. A supplier is expected to check the Youth Risk Assessment associated with the move after receiving this event to ensure all data and records are up to date.
+If the status of a Youth Risk Assessment is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. A supplier is expected to check the Youth Risk Assessment associated with the move after receiving this notification to ensure all data and records are up to date.
 
 ### Amend Person Escort Record
 
-If a Person Escort Record is amended after completion a notification of `event_type`: **`amend_person_escort_record`** will be sent. Note that the relationship and associated link within this event is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the event to ensure all data and records are up to date.
+If a Person Escort Record is amended after completion a notification of `event_type`: **`amend_person_escort_record`** will be sent. Note that the relationship and associated link within this notification is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the notification to ensure all data and records are up to date.
 
 Example:
 
@@ -188,7 +188,7 @@ Example:
 
 ### Handover Person Escort Record
 
-Once a Person Escort Record is handed over a notification of `event_type`: **`handover_person_escort_record`** will be sent. Note that the relationship and associated link within this event is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the event to ensure all data and records are up to date.
+Once a Person Escort Record is handed over a notification of `event_type`: **`handover_person_escort_record`** will be sent. Note that the relationship and associated link within this notification is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the notification to ensure all data and records are up to date, as handover details can be amended in the Person Escort Record.
 
 Example:
 
@@ -216,5 +216,5 @@ Example:
 }
 ```
 
-**N.B.** This event replaces the previous **`confirm_person_escort_record`** event, which is now deprecated.
+**N.B.** This notification replaces the previous **`confirm_person_escort_record`** notification, which is now deprecated.
 
