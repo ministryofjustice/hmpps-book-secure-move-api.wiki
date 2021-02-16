@@ -33,7 +33,7 @@ The notification is not considered to have been delivered until an HTTP success 
 
 I.e. if a notification was successfully received and the signature verified, it is not correct to return a failure code because of some other problem in the subsequent processing as this would compromise the decoupled nature of the systems.
 
-An example notification message is given below:
+An example move notification message is given below:
 
 ```HTTP
 POST / HTTP/1.1
@@ -150,6 +150,71 @@ If the status of a move is changed, a notification of `event_type`: **`update_mo
 
 If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this event to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
 
+**N.B.** This event is now deprecated and replaced with the **`handover_person_escort_record`** event.
+
 ### Confirm Youth Risk Assessment on Move
 
 If the status of a Youth Risk Assessment is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. A supplier is expected to check the Youth Risk Assessment associated with the move after receiving this event to ensure all data and records are up to date.
+
+### Amend Person Escort Record
+
+If a Person Escort Record is amended after completion a notification of `event_type`: **`amend_person_escort_record`** will be sent. Note that the relationship and associated link within this event is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the event to ensure all data and records are up to date.
+
+Example:
+
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "amend_person_escort_record",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "person_escort_record": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "person_escort_records"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/person_escort_records/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      }
+    }
+  }
+}
+```
+
+### Handover Person Escort Record
+
+Once a Person Escort Record is handed over a notification of `event_type`: **`handover_person_escort_record`** will be sent. Note that the relationship and associated link within this event is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the event to ensure all data and records are up to date.
+
+Example:
+
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "handover_person_escort_record",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "person_escort_record": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "person_escort_records"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/person_escort_records/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      }
+    }
+  }
+}
+```
+
+**N.B.** This event replaces the previous **`confirm_person_escort_record`** event, which is now deprecated.
+
