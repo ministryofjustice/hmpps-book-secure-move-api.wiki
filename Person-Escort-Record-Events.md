@@ -976,7 +976,7 @@ Record a welfare event for the current Person Escort Record.
 ### Attributes
 
 * `given_at` - Date and time the welfare was given to the person
-* `outcome` - Whether the person accepted or rejected the welfare offered
+* `outcome` - Whether the person accepted or refused the welfare offered
 * `subtype` - The type of welfare given (see validations for available types)
 * `supplier_personnel_number` - Indicates the supplier personnel around during the welfare event
 * `vehicle_reg` - The vehicle registration if the welfare was supplied in a vehicle
@@ -1024,7 +1024,7 @@ Record a welfare event for the current Person Escort Record.
 ### Validations
 
 * `given_at` - presence, iso8601 datetime
-* `outcome` - presence, one of accepted, rejected
+* `outcome` - presence, one of accepted, refused
 * `subtype` - presence, one of comfort_break, food, beverage, additional_clothing, relevant_information_given, miscellaneous_welfare
 * `supplier_personnel_number` - presence
 * `vehicle_reg` - optional (provide if given in vehicle)
