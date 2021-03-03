@@ -146,15 +146,95 @@ Move updates come through as a notification of `event_type`: **`update_move`**. 
 
 If the status of a move is changed, a notification of `event_type`: **`update_move_status`** will be sent. This will mean that either just the status of the move has changed, or some other details have changed **and** the status has changed. A supplier is expected to watch for a move status of `requested` in order to process the move booking. This is considered formal notification of the move.
 
-### Confirm Person Escort Record on Move
+### Complete Youth Risk Assessment
 
-If the status of a Person Escort Record is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_person_escort_record `** will be sent. A supplier is expected to check the Person Escort Record associated with the move after receiving this notification to ensure all data and records are up to date, as special vehicle requests can be amended in the Person Escort Record.
+When a Youth Risk Assessment is first completed a notification of `event_type`: **`complete_youth_risk_assessment`** will be sent. Note that the relationship and associated link within this notification is the actual assessment, rather than the move associated with the assessment. A supplier is expected to check the Youth Risk Assessment linked in the notification to ensure all data and records are up to date.
 
-**N.B.** This notification is now deprecated and replaced with the **`handover_person_escort_record`** notification.
+Example:
 
-### Confirm Youth Risk Assessment on Move
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "complete_youth_risk_assessment",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "youth_risk_assessment": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "youth_risk_assessments"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/youth_risk_assessments/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      }
+    }
+  }
+}
+```
 
-If the status of a Youth Risk Assessment is changed to "confirmed" for a person on a move, a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. A supplier is expected to check the Youth Risk Assessment associated with the move after receiving this notification to ensure all data and records are up to date.
+### Confirm Youth Risk Assessment
+
+If the status of a Youth Risk Assessment is changed to "confirmed", a notification of `event_type`: **`confirm_youth_risk_assessment `** will be sent. Note that the relationship and associated link within this notification is the actual assessment, rather than the move associated with the assessment. A supplier is expected to check the Youth Risk Assessment linked in the notification to ensure all data and records are up to date.
+
+Example:
+
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "confirm_youth_risk_assessment",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "youth_risk_assessment": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "youth_risk_assessments"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/youth_risk_assessments/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      }
+    }
+  }
+}
+```
+
+### Complete Person Escort Record
+
+When a Person Escort Record is first completed a notification of `event_type`: **`complete_person_escort_record`** will be sent. Note that the relationship and associated link within this notification is the actual PER, rather than the move associated with the PER. A supplier is expected to check the Person Escort Record linked in the notification to ensure all data and records are up to date.
+
+Example:
+
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "complete_person_escort_record",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "person_escort_record": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "person_escort_records"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/person_escort_records/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      }
+    }
+  }
+}
+```
 
 ### Amend Person Escort Record
 
@@ -215,6 +295,4 @@ Example:
   }
 }
 ```
-
-**N.B.** This notification replaces the previous **`confirm_person_escort_record`** notification, which is now deprecated.
 
