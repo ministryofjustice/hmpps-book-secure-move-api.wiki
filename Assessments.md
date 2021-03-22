@@ -335,16 +335,59 @@ PATCH /framework_responses/:responseId
 }
 ```
 
-### Completing the Assessment
+### Hand-over / Confirming the Person Escort Record
+
+When all responses for questions have been provided, an assessment can now be confirmed and handed over, using the following endpoints:
+
+```jsonc
+PATCH /person_escort_records/:recordId
+{
+  "data": {
+    "type": "person_escort_records",
+    "attributes": {
+      "status": "confirmed",
+      "handover_occurred_at": "2021-03-22T11:03:12+00:00",
+      "handover_details": {
+        "receiving_officer": "ST",
+        "dispatching_officer": "Zarka Sultana",
+        "receiving_officer_id": "AB13456X",
+        "dispatching_officer_id": "1234",
+        "receiving_organisation": "Supplier Bros & Co",
+        "receiving_officer_contact": "0123 456 789",
+        "dispatching_officer_contact": "07987654321"
+      }
+    }
+  }
+}
+```
+
+The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions. Setting the status as confirmed will also record the timestamp of confirmation.
+
+Note that the fields `handover_occurred_at` and `handover_details` are specific to Person Escort Records and are not relevant to Youth Risk Assessments:
+
+* `handover_occurred_at` - timestamp for when the handover (change of custody supplier <==> authority) took place
+* `handover_details` - optional free-form json field to record the dispatching and receiving officiers. It may be comprised of the following optional sub-fields:
+
+  * `receiving_officer` - name or initials of officer receiving the person being moved
+  * `dispatching_officer` - name or initials of officer handing over the person being moved
+  * `receiving_officer_id` - ID of officer receiving the person being moved
+  * `dispatching_officer_id` - ID of officer handing over the person being moved
+  * `receiving_organisation`- organisation receiving the person being moved - e.g. Geoamey / Serco / Police / HMPPS / MoJ
+  * `receiving_officer_contact` - phone number or contact details of officer receiving the person being moved
+  * `dispatching_officer_contact` - phone number or contact details of officer handing over the person being moved
+
+The completion status of all relevant questions being answered is calculated by the `responded` field on each response. The `responded` field is marked as true if a response has been reviewed by a user and a response value is sent back to the API. For conditional questions that are not required, an empty value needs to be sent to the API to indicate a review has been attempted to ensure that a user has viewed the question and chose not to answer it, even if no response was provided. The values to responses only need to be provided for the path of responses required, including any that are dependent on the answers to previous questions, regardless if they are optional or not.
+
+
+### Completing the Youth Risk Assessment
 
 When all responses for questions have been provided, an assessment can now be signed-off to mark completion, using the following endpoints:
 
 ```jsonc
-PATCH /person_escort_records/:recordId
 PATCH /youth_risk_assessments/:recordId
 {
   "data": {
-    "type": "assessment_type_name", # Either `person_escort_records` or `youth_risk_assessments` depending on the assessment endpoint
+    "type": "youth_risk_assessments",
     "attributes": {
       "status": "confirmed"
     }
@@ -355,6 +398,7 @@ PATCH /youth_risk_assessments/:recordId
 The intention is that when the PATCH endpoint is used to attempt to set the status to confirmed, then the Book a Secure move API will validate that all relevant questions have been answered, including any that are dependent on the answers to previous questions. Setting the status as confirmed will also record the timestamp of confirmation. 
 
 The completion status of all relevant questions being answered is calculated by the `responded` field on each response. The `responded` field is marked as true if a response has been reviewed by a user and a response value is sent back to the API. For conditional questions that are not required, an empty value needs to be sent to the API to indicate a review has been attempted to ensure that a user has viewed the question and chose not to answer it, even if no response was provided. The values to responses only need to be provided for the path of responses required, including any that are dependent on the answers to previous questions, regardless if they are optional or not. 
+
 
 ### Submitting an entire Assessment
 
