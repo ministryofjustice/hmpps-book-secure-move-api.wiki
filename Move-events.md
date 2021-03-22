@@ -204,7 +204,7 @@ Move events do not alter the child journeys associated with the move: additional
 
 Starting a move will change the move status from `booked` to `in_transit`.
 
-A move should only be started when the Escorting Escort Vehicle is loaded and ready for exit from the Designated Location.
+The event indicates the vehicle has begun to move. NB: This event occurs after the vehicle has been loaded and is ready to exit but before the vehicle has exited through the outer gate. A Move / Journey should not be started in the case where a vehicle moves to reposition itself at the pick up location.
 
 ### Attributes
 
@@ -310,7 +310,7 @@ Sets the `to_location` on the move
 
 ### Description
 
-Completing a move will change the move status to `completed`.
+Completing a move will change the move status to `completed`. NB: Suppliers must complete Moves when the person has been handed over to staff at the final move destination (drop-off) designated location
 
 Move events do not alter the child journeys associated with the move: additional API calls may be necessary to complete or cancel existing journeys.
 
