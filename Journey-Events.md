@@ -27,7 +27,7 @@ The typical order of journey events during the drop-off process at a designated 
 
 ### Description
 
-Starting a journey will change the `proposed` journey state to `in_progress`. Suppliers must start Moves and Journeys when the person requested to be moved via the Book a Secure Move service has boarded the van.
+Starting a journey will change the `proposed` journey state to `in_progress`. Indicates that the vehicle has begun to move. NB: This event occurs after the vehicle has been loaded and is ready to exit but before the vehicle has exited through the outer gate. A Move / Journey should not be started in the case where a vehicle moves to reposition itself at the pick up location.
 
 Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 
@@ -123,7 +123,7 @@ Updates the journey status to cancelled
 
 ### Description
 
-Completing a journey will change the journey state from `in_progress` to `completed`. Suppliers must complete Moves and Journeys when the person has been handed over to staff at the designated location.
+Completing a journey will change the journey state from `in_progress` to `completed`.  NB: suppliers must complete Journeys when the person has been handed over to staff at a designated location.
 
 Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 for billing.
