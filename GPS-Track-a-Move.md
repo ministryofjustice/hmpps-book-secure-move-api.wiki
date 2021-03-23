@@ -6,7 +6,14 @@ The API will use API keys, provided in the `X-API-Key` header.
 
 ## API signature / data structure
 
-### PROPOSED
+### IMPLEMENTED
+
+## Headers
+```
+  Content-Type:application/json
+  X-API-Key:zzzzzzz
+```
+
 
 ``` javascript
 POST /tracks
