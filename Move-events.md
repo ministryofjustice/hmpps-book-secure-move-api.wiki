@@ -21,8 +21,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:28 +0000",
-      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "occurred_at": "2020-12-03T10:51:28+00:00",
+      "recorded_at": "2020-12-03T10:51:28+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -68,8 +68,8 @@ Approving a move will change the move status to `requested` and update with the 
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
         "date": "2020-06-16",
@@ -116,8 +116,8 @@ Rejecting a move will change the move status to `cancelled`, the move cancellati
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "rejection_reason": "no_space_at_receiving_prison",
@@ -166,8 +166,8 @@ Move events do not alter the child journeys associated with the move: additional
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "cancellation_reason": "made_in_error",
@@ -217,8 +217,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:28 +0000",
-      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "occurred_at": "2020-12-03T10:51:28+00:00",
+      "recorded_at": "2020-12-03T10:51:28+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -267,8 +267,8 @@ Move events do not alter the child journeys associated with the move: additional
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:28 +0000",
-      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "occurred_at": "2020-12-03T10:51:28+00:00",
+      "recorded_at": "2020-12-03T10:51:28+00:00",
       "notes": "Additional information about this event",
       "details": {
         "reason": "no_space",
@@ -325,8 +325,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -374,8 +374,8 @@ Move events do not alter the child journeys associated with the move: additional
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
         "reason": "no_space",
@@ -435,8 +435,8 @@ The common `occurred_at` field is used to indicate the start of the lodging.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
         "reason": "overnight_lodging"
@@ -488,8 +488,8 @@ The common `occurred_at` field is used to indicate the end of the lodging.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -549,8 +549,8 @@ The procedure the Authority has in place to manage the detention of Prisoners wh
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "authorised_at": "2020-12-03T10:51:29+00:00",
@@ -597,8 +597,8 @@ The procedure the Authority has in place to decant detained Prisoners where pris
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
         "authorised_at": "2020-12-03T10:51:30+00:00",
@@ -646,8 +646,8 @@ Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court C
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "authorised_at": "2020-12-03T10:51:29+00:00",
@@ -698,8 +698,8 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the coll
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:30 +0000",
-      "recorded_at": "2020-12-03 10:51:30 +0000",
+      "occurred_at": "2020-12-03T10:51:30+00:00",
+      "recorded_at": "2020-12-03T10:51:30+00:00",
       "notes": "Additional information about this event",
       "details": {
         "expected_at": "2020-06-16T10:20:30+01:00"
@@ -730,7 +730,9 @@ None
 
 ### Description
 
-Supplier notifies the relevant premises of the expected time of arrival
+An Estimated Time of Arrival (ETA) **MoveNotifyPremisesOfEta** event will be provided by the supplier at the start of a journey. 
+
+A new **MoveNotifyPremisesOfEta** event will be sent by the supplier if the ETA changes by more than (+/-) 5 minutes.
 
 The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
 
@@ -747,11 +749,11 @@ Use `expected_at` to indicate when the vehicle is expected to arrive at the arri
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:28 +0000",
-      "recorded_at": "2020-12-03 10:51:28 +0000",
-      "notes": "Additional information about this event",
+      "occurred_at": "2020-12-03T10:51:28+00:00",
+      "recorded_at": "2020-12-03T10:51:28+00:00",
+      "notes": "Expecting some traffic on M6",
       "details": {
-        "expected_at": "2020-06-16T10:20:30+01:00"
+        "expected_at": "2020-12-03T12:20:30+00:00"
       },
       "event_type": "MoveNotifyPremisesOfEta"
     },
@@ -779,7 +781,9 @@ None
 
 ### Description
 
-Supplier notified the relevant premises 30 mins before arrival time
+If a journey is expected to take 30 minutes or more at any point whilst still in transit, at the 30 minutes to arrival mark a "30 minutes to arrival" **MoveNotifyPremisesOfArrivalIn30Mins** event will need to be sent by the supplier to the Book a Secure Move API.
+
+Where there are delays _en route_ the supplier will send a new 30 minutes to arrival event when they reach the latest 30 minutes to arrival mark.
 
 The common `occurred_at` field should be used to indicate when the notification was sent to the supplier.
 
@@ -794,8 +798,8 @@ Common attributes, only
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -840,8 +844,8 @@ The common `occurred_at` field is used to indicate when the custody handover occ
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "vehicle_type": "pro_cab"
@@ -886,8 +890,8 @@ Common attributes, only.
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:28 +0000",
-      "recorded_at": "2020-12-03 10:51:28 +0000",
+      "occurred_at": "2020-12-03T10:51:28+00:00",
+      "recorded_at": "2020-12-03T10:51:28+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -933,8 +937,8 @@ Use the `previous_move` relationship to tie this event and its move to the move 
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
       },
@@ -990,8 +994,8 @@ Indicates the time a person was booked into the receiving prison from a court: i
   "data": {
     "type": "events",
     "attributes": {
-      "occurred_at": "2020-12-03 10:51:29 +0000",
-      "recorded_at": "2020-12-03 10:51:29 +0000",
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
         "supplier_personnel_number": "dd8b1f8a-45dd-4bdc-8a5c-2a124b676b8c"
