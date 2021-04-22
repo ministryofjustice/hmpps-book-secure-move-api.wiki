@@ -957,8 +957,8 @@ Use the `occurred_at` common attribute to indicate the date and time when the tr
 
 * `advised_at` - presence, iso8601 datetime
 * `advised_by` - presence
-* `treated_at` - presence, iso8601 datetime
-* `treated_by` - presence
+* `treated_at` - optional (provide if treated), iso8601 datetime
+* `treated_by` - optional (provide if treated)
 * `location` - presence
 * `supplier_personnel_number` - presence
 * `vehicle_reg` - optional (provide if administered in vehicle)
