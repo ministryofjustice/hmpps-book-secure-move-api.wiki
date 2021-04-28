@@ -554,7 +554,7 @@ Indicates that a court hearing took place.
 * `court_listing_at` - When was the court listing at?
 * `started_at` - When did the court hearing start?
 * `ended_at` - When did the court hearing end?
-* `agreed_at` - When was the agreed?
+* `agreed_at` - Designated Ready and Available for Court Time (DRACT)
 * `court_outcome` - What was the outcome of the court hearing?
 * `location` - The location of the court hearing
 
@@ -606,7 +606,7 @@ Indicates that a court hearing took place.
 * `court_listing_at` - presence, iso8601 datetime
 * `started_at` - presence, iso8601 datetime
 * `ended_at` - presence, iso8601 datetime
-* `agreed_at` - presence, iso8601 datetime
+* `agreed_at` - optional, iso8601 datetime
 * `court_outcome` - presence
 * `location` - presence, must exist in PECs database
 
