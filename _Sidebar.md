@@ -5,7 +5,9 @@
 * [Walkthroughs](API-Walkthroughs)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
     * [Single Journey Move](Single-journey-move)
-    * [Redirection before move commences, journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
+    * Redirection before move commences
+        * [Journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
+        * [Journey created before redirection](Redirection-before-move-commences-rejecting-initial-journey)
 * [Assessments](Assessments)
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
