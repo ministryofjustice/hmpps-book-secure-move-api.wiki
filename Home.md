@@ -8,6 +8,13 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls) - management of Journeys
+    * [Single journey move](Single-journey-move)
+    * Redirection before move commences
+        * [Journey created before redirection](Redirection-before-move-commences,-journey-created-before-redirection)
+        * [Journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
+    * Redirection after move commences
+        * [Redirection when the supplier is not at fault](Redirection-after-move-commences,-supplier-not-at-fault)
+        * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
 * [Assessments](Assessments) - details on supported Framework Assessments
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
