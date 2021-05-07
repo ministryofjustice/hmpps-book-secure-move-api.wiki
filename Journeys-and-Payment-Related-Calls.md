@@ -4,6 +4,19 @@ Here are a set of scenarios related to how to update the API when things happen 
 
 In particular, please note the `"billable"` attribute on each request.
 
+* [Single journey move](Single-journey-move)
+* Redirection before move commences
+    * [Journey created before redirection](Redirection-before-move-commences,-journey-created-before-redirection)
+    * [Journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
+* Redirection after move commences
+    * [Redirection when the supplier is not at fault](Redirection-after-move-commences,-supplier-not-at-fault)
+    * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
+
+----
+
+__NB: the documentation below is currently being reviewed; please refer to the documentation above for the latest updates__
+
+
 ## Redirecting a journey to a new location due to a supplier fault (not billable)
 
 *GIVEN a move requested with the Book a secure move service to transfer a person from Location A to Location B requires multiple journeys to undertake,*  
