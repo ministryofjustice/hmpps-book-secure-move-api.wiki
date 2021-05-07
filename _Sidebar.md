@@ -5,7 +5,7 @@
 * [Walkthroughs](API-Walkthroughs)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
     * [Single Journey Move](Single-journey-move)
-    * Redirection before move commences
+    * Redirection _before_ move commences
         * [Journey created before redirection](Redirection-before-move-commences,-journey-created-before-redirection)
         * [Journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
 * [Assessments](Assessments)
