@@ -4,7 +4,7 @@
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
-    * [Single Journey Move] (Single-journey-move)
+    * [Single Journey Move](Single-journey-move)
 * [Assessments](Assessments)
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
