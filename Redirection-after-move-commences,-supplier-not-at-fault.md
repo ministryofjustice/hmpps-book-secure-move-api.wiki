@@ -1,6 +1,6 @@
 ## Move composed of a redirection plus a cancelled billable journey and a completed billable journey
 
-Where redirection events occur under no fault of the supplier, suppliers are entitled payment for the initial journey commenced (`A` to `B`) before the redirection event and payment for the actual journey completed (`A` to `C`). Where suppliers are not at fault for a redirection they must mark the initial journey (A to B) as billable for the system to recognise payment is required for the journey.
+Where redirection events occur under no fault of the supplier, suppliers are entitled payment for the initial journey commenced (`A` to `B`) before the redirection event and payment for the actual journey completed (`A` to `C`). The initial journey (`A` to `B`) should be marked as billable (when suppliers are not at fault) for the system to recognise payment is required for the journey.
 
 * Move from `A` to `B`, redirected to `C` after the move starts where the supplier is not at fault
 * Journey from `A` to `B` (`billable`, `proposed -> in_transit -> cancelled`), created _before_ the move was redirected
