@@ -4,7 +4,7 @@
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
-    * [Single Journey Move](Single-journey-move)
+    * [Single journey move](Single-journey-move)
     * Redirection before move commences
         * [Journey created before redirection](Redirection-before-move-commences,-journey-created-before-redirection)
         * [Journey created after redirection](Redirection-before-move-commences,-journey-created-after-redirection)
