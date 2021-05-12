@@ -932,13 +932,41 @@ None
 As a receiving supplier receiving a handover of custody of a person during a move from another supplier, this event captures the moment the
 receiving supplier received custody of the person being handed over.
 
-Use the `previous_move` relationship to tie this event and its move to the move record attached to the previous supplier.
+Use either the `previous_move_reference` attribute or the `previous_move` relationship to tie this event and its move to the move record attached to the previous supplier.
 
 ### Attributes
 
-- `previous_move`
+- `previous_move_reference` (attribute - move reference), or
+- `previous_move` (relationship - move id)
 
-### Request Example
+### Request Example using `previous_move_reference`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "previous_move_reference":"NKP2395A"
+      },
+      "event_type": "MoveCrossSupplierPickUp"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "30256e9a-b81d-4c78-b939-f0f0437ebff7"
+        }
+      }
+    }
+  }
+}
+```
+
+### Request Example using `previous_move` relationship
 
 ```json
 {
@@ -969,10 +997,12 @@ Use the `previous_move` relationship to tie this event and its move to the move 
   }
 }
 ```
-
 ### Validations
 
-- `previous_move` - presence, must exist in PECs database
+- `previous_move_reference` - optional, move reference, must exist in PECs database
+- `previous_move` - optional, move id, must exist in PECs database
+
+NB: either `previous_move_reference` or `previous_move` should be specified, but not both.
 
 ### Triggers
 
