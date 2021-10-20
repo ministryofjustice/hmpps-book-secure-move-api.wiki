@@ -48,6 +48,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyStart"
     },
@@ -69,7 +70,7 @@ Common validations, only
 
 ### Triggers
 
-Updates the journey state to `in_progress`
+Updates the journey state to `in_progress` and updates the vehicle registration on the Journey if `vehicle_reg` is supplied
 
 ## JourneyCancel
 
@@ -146,6 +147,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyComplete"
     },
@@ -167,7 +169,7 @@ Common validations, only
 
 ### Triggers
 
-Updates the journey status to `completed`
+Updates the journey status to `completed` and updates the vehicle registration of the Journey if `vehicle_reg` is supplied
 
 ## ~JourneyLockout~ DEPRECATED
 
@@ -345,6 +347,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyPersonLeaveVehicle"
     },
@@ -391,6 +394,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyReadyToExit"
     },
@@ -491,6 +495,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:32+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyExitThroughOuterGate"
     },
@@ -543,6 +548,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyArriveAtOuterGate"
     },
@@ -650,6 +656,7 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
+        "vehicle_reg": "AB12 CDE"
       },
       "event_type": "JourneyAdmitToReception"
     },
