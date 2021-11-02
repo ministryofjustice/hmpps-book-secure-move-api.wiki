@@ -390,7 +390,7 @@ Move events do not alter the child journeys associated with the move: additional
 
 ### Attributes
 
-- `from_location` - The location that the vehicle was locked out from.
+- `from_location` - The location that the vehicle was locked out from. (Note: This is not the same as the move's from_location.)
 - `reason` - The reason for the lockout.
 - `authorised_by` - The authoriser of the creation of this lockout event.
 - `authorised_at` - The date time of the the authoriser authorised the lockout event.
