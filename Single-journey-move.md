@@ -5,7 +5,7 @@
 
 1. Create a billable journey for the move (in a proposed state)
 
-    ```HTTP
+    ```sh
     curl --request POST \
       --url /api/moves/{MOVE_ID}/journeys \
       --header 'Authorization: Bearer {OAUTH_TOKEN}' \
@@ -17,6 +17,7 @@
         "attributes":{
           "timestamp":"2021-05-07T11:08:39.276Z",
           "billable":true,
+          "date": "2021-05-07",
           "vehicle":{
             "id":"12345678ABC",
             "registration":"AB12 CDE"
@@ -42,7 +43,7 @@
 
 2. Start the journey, changing its state from `proposed` to `in_progress`
 
-    ```HTTP
+    ```sh
     curl --request POST \
       --url /api/events \
       --header 'Authorization: Bearer {OAUTH_TOKEN}' \
@@ -74,7 +75,7 @@
 
 3. Complete the journey, changing its state from `in_progress` to `completed`
 
-    ```HTTP
+    ```sh
     curl --request POST \
       --url /api/events \
       --header 'Authorization: Bearer {OAUTH_TOKEN}' \
