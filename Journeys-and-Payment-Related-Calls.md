@@ -34,6 +34,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -104,6 +105,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": false,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "987654321DEF",
           "registration": "FG34 HIJ"
@@ -169,6 +171,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -226,6 +229,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -305,6 +309,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -385,6 +390,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -466,6 +472,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -565,6 +572,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -644,6 +652,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -758,6 +767,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -837,6 +847,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": true,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -915,6 +926,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": false,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
@@ -993,6 +1005,7 @@ Journeys should be created via the create journeys endpoint. Journey events can 
       "attributes": {
         "timestamp": "2020-04-21T13:20:50.52Z",
         "billable": false,
+        "date": "2020-04-21",
         "vehicle": {
           "id": "12345678ABC",
           "registration": "AB12 CDE"
