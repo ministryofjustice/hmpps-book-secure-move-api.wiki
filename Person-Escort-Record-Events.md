@@ -1,6 +1,66 @@
 # Person Escort Record Events
 
-This page documents Person Escort Record Events that can happen in the Book A Secure Move API
+This page documents Person Escort Record Events that can happen in the Book a secure move API.
+
+## PerConcealed
+
+### Description
+
+Records a change to the PER related to concealed items on the person after the move has started.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the concealed items change
+* `police_personnel_number` - Indicates the police personnel around during the concealed items change
+* `vehicle_reg` - The vehicle registration if the concealed items change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerConcealed"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
 
 ## PerConfirmation (soon to be deprecated)
 
@@ -110,10 +170,10 @@ None
 
 ### Description
 
-Excessive delay caused by party other than Supplier. Can have one of two subtypes which indicate the 
- of the delay. 
+Excessive delay caused by party other than Supplier. Can have one of two subtypes which indicate the
+of the delay.
 
- Use `occurred_at` to indicate when the delay started and `ended_at` to indicated when the delay finished.
+Use `occurred_at` to indicate when the delay started and `ended_at` to indicated when the delay finished.
 
 ### Attributes
 
@@ -536,6 +596,66 @@ Supplier to record any other reportable events that may occur at Court that may 
 
 * `supplier_personnel_number` - presence
 * `location` - presence
+
+### Triggers
+
+None
+
+## PerEscape
+
+### Description
+
+Records a change to the PER related to an escape risk after the move has started.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the escape risk change
+* `police_personnel_number` - Indicates the police personnel around during the escape risk change
+* `vehicle_reg` - The vehicle registration if the escape risk change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerEscape"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
 
 ### Triggers
 
@@ -967,6 +1087,126 @@ Use the `occurred_at` common attribute to indicate the date and time when the tr
 
 None
 
+## PerMedicalDrugsAlcohol
+
+### Description
+
+Record of drugs or alcohol related change to the PER while a move is being carried out.
+
+### Attributes
+
+* `location` - Location the treatment was provided
+* `supplier_personnel_number` - Indicates the supplier personnel around during medical event
+* `police_personnel_number` - Indicates the police personnel around during medical event
+* `vehicle_reg` - The vehicle registration if the medical treatment was supplied in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerMedicalDrugsAlcohol"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
+## PerMedicalMentalHealth
+
+### Description
+
+Record of mental health related change to the PER while a move is being carried out.
+
+### Attributes
+
+* `location` - Location the treatment was provided
+* `supplier_personnel_number` - Indicates the supplier personnel around during medical event
+* `police_personnel_number` - Indicates the police personnel around during medical event
+* `vehicle_reg` - The vehicle registration if the medical treatment was supplied in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerMentalHealth"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
 ## PerPrisonerWelfare
 
 ### Description
@@ -1029,6 +1269,246 @@ Record a welfare event for the current Person Escort Record.
 * `supplier_personnel_number` - presence
 * `vehicle_reg` - optional (provide if given in vehicle)
 * `location` - presence
+
+### Triggers
+
+None
+
+## PerPropertyChange
+
+### Description
+
+Record of a property change that happens while the move is being carried out.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the property change
+* `police_personnel_number` - Indicates the police personnel around during the property change
+* `vehicle_reg` - The vehicle registration if the property change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerPropertyChange"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
+## PerSelfHarm
+
+### Description
+
+Records a change to the PER related to self harm risk after the move has started.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
+* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
+* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerSelfHarm"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
+## PerViolentDangerous
+
+### Description
+
+Records a change to the PER related to violent or dangerous risk after the move has started.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the violent or dangerous risk change
+* `police_personnel_number` - Indicates the police personnel around during the violent or dangerous risk change
+* `vehicle_reg` - The vehicle registration if the violent or dangerous risk change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerViolentDangerous"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
+## PerWeapons
+
+### Description
+
+Records a change to the PER related to weapons risk after the move has started.
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the weapons risk change
+* `police_personnel_number` - Indicates the police personnel around during the weapons risk change
+* `vehicle_reg` - The vehicle registration if the weapons risk change happened in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerWeapons"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
 
 ### Triggers
 
