@@ -296,3 +296,41 @@ Example:
 }
 ```
 
+### Create Event
+
+If an event is created on a move or a person escort record by a non-supplier user (for example, police users while someone is held in police custody), this will be sent to suppliers using the `create_event` event type. Relationships to the associated move, person escort record and event will be included.
+
+Example:
+
+```jsonc
+{
+  "data": {
+    "id": "ffffd468-6020-42f9-8fc8-84164f169ceb",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "create_event",
+      "timestamp": "2020-06-18T12:32:37+01:00"
+    },
+    "relationships": {
+      "person_escort_record": {
+        "data": {
+          "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
+          "type": "person_escort_records"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/person_escort_records/fe49dd5e-d783-476e-9e67-51cdb630e948"
+        }
+      },
+      "move": {
+        "data": {
+          "id": "6a4a1e56-9f9b-403b-a12e-76715492fcb3",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://localhost:3000/api/v1/moves/6a4a1e56-9f9b-403b-a12e-76715492fcb3"
+        }
+      }
+    }
+  }
+}
+```
