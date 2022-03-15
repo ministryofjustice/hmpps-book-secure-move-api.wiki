@@ -11,6 +11,8 @@ For these kinds of moves, the move should be booked from _A_ to _B_ and **not re
 
 When journeys are created, they can be associated with a date, which falls back to the move date if not specified. This should be recorded accurately as early as possibly known (the date can be amended at any point) which helps to ensure the move appears in the right place for users of Book a secure move.
 
+Examples of creating journeys with dates are [included in the walkthroughs](API-Walkthroughs).
+
 ## Lodging events
 
 When a move of this type occurs, the event should be recorded as early as possible so that the move state is updated in the Book a secure move frontend and users are aware of the lodging. See the documentation for the individual events for more information.
