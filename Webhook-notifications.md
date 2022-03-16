@@ -312,6 +312,12 @@ Example:
       "timestamp": "2020-06-18T12:32:37+01:00"
     },
     "relationships": {
+      "event": {
+        "data": {
+          "id": "946405b0-c97a-466e-9294-5e1490f2a5dd",
+          "type": "events"
+        }
+      },
       "person_escort_record": {
         "data": {
           "id": "fe49dd5e-d783-476e-9e67-51cdb630e948",
