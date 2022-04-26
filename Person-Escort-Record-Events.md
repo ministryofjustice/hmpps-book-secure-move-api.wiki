@@ -1147,6 +1147,66 @@ Record of drugs or alcohol related change to the PER while a move is being carri
 
 None
 
+## PerMedicalMedication
+
+### Description
+
+Record of medication related change to the PER while a move is being carried out.
+
+### Attributes
+
+* `location` - Location the treatment was provided
+* `supplier_personnel_number` - Indicates the supplier personnel around during medical event
+* `police_personnel_number` - Indicates the police personnel around during medical event
+* `vehicle_reg` - The vehicle registration if the medical treatment was supplied in a vehicle
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
+      },
+      "event_type": "PerMedicalMedication"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
+
+### Triggers
+
+None
+
 ## PerMedicalMentalHealth
 
 ### Description
