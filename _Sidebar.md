@@ -3,6 +3,7 @@
 * [Asked Questions](Asked-Questions)
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs)
+* [Deployment](Deployment)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
     * [Single journey move](Single-journey-move)
     * Redirection before move commences
