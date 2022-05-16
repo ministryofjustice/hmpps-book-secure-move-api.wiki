@@ -112,6 +112,9 @@ h2.save
 Finally, a move can be completed.
 
 ```rb
+j1.update!(state: :completed)
+j2.update!(state: :completed)
+
 move.complete
 move.save
 GenericEvent::MoveComplete.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now)
