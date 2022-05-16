@@ -28,3 +28,91 @@ The presence of a `MoveLockout` or `MoveLodgingStart` event on a move, will mean
 While a person is held in police custody, certain events can happen which the suppliers will want to be notified of. To support this functionality, the [existing webhook mechanism will be used](Webhook-notifications) with a [Create event](Webhook-notifications#create-event) notification.
 
 These will only be sent for events created on a move or a PER by a non-supplier user, so suppliers won't receive notifications for events they have created.
+
+# Manual testing
+
+Lockouts can only occur when a supplier sends us a lockout event, which can make testing locally difficult. Here are some small bits of code you can run in a Rails console to set up a lockout move. **This isn't entirely realistic as it skips a few unnecessary steps, but it's enough for testing.**
+
+```rb
+move = Move.find(...)
+```
+
+In this example we'll use consistent locations, but this isn't strictly necessary.
+
+```rb
+l1 = Location.find_by(title: 'Haywards Heath County Court')
+l2 = Location.find_by(title: 'Tonbridge Custody Suite')
+l3 = Location.find_by(title: 'MAIDSTONE (HMP)')
+
+move.update!(from_location: l1, to_location: l3, move_type: :prison_remand)
+```
+
+Once the PER is complete, the supplier usually creates the journeys and starts the move.
+
+```rb
+j1 = move.journeys.create!(from_location: l1, to_location: l3, client_timestamp: Time.zone.now, supplier: move.supplier, date: move.date)
+GenericEvent::JourneyCreate.create!(eventable: j1, occurred_at: Time.zone.now, recorded_at: Time.zone.now, supplier_id: move.supplier.id)
+```
+
+```rb
+move.accept
+move.start
+move.save
+GenericEvent::MoveStart.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now)
+```
+
+The handover for the first journey can then be recorded. You can use the code below to fix the location of the event if necessary.
+
+```rb
+h1 = GenericEvent::PerHandover.find_by(eventable: PersonEscortRecord.find_by(move: move))
+h1.details["location_id"] = l1.id
+h1.save
+```
+
+Then a lockout occurs.
+
+```rb
+GenericEvent::MoveLockout.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now, details: { from_location_id: l3.id })
+move.update!(is_lockout: true)
+```
+
+At this point, the journeys will be updated to reflect the new situation.
+
+```rb
+j1.update!(state: :cancelled)
+GenericEvent::JourneyCancel.create(eventable: j1, occurred_at: Time.zone.now, recorded_at: Time.zone.now)
+
+j2 = move.journeys.create!(from_location: l1, to_location: l2, client_timestamp: Time.zone.now, supplier: move.supplier, date: move.date)
+GenericEvent::JourneyCreate.create!(eventable: j2, occurred_at: Time.zone.now, recorded_at: Time.zone.now, supplier_id: move.supplier.id)
+
+j3 = move.journeys.create!(from_location: l2, to_location: l3, client_timestamp: Time.zone.now, supplier: move.supplier, date: move.date + 1.day)
+GenericEvent::JourneyCreate.create!(eventable: j3, occurred_at: Time.zone.now, recorded_at: Time.zone.now, supplier_id: move.supplier.id)
+```
+
+When the lodging starts, the police user can begin to add lockout events.
+
+```rb
+GenericEvent::MoveLodgingStart.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now, details: { location_id: l2.id, reason: 'lockout' })
+```
+
+When the lodging ends, the police users can no longer add lockout events and effectively the move is back with the supplier.
+
+```rb
+GenericEvent::MoveLodgingEnd.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now, details: { location_id: l2.id })
+```
+
+The handover for the seconds journey can then be recorded. You can use the code below to fix the location of the event if necessary.
+
+```rb
+h2 = GenericEvent::PerHandover.find_by(eventable: PersonEscortRecord.find_by(move: move))
+h2.details["location_id"] = l2.id
+h2.save
+```
+
+Finally, a move can be completed.
+
+```rb
+move.complete
+move.save
+GenericEvent::MoveComplete.create!(eventable: move, occurred_at: Time.zone.now, recorded_at: Time.zone.now)
+```
