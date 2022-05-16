@@ -112,8 +112,8 @@ h2.save
 Finally, a move can be completed.
 
 ```rb
-j1.update!(state: :completed)
 j2.update!(state: :completed)
+j3.update!(state: :completed)
 
 move.complete
 move.save
