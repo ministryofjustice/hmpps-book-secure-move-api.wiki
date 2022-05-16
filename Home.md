@@ -7,6 +7,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [Asked Questions](Asked-Questions)
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
+* [Deployment](Deployment)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls) - management of Journeys
     * [Single journey move](Single-journey-move)
     * Redirection before move commences
