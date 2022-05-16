@@ -24,6 +24,6 @@ git push --set-upstream origin changelog-$NEXT_VERSION
 # Check CircleCI to make sure the deployments are running, when they are, monitor the pods with 
 watch kubectl -n hmpps-book-secure-move-api-uat get pods
 
-# # # When the new pods are running nicely (no reboot loops after a few mins), click "Approve Prod" in CircleCI and monitor the pods with
+# When the new pods are running nicely (no reboot loops after a few mins), click "Approve Prod" in CircleCI and monitor the pods with
 watch kubectl -n hmpps-book-secure-move-api-production get pods
 ```
