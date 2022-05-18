@@ -4,6 +4,7 @@
 * [Webhook notifications](Webhook-notifications)
 * [Walkthroughs](API-Walkthroughs)
 * [Deployment](Deployment)
+* [Useful Queries](Useful-Queries)
 * [Journeys and Payment Related Calls](Journeys-and-Payment-Related-Calls)
     * [Single journey move](Single-journey-move)
     * Redirection before move commences
