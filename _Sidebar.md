@@ -1,7 +1,7 @@
 * [API Guide](API-Guide)
 * [Version 2](Version-2)
 * [Asked Questions](Asked-Questions)
-* [Webhook & Email notifications](Notifications)
+* [Webhook & Email notifications](Webhook-and-Email-Notifications)
 * [Walkthroughs](API-Walkthroughs)
 * [Deployment](Deployment)
 * [Useful Queries](Useful-Queries)
