@@ -18,6 +18,8 @@ If your server supports [HTTP Basic Authorization](https://tools.ietf.org/html/r
 
 Once the Book a Secure Move team have actioned the request, notifications of moves events will be immediately sent to the specified `callback_url`.
 
+**There is also the ability to send emails as well as webook notifications. Each supplier has two entries in the `subscriptions` table, one for webhooks and one for email notifications, you can enable and disable these by changing the `enabled` flag to true or false depending on the suppliers needs.**
+
 ## 3. Receiving notifications
 
 The supplier should ensure that the designated endpoint is available to receive notifications at all times. If for any reason the endpoint is offline when a notification is attempted, the system will retry the notification later with an increasing random exponential delay. The system will continue to retry the notification up to 25 times. On the first day the notification will be attempted approximately 14 times (see [this table](https://github.com/mperham/sidekiq/wiki/Error-Handling#automatic-job-retry) for the approximate schedule). Once 25 failed delivery attempts are reached the notification record will be failed and will not be attempted again.
