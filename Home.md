@@ -5,7 +5,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
 * [API Guide](API-Guide)  - the starting point for information on how to use the Book a Secure Move API
 * [Version 2](Version-2) - the changes to the API as part of V2
 * [Asked Questions](Asked-Questions)
-* [Webhook & Email notifications](Webhook-notifications)
+* [Webhook & Email notifications](Webhook-&-Email-notifications)
 * [Walkthroughs](API-Walkthroughs) - guidance on specific API use cases
 * [Deployment](Deployment)
 * [Useful Queries](Useful-Queries)
