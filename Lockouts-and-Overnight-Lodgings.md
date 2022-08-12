@@ -25,7 +25,7 @@ The presence of a `MoveLockout` or `MoveLodgingStart` event on a move, will mean
 
 ## Event notifications
 
-While a person is held in police custody, certain events can happen which the suppliers will want to be notified of. To support this functionality, the [existing webhook mechanism will be used](Webhook-notifications) with a [Create event](Webhook-notifications#create-event) notification.
+While a person is held in police custody, certain events can happen which the suppliers will want to be notified of. To support this functionality, the [existing webhook mechanism will be used](Webhook-and-Email-Notifications) with a [Create event](Webhook-and-Email-Notifications#create-event) notification.
 
 These will only be sent for events created on a move or a PER by a non-supplier user, so suppliers won't receive notifications for events they have created.
 
