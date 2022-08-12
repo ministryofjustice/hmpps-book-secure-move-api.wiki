@@ -43,6 +43,38 @@
     }'
     ```
 
+1. Start journey 1 (A to B)
+
+    ```sh
+    curl --request POST \
+      --url /api/events \
+      --header 'Authorization: Bearer {OAUTH_TOKEN}' \
+      --header 'Content-Type: application/json' \
+      --header 'Idempotency-Key: {RANDOM_UUID}' \
+      --data '{
+      "data":{
+        "type":"events",
+        "attributes":{
+          "occurred_at":"2022-08-12T08:03:44.088Z",
+          "recorded_at":"2022-08-12T08:03:44.088Z",
+          "notes":"example note: lorem ipsum dolor sit amet",
+          "details":{
+        
+          },
+          "event_type":"JourneyStart"
+        },
+        "relationships":{
+          "eventable":{
+            "data":{
+              "type":"journeys",
+              "id":"{JOURNEY_1_ID}"
+            }
+          }
+        }
+      }
+    }'
+    ```
+
 1. Create a MoveLockout event
 
     ```sh
