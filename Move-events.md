@@ -21,6 +21,7 @@ A move may also have other events to indicate estimated arrival times, redirects
 * [MoveOperationSafeguard](#moveoperationsafeguard) - records a safeguard operation
 * [MoveOperationTornado](#moveoperationtornado) - records a tornado operation
 * [MoveOperationHmcts](#moveoperationhmcts) - records a HMCTS operation
+* [MoveOvernightLodge](#moveovernightlodge) - notifies that an overnight lodge is planned for the move
 * [MoveNotifyPremisesOfExpectedCollectionTime](#movenotifypremisesofexpectedcollectiontime)
 * [MoveNotifyPremisesOfDropOffEta](#movenotifypremisesofdropoffeta) - notifies drop-off location of ETA
 * [MoveNotifyPremisesOfPickupEta](#movenotifypremisesofpickupeta) - notifies pickup location of ETA
@@ -689,6 +690,59 @@ Formal arrangement for the utilisation of HMCTS Courthouse cells ("HMCTS Court C
         "data": {
           "type": "moves",
           "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+- `authorised_at` - optional, iso8601 date time
+- `authorised_by` - presence, one of PMU, CDM, Other
+
+### Triggers
+
+None
+
+## MoveOvernightLodge
+
+### Description
+
+Indicates that an overnight lodging is planned to take place during the move.
+
+### Attributes
+
+- `date` - The date that the lodging will take place
+- `location` - The location that the lodging will take place at
+
+### Request Example
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:29+00:00",
+      "recorded_at": "2020-12-03T10:51:29+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "date": "2020-12-03"
+      },
+      "event_type": "MoveOvernightLodge"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "moves",
+          "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "deb9ae4c-39f4-40ab-a1a7-2a88bd7fbad4",
+          "type": "locations"
         }
       }
     }
