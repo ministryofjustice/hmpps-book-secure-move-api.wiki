@@ -21,7 +21,7 @@ A move may also have other events to indicate estimated arrival times, redirects
 * [MoveOperationSafeguard](#moveoperationsafeguard) - records a safeguard operation
 * [MoveOperationTornado](#moveoperationtornado) - records a tornado operation
 * [MoveOperationHmcts](#moveoperationhmcts) - records a HMCTS operation
-* [MoveOvernightLodge](#moveovernightlodge) - notifies that an overnight lodge is planned for the move
+* [MoveOvernightLodge](#moveovernightlodge) - indicates that an overnight lodge is planned for the move
 * [MoveNotifyPremisesOfExpectedCollectionTime](#movenotifypremisesofexpectedcollectiontime)
 * [MoveNotifyPremisesOfDropOffEta](#movenotifypremisesofdropoffeta) - notifies drop-off location of ETA
 * [MoveNotifyPremisesOfPickupEta](#movenotifypremisesofpickupeta) - notifies pickup location of ETA
