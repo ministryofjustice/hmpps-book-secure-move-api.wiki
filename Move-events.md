@@ -714,7 +714,8 @@ Indicates that an overnight lodging is planned to take place during the move.
 
 ### Attributes
 
-- `date` - The date that the lodging will take place
+- `start_date` - The date that the lodging will start
+- `end_date` - The date that the lodging will end
 - `location` - The location that the lodging will take place at
 
 ### Request Example
@@ -728,7 +729,8 @@ Indicates that an overnight lodging is planned to take place during the move.
       "recorded_at": "2020-12-03T10:51:29+00:00",
       "notes": "Additional information about this event",
       "details": {
-        "date": "2020-12-03"
+        "start_date": "2020-12-03",
+        "end_date": "2020-12-05"
       },
       "event_type": "MoveOvernightLodge"
     },
