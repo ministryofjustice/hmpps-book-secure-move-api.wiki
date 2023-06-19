@@ -24,5 +24,6 @@ The walkthroughs below describe typical API requests and responses as used by th
 | 17.1 | [Police to Hospital](API-Walkthroughs-17.1-Police-to-Hospital-move-with-PNC) | Police | Hospital | `hospital` | `PNC` | PECS Police user |
 | 17.2 | [Police to Hospital](API-Walkthroughs-17.2-Police-to-Hospital-move-without-PNC) | Police | Hospital | `hospital` | _none_ | PECS Police user |
 | 18.1 | [Prison to Hospital](API-Walkthroughs-18.1-Prison-to-Hospital-move-with-PN) | Prison | Hospital | `hospital` | `PN` | PECS Prison user |
+| 18.2 | [Prison to Approved Premises](API-Walkthroughs-18.2-Prison-to-AP-move-with-PN) | Prison | Approved Premises | `approved_premises` | `PN` | PECS Prison user |
 | 19.1 | [STC to Hospital](API-Walkthroughs-19.1-STC-to-Hospital-move-with-PNC) | STC | Hospital | `hospital` | `PNC` | PECS STC user |
 
