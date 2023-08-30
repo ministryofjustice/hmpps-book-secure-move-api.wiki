@@ -14,7 +14,7 @@
     * Redirection after move commences
         * [Redirection when the supplier is not at fault](Redirection-after-move-commences,-supplier-not-at-fault)
         * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
-* [Lockouts and Overnight Lodgings](Lockouts-and-Overnight-Lodgings)
+* [Lockouts and Temporary Lodgings](Lockouts-and-Temporary-Lodgings)
     * [Creating a move lockout](Creating-a-move-lockout)
 * [Assessments](Assessments)
     * [Person Escort Record](Person-Escort-Record)
