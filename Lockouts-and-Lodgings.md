@@ -1,7 +1,8 @@
 Most moves occur over a single day, but occasionally there will be a move which takes multiple days. There are usually two reasons for this:
 
 - A **lockout** occurs when a person is held in police custody overnight due to unforeseen circumstances (such as delays in court or to the journey) which means they will not arrive at their planned destination in time to be received that day.
-- An **temporary lodge** is when a person is temporarily held overnight in a prison on the way to their ultimate destination. These temporary lodges may be planned (for example if the move is over a long distance which cannot be completed in one day) or unplanned (for example if there is a temporary lack of space at their destination prison).
+- A **temporary lodge** is when a person is temporarily held overnight in a prison on the way to their ultimate destination. These temporary lodges are usually unplanned, for example if there is a temporary lack of space at their destination prison.
+- An **overnight lodge** is a lodge that is planned to split up a move before it starts, for example if the move is over a long distance which cannot be completed in one day.
 
 For these kinds of moves, the [existing walkthroughs should be followed](API-Walkthroughs), but with a few important differences. In any descriptions below, we can assume _A_ refers to the original location, _B_ refers to the final destination and _C_ refers to where the person will be held overnight.
 
