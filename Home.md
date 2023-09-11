@@ -19,6 +19,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
         * [Redirection when the supplier is not at fault](Redirection-after-move-commences,-supplier-not-at-fault)
         * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
 * [Lockouts and Lodgings](Lockouts-and-Lodgings)
+    * [Creating a move lockout](Creating-a-move-lockout)
 * [Assessments](Assessments) - details on supported Framework Assessments
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
