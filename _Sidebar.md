@@ -16,7 +16,6 @@
         * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
 * [Lockouts and Lodgings](Lockouts-and-Lodgings)
     * [Creating a move lockout](Creating-a-move-lockout)
-* [Overnight Lodgings](Overnight-Lodgings)
 * [Assessments](Assessments)
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
