@@ -20,6 +20,7 @@ Welcome to the hmpps-book-secure-move-api wiki!
         * [Redirection when the supplier is at fault](Redirection-after-move-commences,-supplier-at-fault)
 * [Lockouts and Lodgings](Lockouts-and-Lodgings)
     * [Creating a move lockout](Creating-a-move-lockout)
+    * [Lodging Notifications](Lodging-Notifications)
 * [Assessments](Assessments) - details on supported Framework Assessments
     * [Person Escort Record](Person-Escort-Record)
     * [Youth Risk Assessment](Youth-Risk-Assessment)
@@ -28,4 +29,5 @@ Welcome to the hmpps-book-secure-move-api wiki!
     * [Journey Events](Journey-Events)
     * [Person Escort Record Events](Person-Escort-Record-Events)
     * [Incident Events](Incident-Events)
+    * [Lodging Events](Lodging-Events)
 * [GPS Track a move](GPS-Track-a-Move)
