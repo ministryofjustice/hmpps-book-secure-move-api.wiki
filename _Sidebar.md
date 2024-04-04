@@ -24,4 +24,5 @@
     * [Journey Events](Journey-Events)
     * [Person Escort Record Events](Person-Escort-Record-Events)
     * [Incident Events](Incident-Events)
+    * [Lodging Events](Lodging-Events)
 * [GPS Track a move](GPS-Track-a-Move)
