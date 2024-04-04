@@ -1,3 +1,4 @@
+This page documents lodging events in the Book A Secure Move API
 
 ## LodgingCreate
 
@@ -13,42 +14,13 @@ Indicates that an overnight lodging is planned to take place during a move.
 
 ### Request Example
 
-```json
-{
-  "data": {
-    "type": "events",
-    "attributes": {
-      "occurred_at": "2020-12-03T10:51:29+00:00",
-      "recorded_at": "2020-12-03T10:51:29+00:00",
-      "notes": "Additional information about this event",
-      "details": {
-        "start_date": "2020-12-03",
-        "end_date": "2020-12-05"
-      },
-      "event_type": "LodgingCreate"
-    },
-    "relationships": {
-      "eventable": {
-        "data": {
-          "type": "moves",
-          "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
-        }
-      },
-      "location": {
-        "data": {
-          "id": "deb9ae4c-39f4-40ab-a1a7-2a88bd7fbad4",
-          "type": "locations"
-        }
-      }
-    }
-  }
-}
-```
+Created automatically when a lodging is created via the lodgings controller.
 
 ### Validations
 
-- `authorised_at` - optional, iso8601 date time
-- `authorised_by` - presence, one of PMU, CDM, Other
+- `start_date` - presence, iso8601 date time
+- `end_date` - presence, iso8601 date time
+- `location` - presence, must be an existing location
 
 ### Triggers
 
@@ -62,48 +34,20 @@ Indicates that the details of an overnight lodging have changed.
 
 ### Attributes
 
-- `start_date` - The date that the lodging will start
-- `end_date` - The date that the lodging will end
-- `location` - The location that the lodging will take place at
+- `start_date` and `old_start_date` - The original and new dates that the lodging will start
+- `end_date` and `old_end_date` - The original and new dates that the lodging will end
+- `location_id` and `old_location_id` - The original and new locations that the lodging will take place at
 
 ### Request Example
 
-```json
-{
-  "data": {
-    "type": "events",
-    "attributes": {
-      "occurred_at": "2020-12-03T10:51:29+00:00",
-      "recorded_at": "2020-12-03T10:51:29+00:00",
-      "notes": "Additional information about this event",
-      "details": {
-        "start_date": "2020-12-03",
-        "end_date": "2020-12-05"
-      },
-      "event_type": "LodgingUpdate"
-    },
-    "relationships": {
-      "eventable": {
-        "data": {
-          "type": "moves",
-          "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
-        }
-      },
-      "location": {
-        "data": {
-          "id": "deb9ae4c-39f4-40ab-a1a7-2a88bd7fbad4",
-          "type": "locations"
-        }
-      }
-    }
-  }
-}
-```
+Created automatically when a lodging is updated via the lodgings controller.
 
 ### Validations
 
-- `authorised_at` - optional, iso8601 date time
-- `authorised_by` - presence, one of PMU, CDM, Other
+One of the following pairs of attributes must be present:
+- `start_date` and `old_start_date` - iso8601 date times
+- `end_date` and `old_end_date` - iso8601 date times
+- `location_id` and `old_location_id` - IDs of existing locations
 
 ### Triggers
 
@@ -119,46 +63,18 @@ Indicates that an overnight lodging has been cancelled for a move.
 
 - `start_date` - The date that the lodging will start
 - `end_date` - The date that the lodging will end
-- `location` - The location that the lodging will take place at
+- `cancellation_reason` - The reason code for the cancellation
+- `cancellation_reason_comment` - Optional comment about why the lodging was cancelled
 
 ### Request Example
 
-```json
-{
-  "data": {
-    "type": "events",
-    "attributes": {
-      "occurred_at": "2020-12-03T10:51:29+00:00",
-      "recorded_at": "2020-12-03T10:51:29+00:00",
-      "notes": "Additional information about this event",
-      "details": {
-        "start_date": "2020-12-03",
-        "end_date": "2020-12-05"
-      },
-      "event_type": "LodgingCancel"
-    },
-    "relationships": {
-      "eventable": {
-        "data": {
-          "type": "moves",
-          "id": "83f4379b-f77f-428c-ba81-fe94bc27e5bc"
-        }
-      },
-      "location": {
-        "data": {
-          "id": "deb9ae4c-39f4-40ab-a1a7-2a88bd7fbad4",
-          "type": "locations"
-        }
-      }
-    }
-  }
-}
-```
+Created automatically when a lodging is cancelled via the lodgings controller.
 
 ### Validations
 
-- `authorised_at` - optional, iso8601 date time
-- `authorised_by` - presence, one of PMU, CDM, Other
+- `start_date` - presence, iso8601 date time
+- `end_date` - presence, iso8601 date time
+- `cancellation_reason` - presence, must be one of: (made_in_error | supplier_declined_to_move | cancelled_by_pmu | other)
 
 ### Triggers
 
