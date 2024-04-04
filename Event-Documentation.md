@@ -149,5 +149,5 @@ We call this ordered list of events for an eventable internally the eventable's 
 | Type | Short Description |
 | ---- | ----------------- |
 | [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingcreate)                           | Indicates that a lodging has been created for a move |
-| [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingupdate)                           | Indicates that a lodging has been updated for a move |
-| [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingcancel)                           | Indicates that a lodging has been cancelled for a move |
+| [LodgingUpdate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingupdate)                           | Indicates that a lodging has been updated for a move |
+| [LodgingCancel](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingcancel)                           | Indicates that a lodging has been cancelled for a move |
