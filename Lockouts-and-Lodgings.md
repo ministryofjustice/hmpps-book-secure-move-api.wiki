@@ -22,6 +22,9 @@ When a move of this type occurs, the event should be recorded as early as possib
 - [MoveLockout](Move-Events#movelockout)
 - [MoveLodgingStart](Move-Events#movelodgingstart)
 - [MoveLodgingEnd](Move-Events#movelodgingend)
+- [LodgingCreate](Move-Events#lodgingcreate)
+- [LodgingUpdate](Move-Events#lodgingupdate)
+- [LodgingCancel](Move-Events#lodgingcancel)
 
 The presence of a `MoveLockout` or `MoveLodgingStart` event on a move, will mean the move shows slightly differently on the Book a secure move frontend, specifically a label will be placed near the status of the move. The move remains in transit while the lodge occurs.
 
