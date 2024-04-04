@@ -15,18 +15,25 @@ When journeys are created, they can be associated with a date, which falls back 
 
 Examples of creating journeys with dates are [included in the walkthroughs](API-Walkthroughs).
 
-## Lodging events
+## Move lodging events
 
 When a move of this type occurs, the event should be recorded as early as possible so that the move state is updated in the Book a secure move frontend and users are aware of the lodging. See the documentation for the individual events for more information.
 
 - [MoveLockout](Move-Events#movelockout)
 - [MoveLodgingStart](Move-Events#movelodgingstart)
 - [MoveLodgingEnd](Move-Events#movelodgingend)
+
+The presence of a `MoveLockout` or `MoveLodgingStart` event on a move, will mean the move shows slightly differently on the Book a secure move frontend, specifically a label will be placed near the status of the move. The move remains in transit while the lodge occurs.
+
+## Overnight lodging events
+
+For pre-planned overnight lodgings, events will be created to indicate the intended schedule.
+
 - [LodgingCreate](Move-Events#lodgingcreate)
 - [LodgingUpdate](Move-Events#lodgingupdate)
 - [LodgingCancel](Move-Events#lodgingcancel)
 
-The presence of a `MoveLockout` or `MoveLodgingStart` event on a move, will mean the move shows slightly differently on the Book a secure move frontend, specifically a label will be placed near the status of the move. The move remains in transit while the lodge occurs.
+These events will be automatically created when lodgings are created, updated and cancelled via the lodgings controller, typically as a result of user interaction in the frontend. The notifications sent to suppliers will be of the type `lodging_create`, `lodging_update` or `lodging_cancel`.
 
 ## Event notifications
 
