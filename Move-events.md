@@ -21,7 +21,6 @@ A move may also have other events to indicate estimated arrival times, redirects
 * [MoveOperationSafeguard](#moveoperationsafeguard) - records a safeguard operation
 * [MoveOperationTornado](#moveoperationtornado) - records a tornado operation
 * [MoveOperationHmcts](#moveoperationhmcts) - records a HMCTS operation
-* [MoveOvernightLodge](#moveovernightlodge) - indicates that an overnight lodge is planned for the move
 * [MoveNotifyPremisesOfExpectedCollectionTime](#movenotifypremisesofexpectedcollectiontime)
 * [MoveNotifyPremisesOfDropOffEta](#movenotifypremisesofdropoffeta) - notifies drop-off location of ETA
 * [MoveNotifyPremisesOfPickupEta](#movenotifypremisesofpickupeta) - notifies pickup location of ETA
@@ -30,6 +29,9 @@ A move may also have other events to indicate estimated arrival times, redirects
 * [MoveCrossSupplierDropOff](#movecrosssupplierdropoff) - records cross-supplier drop-off
 * [MoveCrossSupplierPickUp](#movecrosssupplierpickup) - records cross-supplier pickup
 * [PersonMoveBookedIntoReceivingEstablishment](#personmovebookedintoreceivingestablishment) - for Court to Prison moves, records that the person is booked to be received by the prison
+* [LodgingCreate](#lodgingcreate) - indicates that an overnight lodge is planned for a move
+* [LodgingUpdate](#lodgingupdate) - indicates that the details of an overnight lodge have been updated
+* [LodgingCancel](#lodgingcancel) - indicates that an overnight lodge has been cancelled for a move
 
 ## MoveAccept
 
