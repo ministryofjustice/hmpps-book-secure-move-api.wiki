@@ -1220,7 +1220,7 @@ Indicates that an overnight lodging is planned to take place during a move.
         "start_date": "2020-12-03",
         "end_date": "2020-12-05"
       },
-      "event_type": "MoveOvernightLodge"
+      "event_type": "LodgingCreate"
     },
     "relationships": {
       "eventable": {
@@ -1275,7 +1275,7 @@ Indicates that the details of an overnight lodging have changed.
         "start_date": "2020-12-03",
         "end_date": "2020-12-05"
       },
-      "event_type": "MoveOvernightLodge"
+      "event_type": "LodgingUpdate"
     },
     "relationships": {
       "eventable": {
@@ -1330,7 +1330,7 @@ Indicates that an overnight lodging has been cancelled for a move.
         "start_date": "2020-12-03",
         "end_date": "2020-12-05"
       },
-      "event_type": "MoveOvernightLodge"
+      "event_type": "LodgingCancel"
     },
     "relationships": {
       "eventable": {
