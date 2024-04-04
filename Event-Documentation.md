@@ -143,3 +143,11 @@ We call this ordered list of events for an eventable internally the eventable's 
 | [PersonMoveUsedForce](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmoveusedforce)                       | Use of Force                                              |
 | [PersonMoveVehicleBrokeDown](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclebrokedown)         | Vehicle breakdown                                         |
 | [PersonMoveVehicleSystemsFailed](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Incident-Events#personmovevehiclesystemsfailed) | Failure of vehicle systems                                |
+
+### Lodging events
+
+| Type | Short Description |
+| ---- | ----------------- |
+| [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingcreate)                           | Indicates that a lodging has been created for a move |
+| [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingupdate)                           | Indicates that a lodging has been updated for a move |
+| [LodgingCreate](https://github.com/ministryofjustice/hmpps-book-secure-move-api/wiki/Lodging-Events#lodgingcancel)                           | Indicates that a lodging has been cancelled for a move |
