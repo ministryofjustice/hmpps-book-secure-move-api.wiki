@@ -351,19 +351,34 @@ Example:
 
 ```jsonc
 {
-   "id":"8155f35b-5035-479b-8e7b-e9ff5df99f73",
-   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
-   "event_type":"create_lodging",
-   "topic_id":"ae8e045b-9a99-4218-b283-001379d33fde",
-   "topic_type":"Lodging",
-   "delivery_attempts":1,
-   "delivery_attempted_at":"2024-04-05T14:52:35+01:00",
-   "delivered_at":"2024-04-05T14:52:35+01:00",
-   "discarded_at":null,
-   "created_at":"2024-04-05T14:52:35+01:00",
-   "updated_at":"2024-04-05T14:52:35+01:00",
-   "response_id":null,
-   "notification_type_id":"webhook"
+  "data": {
+    "id": "8155f35b-5035-479b-8e7b-e9ff5df99f73",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "create_lodging",
+      "timestamp": "2024-04-05 14:52:35 +0100"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "d6e231b6-45de-466c-81de-3ce503b71c70",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/d6e231b6-45de-466c-81de-3ce503b71c70"
+        }
+      },
+      "lodging": {
+        "data": {
+          "id": "ae8e045b-9a99-4218-b283-001379d33fde",
+          "type": "lodgings"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/d6e231b6-45de-466c-81de-3ce503b71c70/lodgings/ae8e045b-9a99-4218-b283-001379d33fde"
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -375,19 +390,34 @@ Example:
 
 ```
 {
-   "id":"c6315785-b827-4a61-81b9-fbd8cda6fd19",
-   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
-   "event_type":"update_lodging",
-   "topic_id":"e3f019d9-8e4e-43b5-9b87-fd3c32a7f082",
-   "topic_type":"Lodging",
-   "delivery_attempts":1,
-   "delivery_attempted_at":"2024-03-28T15:57:04+00:00",
-   "delivered_at":"2024-03-28T15:57:04+00:00",
-   "discarded_at":null,
-   "created_at":"2024-03-28T15:57:04+00:00",
-   "updated_at":"2024-03-28T15:57:04+00:00",
-   "response_id":null,
-   "notification_type_id":"webhook"
+  "data": {
+    "id": "c6315785-b827-4a61-81b9-fbd8cda6fd19",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "update_lodging",
+      "timestamp": "2024-03-28 15:57:04 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "b88eb60e-3204-4887-8d91-92de55c551cb",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/b88eb60e-3204-4887-8d91-92de55c551cb"
+        }
+      },
+      "lodging": {
+        "data": {
+          "id": "e3f019d9-8e4e-43b5-9b87-fd3c32a7f082",
+          "type": "lodgings"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/b88eb60e-3204-4887-8d91-92de55c551cb/lodgings/e3f019d9-8e4e-43b5-9b87-fd3c32a7f082"
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -399,18 +429,33 @@ Example:
 
 ```
 {
-   "id":"ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
-   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
-   "event_type":"cancel_lodging",
-   "topic_id":"43acabb6-100c-4e1e-ae1a-8085656852ae",
-   "topic_type":"Lodging",
-   "delivery_attempts":1,
-   "delivery_attempted_at":"2024-03-28T16:09:20+00:00",
-   "delivered_at":"2024-03-28T16:09:20+00:00",
-   "discarded_at":null,
-   "created_at":"2024-03-28T16:09:20+00:00",
-   "updated_at":"2024-03-28T16:09:20+00:00",
-   "response_id":null,
-   "notification_type_id":"webhook"
+  "data": {
+    "id": "ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "cancel_lodging",
+      "timestamp": "2024-03-28 16:09:20 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "5498d74d-bb96-42a4-9360-4e970676e60d",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d"
+        }
+      },
+      "lodging": {
+        "data": {
+          "id": "43acabb6-100c-4e1e-ae1a-8085656852ae",
+          "type": "lodgings"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d/lodgings/43acabb6-100c-4e1e-ae1a-8085656852ae"
+        }
+      }
+    }
+  }
 }
 ```
