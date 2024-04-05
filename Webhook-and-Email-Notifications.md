@@ -341,6 +341,7 @@ Example:
     }
   }
 }
+```
 
 ### Create Lodging
 
