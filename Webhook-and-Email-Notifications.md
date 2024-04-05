@@ -366,3 +366,51 @@ Example:
    "notification_type_id":"webhook"
 }
 ```
+
+### Update Lodging
+
+When the details of a lodging are updated, suppliers will be notified via an `update_lodging` notification.
+
+Example:
+
+```
+{
+   "id":"c6315785-b827-4a61-81b9-fbd8cda6fd19",
+   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
+   "event_type":"update_lodging",
+   "topic_id":"e3f019d9-8e4e-43b5-9b87-fd3c32a7f082",
+   "topic_type":"Lodging",
+   "delivery_attempts":1,
+   "delivery_attempted_at":"2024-03-28T15:57:04+00:00",
+   "delivered_at":"2024-03-28T15:57:04+00:00",
+   "discarded_at":null,
+   "created_at":"2024-03-28T15:57:04+00:00",
+   "updated_at":"2024-03-28T15:57:04+00:00",
+   "response_id":null,
+   "notification_type_id":"webhook"
+}
+```
+
+### Cancel Lodging
+
+When a lodging is cancelled, suppliers will be notified via a `cancel_lodging` notification.
+
+Example:
+
+```
+{
+   "id":"ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
+   "event_type":"cancel_lodging",
+   "topic_id":"43acabb6-100c-4e1e-ae1a-8085656852ae",
+   "topic_type":"Lodging",
+   "delivery_attempts":1,
+   "delivery_attempted_at":"2024-03-28T16:09:20+00:00",
+   "delivered_at":"2024-03-28T16:09:20+00:00",
+   "discarded_at":null,
+   "created_at":"2024-03-28T16:09:20+00:00",
+   "updated_at":"2024-03-28T16:09:20+00:00",
+   "response_id":null,
+   "notification_type_id":"webhook"
+}
+```
