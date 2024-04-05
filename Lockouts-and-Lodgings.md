@@ -33,7 +33,7 @@ For pre-planned overnight lodgings, events will be created to indicate the inten
 - [LodgingUpdate](Move-Events#lodgingupdate)
 - [LodgingCancel](Move-Events#lodgingcancel)
 
-These events will be automatically created when lodgings are created, updated and cancelled via the lodgings controller, typically as a result of user interaction in the frontend. The notifications sent to suppliers will be of the type `lodging_create`, `lodging_update` or `lodging_cancel`. Please see [lodging notifications](Lodging-Notifications) for more information.
+These events will be automatically created when lodgings are created, updated and cancelled via the lodgings controller, typically as a result of user interaction in the frontend. The notifications sent to suppliers will be of the type [`lodging_create`](Webhook-and-Email-Notifications#lodging_create), `lodging_update` or `lodging_cancel`.
 
 ## Event notifications
 
