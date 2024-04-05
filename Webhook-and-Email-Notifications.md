@@ -341,4 +341,27 @@ Example:
     }
   }
 }
+
+### Create Lodging
+
+When a lodging is scheduled, suppliers will be notified via a `create_lodging` notification.
+
+Example:
+
+```jsonc
+{
+   "id":"8155f35b-5035-479b-8e7b-e9ff5df99f73",
+   "subscription_id":"d6421901-16bf-494a-93b1-9b9dff85ba5a",
+   "event_type":"create_lodging",
+   "topic_id":"ae8e045b-9a99-4218-b283-001379d33fde",
+   "topic_type":"Lodging",
+   "delivery_attempts":1,
+   "delivery_attempted_at":"2024-04-05T14:52:35+01:00",
+   "delivered_at":"2024-04-05T14:52:35+01:00",
+   "discarded_at":null,
+   "created_at":"2024-04-05T14:52:35+01:00",
+   "updated_at":"2024-04-05T14:52:35+01:00",
+   "response_id":null,
+   "notification_type_id":"webhook"
+}
 ```
