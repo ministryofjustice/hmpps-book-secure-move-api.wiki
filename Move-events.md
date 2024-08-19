@@ -15,6 +15,7 @@ A move may also have other events to indicate estimated arrival times, redirects
 * [MoveReject](#movereject) - causes a `proposed` or `requested` move to be `cancelled`
 * [MoveCancel](#movecancel) - causes a move to be cancelled - typically for `booked` moves, but accepted for other move states.
 * [MoveRedirect](#moveredirect) - updates the destination (`to_location`) of the move, and optionally the `move_type`
+* [MoveDateChanged](#movedatechanged) - updates the date of the move (but not of the associated journeys)
 * [MoveLockout](#movelockout) - records a lockout on a move
 * [MoveLodgingStart](#movelodgingstart) - records the start of a move lodging
 * [MoveLodgingEnd](#movelodgingend) - records the end of a move lodging
