@@ -1462,13 +1462,54 @@ An important event to allow suppliers to send in transit information related to 
 
 ### Attributes
 
-* `location` - Location the property change occurred
-* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
-* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
-* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
+* `concerns` - Array
+    * `concern_type` - see `Concern types`
+    * `concern_details` - Optional comment
+* `history` - Date of previous SASH attempt(s)
+* `sash_methods` - Array
+    * `sash_method_type` - see `SASH method types`
+    * `sash_method_details` - Optional comment
+* `source_type` - Source type
+* `source_summary` - Source summary
+* `source_observations` - Source observation
+* `safety_actions` - Array
+    * `safety_action_type` - see `Safety action types`
+    * `safety_action_details` - Optional comment
+* `observation_level` - Observation level
+* `observation_level_comment` - Observation level comment 
+* `comments` - Comments
+* `reporting_officer` - Reporting officer
+* `reporting_officer_signed_at` - Reporting officer signed at
+* `reception_officer` - Reception officer
+* `reception_officer_signed_at` - Reception officer signed at
 
+### Concern types
 
+* `ConcernIntent` - They have said they will self-harm or commit suicide
+* `ConcernReaction`  - They have reacted to offence, charge, conviction or sentence
+* `ConcernAttempt`  - They have harmed or attempted to harm themselves in custody
+* `ConcernSomeone` - Someone else has said they will self-harm or commit suicide
+* `ConcernPreSentence` - A risk of suicide or self-harm has been referenced in a pre-sentence report
+* `ConcernBehavioural`  - They have shown signs of behavioural mental disorder
+* `ConcernOther` - Any other concerns
 
+### SASH method types
+
+* `MethodLigature` - Ligature
+* `MethodCutting` - Cutting
+* `MethodOverdose` - Overdose 
+* `MethodOther` - Other
+* `MethodUnknown` - Unknown
+
+### Safety action types
+
+* `ShareCell` - Placed them in cell with others
+* `Conversation` - Had a conversation with them
+* `ACCTPlan` - Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan
+* `ReferredMedical` - Referred them to a medical professional to manage risk of suicide or self harm
+* `OtherSupport` - Provided them with any additional support
+* `OtherActionsTaken` - Any other actions taken
+* `NoActionsTaken` - No action taken
 
 ### Request Example
 
@@ -1506,12 +1547,12 @@ An important event to allow suppliers to send in transit information related to 
         ],
         "safety_actions: [
           {
-            safety_action_type: "ShareCell",
-            safety_action_details: "Pending availability"
+            "safety_action_type": "ShareCell",
+            "safety_action_details": "Pending availability"
           },
           {
-            safety_action_type: "ACCTPlan",
-            safety_action_details: ""
+            "safety_action_type": "ACCTPlan",
+            "safety_action_details": ""
           }
         ]
         "source": "Third party",
