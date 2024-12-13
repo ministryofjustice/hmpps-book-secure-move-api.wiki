@@ -1552,7 +1552,7 @@ An important event to allow suppliers to send in transit information related to 
             "method_details": ""
           },
         ],
-        "safety_actions: [
+        "safety_actions": [
           {
             "safety_action_type": "ShareCell",
             "safety_action_details": "Pending availability"
