@@ -1454,6 +1454,103 @@ Records a change to the PER related to self harm risk after the move has started
 
 None
 
+## PerSuicideAndSelfHarm (WIP)
+
+### Description
+
+An important event to allow suppliers to send in transit information related to suicide and self harm (SASH)
+
+### Attributes
+
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
+* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
+* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
+
+
+
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "notes": "Additional information about this event",
+      "details": {
+        "concerns": [
+          {
+            "concern_type": "ConcernIntent",
+            "concern_details": "Said they will do this"
+          },
+          {
+            "concern_type": "ConcernAttempt",
+            "concern_details": "They tried before"
+          },
+        ],
+        "history": "2012-11-12",
+        "sash_methods": [
+          {
+            "method_type": "MethodLigature",
+            "method_details": "optional comment"
+          },
+          {
+            "method_type": "MethodOverdose",
+            "method_details": ""
+          },
+        ],
+        "safety_actions: [
+          {
+            safety_action_type: "ShareCell",
+            safety_action_details: "Pending availability"
+          },
+          {
+            safety_action_type: "ACCTPlan",
+            safety_action_details: ""
+          }
+        ]
+        "source": "Third party",
+        "source_summary": "Police officer stated he would self-harm",
+        "source_observations": "Something was observed",
+        "comments": "A comment was recorded",
+        "reporting_officer": "PCO Roberts",
+        "reporting_officer_signed_at": "10.30",
+        "reception_officer": "PCO Smith",
+        "reception_officer_signed_at": "11am"
+      },
+      "event_type": "PerSuicideAndSelfHarm"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+        }
+      },
+      "location": {
+        "data": {
+          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
+          "type": "locations"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+None
+
+### Triggers
+
+None
+
 ## PerViolentDangerous
 
 ### Description
