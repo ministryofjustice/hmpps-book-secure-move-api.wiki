@@ -1462,6 +1462,10 @@ An important event to allow suppliers to send in transit information related to 
 
 ### Attributes
 
+* `location` - Location the property change occurred
+* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
+* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
+* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
 * `concerns` - Array
     * `concern_type` - see `Concern types`
     * `concern_details` - Optional comment
@@ -1523,7 +1527,10 @@ An important event to allow suppliers to send in transit information related to 
       "occurred_at": "2020-12-03T10:51:41+00:00",
       "recorded_at": "2020-12-03T10:51:41+00:00",
       "notes": "Additional information about this event",
+      "event_type": "PerSuicideAndSelfHarm"
       "details": {
+        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+        "vehicle_reg": "VIO-9070"
         "concerns": [
           {
             "concern_type": "ConcernIntent",
@@ -1563,8 +1570,7 @@ An important event to allow suppliers to send in transit information related to 
         "reporting_officer_signed_at": "10.30",
         "reception_officer": "PCO Smith",
         "reception_officer_signed_at": "11am"
-      },
-      "event_type": "PerSuicideAndSelfHarm"
+      }
     },
     "relationships": {
       "eventable": {
@@ -1586,7 +1592,10 @@ An important event to allow suppliers to send in transit information related to 
 
 ### Validations
 
-None
+* `location` - presence
+* `supplier_personnel_number` - presence (unless `police_personnel_number` is set)
+* `police_personnel_number` - presence (unless `supplier_personnel_number` is set)
+* `vehicle_reg` - optional (provide if administered in vehicle)
 
 ### Triggers
 
