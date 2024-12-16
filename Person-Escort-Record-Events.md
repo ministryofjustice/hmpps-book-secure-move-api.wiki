@@ -1488,47 +1488,72 @@ An important event to allow suppliers to send in transit information related to 
 
 ```json
 {
-  "data": {
-    "type": "events",
-    "attributes": {
-      "occurred_at": "2020-12-03T10:51:41+00:00",
-      "recorded_at": "2020-12-03T10:51:41+00:00",
-      "notes": "Additional information about this event",
-      "event_type": "PerSuicideAndSelfHarm"
-      "details": {
-      "indication-of-self-harm-or-suicide":"Yes",
-      "nature-of-self-harm":[
-         {"option":"They have harmed or attempted to harm themself in custody","details":"Lorem ipsum"},       
-         {"option":"They have said they will self-harm or commit suicide","details":"Lorem ipsum"} ],
-       "history-of-self-harm":"Yes",
-       "history-of-self-harm-details":"Lorem ipsum",
-       "history-of-self-harm-method":["Ligature","Cutting","Overdose","Another method"],
-       "history-of-self-harm-recency":"2021-01-01",
-       "observation-level":{"option":"Alternative observation level or times","details":"Lorem ipsum"},
-       "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
-       "vehicle_reg": "VIO-9070",
-       "comments": "A comment was recorded",
-       "reporting_officer": "PCO Roberts",
-       "reporting_officer_signed_at": "10.30",
-       "reception_officer": "PCO Smith",
-       "reception_officer_signed_at": "11am"
-      }
-    },
-    "relationships": {
-      "eventable": {
-        "data": {
-          "type": "person_escort_records",
-          "id": "6deba85f-76be-471c-9ef1-3f55182dc899"
+    "data": {
+        "type": "events",
+        "attributes": {
+            "event_type": "PerSuicideAndSelfHarm",
+            "occurred_at": "2023-03-22T12:34:56Z",
+            "recorded_at": "2023-03-22T12:34:56Z",
+            "timestamp": "2023-03-22T12:34:56Z",
+            "details": {
+                "indication_of_self_harm_or_suicide": "Yes",
+                "nature_of_self_harm": [
+                    {
+                        "option": "They have harmed or attempted to harm themself in custody",
+                        "details": "Lorem ipsum"
+                    },
+                    {
+                        "option": "They have said they will self-harm or commit suicide",
+                        "details": "Lorem ipsum"
+                    }
+                ],
+                "history_of_self_harm": "Yes",
+                "history_of_self_harm_recency": "2021-01-01",
+                "history_of_self_harm_method": [
+                    "Ligature",
+                    "Cutting",
+                    "Overdose",
+                    "Another method"
+                ],
+                "history_of_self_harm_details": "Lorem ipsum",
+                "actions_of_self_harm_undertaken": [
+                    {
+                        "option": "Placed them in a cell with others",
+                        "details": "Lorem ipsum"
+                    },
+                    {
+                        "option": "Had a conversation with them",
+                        "details": "Lorem ipsum"
+                    }
+                ],
+                "observation_level": {
+                    "option": "Alternative observation level or times",
+                    "details": "Lorem ipsum"
+                },
+                "comments": "A comment was recorded",
+                "reporting_officer": "PCO Roberts",
+                "reporting_officer_signed_at": "10.30",
+                "reception_officer": "PCO Smith",
+                "reception_officer_signed_at": "11am",
+                "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+                "vehicle_reg": "VIO-9070"
+            }
+        },
+        "relationships": {
+            "eventable": {
+                "data": {
+                    "type": "person_escort_records",
+                    "id": "c29a6bb7-92ec-4da8-a52a-fd8f3ddbe0f4"
+                }
+            },
+            "location": {
+                "data": {
+                    "type": "locations",
+                    "id": "ffd41afb-a72e-443d-abbf-b0b94413f4d8"
+                }
+            }
         }
-      },
-      "location": {
-        "data": {
-          "id": "13611e59-ac85-45cc-a479-25876b0f5568",
-          "type": "locations"
-        }
-      }
     }
-  }
 }
 ```
 
