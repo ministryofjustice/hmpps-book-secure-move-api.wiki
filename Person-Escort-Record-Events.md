@@ -1462,58 +1462,25 @@ An important event to allow suppliers to send in transit information related to 
 
 ### Attributes
 
-* `location` - Location the property change occurred
-* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
-* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
-* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
-* `concerns` - Array
-    * `concern_type` - see `Concern types`
-    * `concern_details` - Optional comment
-* `history` - Date of previous SASH attempt(s)
-* `sash_methods` - Array
-    * `sash_method_type` - see `SASH method types`
-    * `sash_method_details` - Optional comment
-* `source_type` - Source type
-* `source_summary` - Source summary
-* `source_observations` - Source observation
-* `safety_actions` - Array
-    * `safety_action_type` - see `Safety action types`
-    * `safety_action_details` - Optional comment
-* `observation_level` - Observation level
-* `observation_level_comment` - Observation level comment 
+* `indication_of_self_harm_or_suicide` -  Yes / No
+* `nature_of_self_harm` - e.g. `They have said they will self-harm or commit suicide`, `They have shown signs of behavioural mental disorder`  [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/main/frameworks/person-escort-record/questions/nature-of-self-harm.yml)
+* `history_of_self_harm` - Yes / No
+* `history_of_self_harm_recency` - Year
+* history_of_self_harm_method - e.g. `Ligature`, `Overdose` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/history-of-self-harm-method.yml)
+* `history_of_self_harm_details` - Free text,
+* `actions_of_self_harm_undertaken` - eg `Referred them to a medical professional to manage risk of suicide or
+      self-harm`, `Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/actions-of-self-harm-undertaken.yml)
+* `observation_level` - eg `Check at least hourly`, `Constant watch via CCTV` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/observation-level.yml)
 * `comments` - Comments
 * `reporting_officer` - Reporting officer
 * `reporting_officer_signed_at` - Reporting officer signed at
 * `reception_officer` - Reception officer
 * `reception_officer_signed_at` - Reception officer signed at
+* `supplier_personnel_number` - Indicates the supplier personnel around during the self harm risk change
+* `police_personnel_number` - Indicates the police personnel around during the self harm risk change
+* `vehicle_reg` - The vehicle registration if the self harm risk change happened in a vehicle
+* `location` - Location the property change occurred
 
-### Concern types
-
-* `ConcernIntent` - They have said they will self-harm or commit suicide
-* `ConcernReaction`  - They have reacted to offence, charge, conviction or sentence
-* `ConcernAttempt`  - They have harmed or attempted to harm themselves in custody
-* `ConcernSomeone` - Someone else has said they will self-harm or commit suicide
-* `ConcernPreSentence` - A risk of suicide or self-harm has been referenced in a pre-sentence report
-* `ConcernBehavioural`  - They have shown signs of behavioural mental disorder
-* `ConcernOther` - Any other concerns
-
-### SASH method types
-
-* `MethodLigature` - Ligature
-* `MethodCutting` - Cutting
-* `MethodOverdose` - Overdose 
-* `MethodOther` - Other
-* `MethodUnknown` - Unknown
-
-### Safety action types
-
-* `ShareCell` - Placed them in cell with others
-* `Conversation` - Had a conversation with them
-* `ACCTPlan` - Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan
-* `ReferredMedical` - Referred them to a medical professional to manage risk of suicide or self harm
-* `OtherSupport` - Provided them with any additional support
-* `OtherActionsTaken` - Any other actions taken
-* `NoActionsTaken` - No action taken
 
 ### Request Example
 
@@ -1529,47 +1496,22 @@ An important event to allow suppliers to send in transit information related to 
       "notes": "Additional information about this event",
       "event_type": "PerSuicideAndSelfHarm"
       "details": {
-        "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
-        "vehicle_reg": "VIO-9070"
-        "concerns": [
-          {
-            "concern_type": "ConcernIntent",
-            "concern_details": "Said they will do this"
-          },
-          {
-            "concern_type": "ConcernAttempt",
-            "concern_details": "They tried before"
-          },
-        ],
-        "history": "2012-11-12",
-        "sash_methods": [
-          {
-            "method_type": "MethodLigature",
-            "method_details": "optional comment"
-          },
-          {
-            "method_type": "MethodOverdose",
-            "method_details": ""
-          },
-        ],
-        "safety_actions": [
-          {
-            "safety_action_type": "ShareCell",
-            "safety_action_details": "Pending availability"
-          },
-          {
-            "safety_action_type": "ACCTPlan",
-            "safety_action_details": ""
-          }
-        ]
-        "source": "Third party",
-        "source_summary": "Police officer stated he would self-harm",
-        "source_observations": "Something was observed",
-        "comments": "A comment was recorded",
-        "reporting_officer": "PCO Roberts",
-        "reporting_officer_signed_at": "10.30",
-        "reception_officer": "PCO Smith",
-        "reception_officer_signed_at": "11am"
+      "indication-of-self-harm-or-suicide":"Yes",
+      "nature-of-self-harm":[
+         {"option":"They have harmed or attempted to harm themself in custody","details":"Lorem ipsum"},       
+         {"option":"They have said they will self-harm or commit suicide","details":"Lorem ipsum"} ],
+       "history-of-self-harm":"Yes",
+       "history-of-self-harm-details":"Lorem ipsum",
+       "history-of-self-harm-method":["Ligature","Cutting","Overdose","Another method"],
+       "history-of-self-harm-recency":"2021-01-01",
+       "observation-level":{"option":"Alternative observation level or times","details":"Lorem ipsum"},
+       "supplier_personnel_number": "2f2010d1-02ce-4a13-be24-4582c8994379",
+       "vehicle_reg": "VIO-9070",
+       "comments": "A comment was recorded",
+       "reporting_officer": "PCO Roberts",
+       "reporting_officer_signed_at": "10.30",
+       "reception_officer": "PCO Smith",
+       "reception_officer_signed_at": "11am"
       }
     },
     "relationships": {
