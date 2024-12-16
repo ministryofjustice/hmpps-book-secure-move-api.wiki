@@ -1463,14 +1463,14 @@ An important event to allow suppliers to send in transit information related to 
 ### Attributes
 
 * `indication_of_self_harm_or_suicide` -  Yes / No
-* `nature_of_self_harm` - e.g. `They have said they will self-harm or commit suicide`, `They have shown signs of behavioural mental disorder`  [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/main/frameworks/person-escort-record/questions/nature-of-self-harm.yml)
+* `nature_of_self_harm` - e.g. _They have said they will self-harm or commit suicide_, _They have shown signs of behavioural mental disorder_  [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/main/frameworks/person-escort-record/questions/nature-of-self-harm.yml)
 * `history_of_self_harm` - Yes / No
 * `history_of_self_harm_recency` - Year
-* history_of_self_harm_method - e.g. `Ligature`, `Overdose` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/history-of-self-harm-method.yml)
-* `history_of_self_harm_details` - Free text,
-* `actions_of_self_harm_undertaken` - eg `Referred them to a medical professional to manage risk of suicide or
-      self-harm`, `Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/actions-of-self-harm-undertaken.yml)
-* `observation_level` - eg `Check at least hourly`, `Constant watch via CCTV` [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/observation-level.yml)
+* history_of_self_harm_method - e.g. _Ligature_, _Overdose_ [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/history-of-self-harm-method.yml)
+* `history_of_self_harm_details` - Free text
+* `actions_of_self_harm_undertaken` - eg _Referred them to a medical professional to manage risk of suicide or
+      self-harm_, _Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan_ [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/actions-of-self-harm-undertaken.yml)
+* `observation_level` - eg _Check at least hourly_, _Constant watch via CCTV_ [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/observation-level.yml)
 * `comments` - Comments
 * `reporting_officer` - Reporting officer
 * `reporting_officer_signed_at` - Reporting officer signed at
@@ -1553,8 +1553,7 @@ Records a change to the PER related to violent or dangerous risk after the move 
 
 * `location` - Location the property change occurred
 * `supplier_personnel_number` - Indicates the supplier personnel around during the violent or dangerous risk change
-* `police_personnel_number` - Indicates the police personnel around during the violent or dangerous risk change
-* `vehicle_reg` - The vehicle registration if the violent or dangerous risk change happened in a vehicle
+* `police_personnel_number` - Indicates the police personnel around during the violent or dangerous risk change 
 
 ### Request Example
 
