@@ -1471,6 +1471,7 @@ An important event to allow suppliers to send in transit information related to 
 * `actions_of_self_harm_undertaken` - eg _Referred them to a medical professional to manage risk of suicide or
       self-harm_, _Placed them on an Assessment, Care in Custody and Teamwork (ACCT) plan_ [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/actions-of-self-harm-undertaken.yml)
 * `observation_level` - eg _Check at least hourly_, _Constant watch via CCTV_ [source](https://github.com/ministryofjustice/hmpps-book-secure-move-frameworks/blob/209ab78d65a7b63fafaac3c5f39192666c287fa8/frameworks/person-escort-record/questions/observation-level.yml)
+* `source` - Source type, comments and observations
 * `comments` - Comments
 * `reporting_officer` - Reporting officer
 * `reporting_officer_signed_at` - Reporting officer signed at
@@ -1529,6 +1530,12 @@ An important event to allow suppliers to send in transit information related to 
                 "observation_level": {
                     "option": "Alternative observation level or times",
                     "details": "Lorem ipsum"
+                },
+                "source": { 
+                    "option": "Third Party", 
+                    "details": "PC Plod at Nuneaton"  
+                    "comments": "Lorem ipsum",
+                    "observations": "Lorem ipsum"
                 },
                 "comments": "A comment was recorded",
                 "reporting_officer": "PCO Roberts",
