@@ -497,7 +497,7 @@ Example:
 ```
 
 
-### Cross Supplier Add
+### Cross Supplier Remove
 
 When a Move ceases to be becomes cross-supplier (including when cancelled or if redirected to a different supplier's location) a cross_supplier_move_remove notification is sent to the supplier of the initial receiving location(s). This supplier will no longer receive updates on status changes of this move, unless the move is subsequently redirected to them.
 
@@ -510,6 +510,62 @@ Example:
     "type": "notifications",
     "attributes": {
       "event_type": "cross_supplier_move_remove",
+      "timestamp": "2024-03-28 16:09:20 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "5498d74d-bb96-42a4-9360-4e970676e60d",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d"
+        }
+      },
+    }
+  }
+}
+```
+
+
+
+### Cross Supplier Update 
+
+When a Move or its status is updated, the receiving supplier will receive cross_supplier_move_update or cross_supplier_move_update_status, respectively at the same time that the supplier of the move is delivered the existing move_update or move_update_status notifications
+
+Examples:
+
+```
+{
+  "data": {
+    "id": "ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "cross_supplier_move_update",
+      "timestamp": "2024-03-28 16:09:20 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "5498d74d-bb96-42a4-9360-4e970676e60d",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d"
+        }
+      },
+    }
+  }
+}
+```
+
+```
+{
+  "data": {
+    "id": "ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "cross_supplier_move_update_status",
       "timestamp": "2024-03-28 16:09:20 +0000"
     },
     "relationships": {
