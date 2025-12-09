@@ -459,3 +459,70 @@ Example:
   }
 }
 ```
+
+## Cross Supplier Moves
+
+When a Move's destination is a location that is served by a supplier other than the supplier directly associated to the Move, it becomes a "cross-supplier Move". When this happens, the "receiving" supplier will receive "cross_supplier_*" webhooks for the move, including as a result of updatesa to the move or its status.
+
+If changes to the move result in it no longer being cross-supplier (as a result of a redirection for example), the receiving supplier will receive a cross_supplier_move_remove notification.
+
+### Cross Supplier Add
+
+When a Move becomes cross-supplier (including when initially booked or if redirected) a cross_supplier_move_add notification is sent to the supplier of the receiving location(s). The receiving supplier does not need to schedule transport if the Move ends at this location (ie, the move is not cross-deck). 
+
+Example:
+
+```
+{
+  "data": {
+    "id": "ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "cross_supplier_move_add",
+      "timestamp": "2024-03-28 16:09:20 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "5498d74d-bb96-42a4-9360-4e970676e60d",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d"
+        }
+      },
+    }
+  }
+}
+```
+
+
+### Cross Supplier Add
+
+When a Move ceases to be becomes cross-supplier (including when cancelled or if redirected to a different supplier's location) a cross_supplier_move_remove notification is sent to the supplier of the initial receiving location(s). This supplier will no longer receive updates on status changes of this move, unless the move is subsequently redirected to them.
+
+Example:
+
+```
+{
+  "data": {
+    "id": "ef0d7f9e-aa5c-4b15-8172-4f76333a4cc0",
+    "type": "notifications",
+    "attributes": {
+      "event_type": "cross_supplier_move_remove",
+      "timestamp": "2024-03-28 16:09:20 +0000"
+    },
+    "relationships": {
+      "move": {
+        "data": {
+          "id": "5498d74d-bb96-42a4-9360-4e970676e60d",
+          "type": "moves"
+        },
+        "links": {
+          "self": "http://hmpps-book-secure-move-api-staging.apps.cloud-platform.service.justice.gov.uk/api/v1/moves/5498d74d-bb96-42a4-9360-4e970676e60d"
+        }
+      },
+    }
+  }
+}
+```
