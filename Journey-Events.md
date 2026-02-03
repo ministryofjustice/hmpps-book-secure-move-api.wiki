@@ -28,12 +28,12 @@ The typical order of journey events during the drop-off process at a designated 
 ### Description
 
 Starting a journey will change the `proposed` journey state to `in_progress`. Indicates that the vehicle has begun to move. NB: This event occurs after the vehicle has been loaded and is ready to exit but before the vehicle has exited through the outer gate. A Move / Journey should not be started in the case where a vehicle moves to reposition itself at the pick up location.
-
 Journey events _do not_ alter the parent move associated with the journey: additional API calls may be necessary to complete or cancel the move.
 
 ### Attributes
 
-Common attributes, only
+- `vehicle_reg` - The registration of the vehicle
+- `vehicle_depot` - The depot the vehicle has left from
 
 ### Request Example
 
@@ -886,6 +886,7 @@ Reflects a change in vehicle for pricing purposes. Usually after a [PersonMoveVe
 ### Attributes
 
 - `vehicle_reg` - The registration of the vehicle
+- `vehicle_depot` - The depot the new vehicle has left from
 - `previous_vehicle_reg` - The registration of the vehicle that needed replacing
 
 ### Request Example
