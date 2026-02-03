@@ -48,7 +48,8 @@ Common attributes, only
       "recorded_at": "2020-12-03T10:50:33+00:00",
       "notes": "Additional information about this event",
       "details": {
-        "vehicle_reg": "AB12 CDE"
+        "vehicle_reg": "AB12 CDE",
+        "vehicle_depot": "Example Depot"
       },
       "event_type": "JourneyStart"
     },
