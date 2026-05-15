@@ -157,6 +157,7 @@ Host: pecs-platform.example.com
 grant_type=client_credentials
 &client_id=xxxxxxxxxx
 &client_secret=xxxxxxxxxx
+&scope=write+read
 ```
 
 The token will be supplied with an expiry time (60 minutes in this example), after which a new token must be requested.
@@ -168,7 +169,8 @@ Content-Type: application/json
 {
   "access_token": "MTQ0NjJkZmQ5OTM2NDE1ZTZjNGZmZjI3",
   "token_type": "bearer",
-  "expires_in": 3600
+  "expires_in": 3600,
+  "scope": "write read"
 }
 ```
 
@@ -190,6 +192,17 @@ Content-Type: application/json
 
 {
   "error":"invalid_client"
+}
+```
+
+If the request specifies a scope that the client is not entitled to, the following response is returned.
+
+```HTTP
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+{
+  "error": "invalid_scope",
+  "error_description": "The requested scope is invalid, unknown, or malformed."
 }
 ```
 
