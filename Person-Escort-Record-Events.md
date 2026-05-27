@@ -1749,7 +1749,7 @@ For the occurred at field, use time of information being provided.
 
 ### Attributes
 
-Common attributes only
+`details.comment`
 
 ### Request Example
 
@@ -1781,7 +1781,7 @@ Common attributes only
 
 ### Validations
 
-Common event validations, only
+Common event validations only
 
 ### Triggers
 
