@@ -1739,3 +1739,50 @@ Common event validations, only
 ### Triggers
 
 None
+
+## PerHistoricSelfHarm
+
+### Description
+
+Record a history of self harm, particularly when there is no current indication that they might self harm or attempt suicide. 
+For the occurred at field, use time of information being provided.
+
+### Attributes
+
+Common attributes only
+
+### Request Example
+
+`POST /api/events`
+
+```json
+{
+  "data": {
+    "type": "events",
+    "attributes": {
+      "occurred_at": "2020-12-03T10:51:41+00:00",
+      "recorded_at": "2020-12-03T10:51:41+00:00",
+      "details": {
+        "comment": "Cut arms in 2019, no current concerns"
+      },
+      "event_type": "PerHistoricSelfHarm"
+    },
+    "relationships": {
+      "eventable": {
+        "data": {
+          "type": "person_escort_records",
+          "id": "a5f103e5-37e4-437e-93ef-be409002a7a8"
+        }
+      }
+    }
+  }
+}
+```
+
+### Validations
+
+Common event validations, only
+
+### Triggers
+
+None
